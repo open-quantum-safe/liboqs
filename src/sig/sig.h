@@ -707,6 +707,10 @@ typedef struct OQS_SIG {
 	 * @param[out] public_key The public key represented as a byte string.
 	 * @param[out] secret_key The secret key represented as a byte string.
 	 * @return OQS_SUCCESS or OQS_ERROR
+	 *
+	 * This member is NULL if this operation was left out at build time, for
+	 * example with OQS_ENABLE_SIG_ML_DSA_KEYPAIR=OFF. Use the OQS_SIG_keypair wrapper,
+	 * which returns OQS_ERROR in that case, or check for NULL before the call.
 	 */
 	OQS_STATUS (*keypair)(uint8_t *public_key, uint8_t *secret_key);
 
@@ -723,6 +727,10 @@ typedef struct OQS_SIG {
 	 * @param[in] message_len The length of the message to sign.
 	 * @param[in] secret_key The secret key represented as a byte string.
 	 * @return OQS_SUCCESS or OQS_ERROR
+	 *
+	 * This member is NULL if this operation was left out at build time, for
+	 * example with OQS_ENABLE_SIG_ML_DSA_SIGN=OFF. Use the OQS_SIG_sign wrapper,
+	 * which returns OQS_ERROR in that case, or check for NULL before the call.
 	 */
 	OQS_STATUS (*sign)(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *secret_key);
 
@@ -741,6 +749,10 @@ typedef struct OQS_SIG {
 	 * @param[in] ctx_str_len The context string used for the signature. This value can be set to 0 if a context string is not needed (i.e., for algorithms that do not support context strings or if an empty context string is used).
 	 * @param[in] secret_key The secret key represented as a byte string.
 	 * @return OQS_SUCCESS or OQS_ERROR
+	 *
+	 * This member is NULL if this operation was left out at build time, for
+	 * example with OQS_ENABLE_SIG_ML_DSA_SIGN=OFF. Use the OQS_SIG_sign_with_ctx_str wrapper,
+	 * which returns OQS_ERROR in that case, or check for NULL before the call.
 	 */
 	OQS_STATUS (*sign_with_ctx_str)(uint8_t *signature, size_t *signature_len, const uint8_t *message, size_t message_len, const uint8_t *ctx_str, size_t ctx_str_len, const uint8_t *secret_key);
 
@@ -753,6 +765,10 @@ typedef struct OQS_SIG {
 	 * @param[in] signature_len The length of the signature.
 	 * @param[in] public_key The public key represented as a byte string.
 	 * @return OQS_SUCCESS or OQS_ERROR
+	 *
+	 * This member is NULL if this operation was left out at build time, for
+	 * example with OQS_ENABLE_SIG_ML_DSA_VERIFY=OFF. Use the OQS_SIG_verify wrapper,
+	 * which returns OQS_ERROR in that case, or check for NULL before the call.
 	 */
 	OQS_STATUS (*verify)(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *public_key);
 
@@ -767,6 +783,10 @@ typedef struct OQS_SIG {
 	 * @param[in] ctx_str_len The length of the context string. This value can be set to 0 if a context string is not needed (i.e., for algorithms that do not support context strings or if an empty context string is used).
 	 * @param[in] public_key The public key represented as a byte string.
 	 * @return OQS_SUCCESS or OQS_ERROR
+	 *
+	 * This member is NULL if this operation was left out at build time, for
+	 * example with OQS_ENABLE_SIG_ML_DSA_VERIFY=OFF. Use the OQS_SIG_verify_with_ctx_str wrapper,
+	 * which returns OQS_ERROR in that case, or check for NULL before the call.
 	 */
 	OQS_STATUS (*verify_with_ctx_str)(const uint8_t *message, size_t message_len, const uint8_t *signature, size_t signature_len, const uint8_t *ctx_str, size_t ctx_str_len, const uint8_t *public_key);
 
