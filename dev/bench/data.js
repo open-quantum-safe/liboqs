@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795919429785,
+  "lastUpdate": 1795919557944,
   "repoUrl": "https://github.com/open-quantum-safe/liboqs",
   "entries": {
     "Dilithium2": [
@@ -287698,6 +287698,46 @@ window.BENCHMARK_DATA = {
             "value": 27143059,
             "unit": "cycles",
             "extra": "Target platform: x86_64-Linux-7.0.0-1020-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.16.0 (major: 0, minor: 16, patch: 0) | Git commit: f822b059350af22adad99ef6b09a18819bcd49ed | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX512VL | OQS build flags: OQS_DIST_BUILD OQS_LIBJADE_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 AVX512 BMI1 BMI2 PCLMULQDQ VPCLMULQDQ POPCNT SSE SSE2 SSE3 | "
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Owen Waldron",
+            "username": "owaldron",
+            "email": "72557743+owaldron@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "3ad27a398f00c7066585aca4c5d2f210991f119b",
+          "message": "Switch astyle to clang-format for code formatting (#2649)\n\n* Replace astyle with clang-format\n\nSwitch C code formatting from astyle to clang-format.\n`.clang-format` was designed to best match the existing `.astylerc`.\nTo avoid version mismatches, the clang-format version is pinned to the\nlatest (23.1.3 as of writing) currently avialable via pip.\n`.clang-format-ignore` is also used to prevent formatting of external\ncode being copied in.\nRewrote `format_code.sh` to use `clang-format` directly, and points\ntest_style at this instead.\n\nAssisted-by: Claude:claude-opus-5.5\nSigned-off-by: Owen Waldron <owen.waldron@uwaterloo.ca>\n\n* Change template format to align with `clang-format`\n\nUpdate the copy_from_upstream templates so that the files they generate\nare already formatted with `clang-format`. Regenerated files are\nupdated to match.\n\nAssisted-by: Claude:claude-opus-5.5\nSigned-off-by: Owen Waldron <owen.waldron@uwaterloo.ca>\n\n* Add formatting check to pre-commit hook\n\nThe pre-commit hook now checks that C files in `src/` and `tests/` are\nformatted, using `format_code.sh --check` so it follows the same\n`.clang-format-ignore` rules and version warning as CI. It reports\nunformatted files rather than reformatting them, so unstaged changes are\nnever pulled into a commit.\n`format_code.sh` also accepts an optional list of files to check or format.\n\nAssisted-by: Claude:claude-opus-5.5\nSigned-off-by: Owen Waldron <owen.waldron@uwaterloo.ca>\n\n* Disabled clang-format for specific sections in the code\n\nAdded `// clang-format off` and `// clang-format on` to disable\nformatting for specific sections in the code where manual alignment\nhelps with readability.\n\nAssisted-by: Claude:claude-opus-5.5\nSigned-off-by: Owen Waldron <owen.waldron@uwaterloo.ca>\n\n* Format code according to `.clang-format`.\n\n[full tests] [extended tests]\n\nAssisted-by: Claude:claude-opus-5.5\nSigned-off-by: Owen Waldron <owen.waldron@uwaterloo.ca>\n\n---------\n\nSigned-off-by: Owen Waldron <owen.waldron@uwaterloo.ca>",
+          "timestamp": "2026-11-25T01:33:33Z",
+          "url": "https://github.com/open-quantum-safe/liboqs/commit/3ad27a398f00c7066585aca4c5d2f210991f119b"
+        },
+        "date": 1795919557017,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "FAEST-EM-192F keypair",
+            "value": 52404,
+            "unit": "cycles",
+            "extra": "Target platform: x86_64-Linux-7.0.0-1020-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.16.0 (major: 0, minor: 16, patch: 0) | Git commit: 3ad27a398f00c7066585aca4c5d2f210991f119b | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX512VL | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 AVX512 BMI1 BMI2 PCLMULQDQ VPCLMULQDQ POPCNT SSE SSE2 SSE3 | "
+          },
+          {
+            "name": "FAEST-EM-192F sign",
+            "value": 49078054,
+            "unit": "cycles",
+            "extra": "Target platform: x86_64-Linux-7.0.0-1020-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.16.0 (major: 0, minor: 16, patch: 0) | Git commit: 3ad27a398f00c7066585aca4c5d2f210991f119b | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX512VL | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 AVX512 BMI1 BMI2 PCLMULQDQ VPCLMULQDQ POPCNT SSE SSE2 SSE3 | "
+          },
+          {
+            "name": "FAEST-EM-192F verify",
+            "value": 25350534,
+            "unit": "cycles",
+            "extra": "Target platform: x86_64-Linux-7.0.0-1020-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.16.0 (major: 0, minor: 16, patch: 0) | Git commit: 3ad27a398f00c7066585aca4c5d2f210991f119b | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX512VL | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 AVX512 BMI1 BMI2 PCLMULQDQ VPCLMULQDQ POPCNT SSE SSE2 SSE3 | "
           }
         ]
       }
