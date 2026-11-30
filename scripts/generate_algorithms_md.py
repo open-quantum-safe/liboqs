@@ -131,7 +131,7 @@ def render_section(doc_dir: str) -> str:
     yaml_paths = sorted(glob.glob(os.path.join(doc_dir, "*.yml")))
     rows = [HEADER]
     for p in yaml_paths:
-        with open(p) as f:
+        with open(p, encoding="utf-8") as f:
             algdata = yaml.safe_load(f)
         rows.append(family_row(algdata))
     import tabulate
@@ -154,12 +154,12 @@ def _splice(doc: str, tag: str, content: str) -> str:
 
 def write(liboqs_root: str) -> None:
     path = os.path.join(liboqs_root, "ALGORITHMS.md")
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         doc = f.read()
     for cat, tag in FRAGMENTS:
         table = render_section(
             os.path.join(liboqs_root, "docs", "algorithms", cat)
         )
         doc = _splice(doc, tag, table)
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(doc)
