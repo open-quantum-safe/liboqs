@@ -40,6 +40,11 @@ language-specific wrappers:
 
 liboqs 0.17.0-rc1 was released on Tuesday, November 24, 2026.
 
+### Deprecation notice
+
+liboqs 0.17.0 is the last version to officially support Classic McEliece,
+which will be removed entirely in the 0.18.0 release.
+
 ### Breaking changes
 
 - **OpenSSL 1.1.1 is no longer supported.** When building with the default
@@ -62,6 +67,7 @@ liboqs 0.17.0-rc1 was released on Tuesday, November 24, 2026.
   of upstream maintenance, `OQS_ENABLE_KEM_CLASSIC_MCELIECE` now defaults to
   `OFF`; configure with `-DOQS_ENABLE_KEM_CLASSIC_MCELIECE=ON` to build it.
   `OQS_ALGS_ENABLED=NIST_R4` still enables every Classic McEliece parameter set.
+  liboqs version 0.18.0 is planned to remove Classsic McElice entirely.
   [#2640](https://github.com/open-quantum-safe/liboqs/pull/2640)
 - **MQOM v2 was replaced by MQOM v3.** The `mqom2_*` algorithm identifiers are
   removed and the NIST round 3 `mqom3_*` parameter sets are added. MQOM v3 is a
