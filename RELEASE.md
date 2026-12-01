@@ -38,7 +38,7 @@ language-specific wrappers:
 
 ## Release notes
 
-liboqs 0.17.0-rc1 was released on Tuesday, November 24, 2026.
+liboqs 0.17.0-rc1 was released on Tuesday, December 1, 2026.
 
 ### Deprecation notice
 
