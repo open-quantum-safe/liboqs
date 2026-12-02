@@ -1,44 +1,64 @@
-name: Push tests
-
-permissions:
-  contents: read
+# TEMPORARY DIAGNOSTIC: throwaway branch only, never merge.
+#
+# On this branch, this file replaces the normal "Push tests" so that pushing
+# runs only the job below on the liboqs-ppc runner. It checks two things:
+#   1. the runner is a machine where glibc's POWER10 memchr clobbers vector
+#      register v20 (glibc BZ #33059), the cause of the QRUOV KAT failures
+#      seen in PR #2464;
+#   2. removing the memchr call from QRUOV (.github/diag/qruov-no-memchr.patch)
+#      makes the failing KATs pass on that machine.
+# The job succeeds only if both hold.
+name: "DIAGNOSTIC: ppc64le memchr clobbers v20"
 
 on:
   push:
     branches-ignore: 'main'
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+permissions:
+  contents: read
+
+env:
+  # The QRUOV variants that fail in PR #2464's extensions-ppc64le job.
+  FAILING: QRUOV-1q31L3-aes QRUOV-3q127L3-shake
 
 jobs:
+  memchr-v20:
+    name: Check the glibc memchr/v20 cause and the QRUOV fix
+    runs-on: liboqs-ppc
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin@v4
 
-  basic-checks:
-    concurrency:
-      group: basic-checks-${{ github.sha }}
-      cancel-in-progress: true
-    uses: ./.github/workflows/basic.yml
-    permissions:
-      contents: read
-      actions: write   # required to cancel the run on fail-fast (see basic.yml)
+      - name: "1. Does the glibc memchr bug apply on this machine?"
+        run: |
+          gcc -O1 -mcpu=power8 -o v20probe .github/diag/v20probe.c
+          ./v20probe
 
-  full-tests:
-    needs: basic-checks
-    if: contains( github.event.head_commit.message, '[full tests]' )
-    uses: ./.github/workflows/platforms.yml
+      - name: Build liboqs as in the failing job (QRUOV only)
+        run: |
+          cmake -GNinja -B build -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=auto \
+            -DOQS_MINIMAL_BUILD="SIG_qruov_1q31L3aes;SIG_qruov_3q127L3shake"
+          ninja -C build kat_sig
 
-  extended-tests:
-    needs: basic-checks
-    if: contains( github.event.head_commit.message, '[extended tests]' )
-    uses: ./.github/workflows/extended.yml
+      - name: "2a. Without the fix, the KATs fail (reproduces PR #2464)"
+        run: |
+          for alg in $FAILING; do
+            if ./build/tests/kat_sig "$alg" --all > /dev/null; then
+              echo "$alg: passed, but was expected to fail"; exit 1
+            fi
+            echo "$alg: fails, as in PR #2464"
+          done
 
-  code-coverage-tests:
-    needs: basic-checks
-    if: contains( github.event.head_commit.message, '[code coverage]' )
-    uses: ./.github/workflows/code-coverage.yml
-
-  downstream-release-tests:
-    needs: basic-checks
-    if: contains( github.event.head_commit.message, '[trigger downstream]' )
-    uses: ./.github/workflows/downstream-release.yml
-    secrets: inherit
+      - name: "2b. With the fix, the same KATs pass"
+        run: |
+          cat .github/diag/qruov-no-memchr.patch
+          git apply .github/diag/qruov-no-memchr.patch
+          ninja -C build kat_sig
+          for alg in $FAILING; do
+            ./build/tests/kat_sig "$alg" --all > kat.out
+            got=$(sha256sum < kat.out | cut -c1-64)
+            want=$(python3 -c 'import json,sys; print(json.load(open("tests/KATs/sig/kats.json"))[sys.argv[1]]["all"])' "$alg")
+            [ "$got" = "$want" ] || { echo "$alg: output does not match the official KATs"; exit 1; }
+            echo "$alg: passes and matches the official KATs"
+          done

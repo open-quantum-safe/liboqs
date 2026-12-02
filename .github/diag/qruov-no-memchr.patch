@@ -1,0 +1,18 @@
+--- a/src/sig/qruov/qruov_qruov_common/qrop.c
++++ b/src/sig/qruov/qruov_qruov_common/qrop.c
+@@ -55,7 +55,14 @@
+ {
+     if (!check_fq_trailing_bits(src, dst_len)) return 0;
+     load_fq(dst, src, dst_len);
+-    return memchr(dst, QRUOV_q, dst_len) == NULL;
++    /* Do not use memchr here: glibc 2.39's POWER10 memchr clobbers the
++     * non-volatile vector register v20 (glibc BZ #33059), corrupting callers
++     * that are vectorized with -mcpu=power10. */
++    uint8_t found = 0;
++    for (size_t i = 0; i < dst_len; i++) {
++        found |= (uint8_t)(dst[i] == QRUOV_q);
++    }
++    return found == 0;
+ }
+ 
+ void rejection_sample(uint8_t *dst, int tau, int length)
