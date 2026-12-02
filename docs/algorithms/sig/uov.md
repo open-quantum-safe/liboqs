@@ -6,14 +6,14 @@
 - **Authors' website**: https://www.uovsig.org/
 - **Specification version**: NIST Round 3.
 - **Primary Source**<a name="primary-source"></a>:
-  - **Source**: https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4
+  - **Source**: https://github.com/pqov/pqov/commit/7409e038d2bee2e92fed54f2566a0feb93a2cb25
   - **Implementation license (SPDX-Identifier)**: CC0 OR Apache-2.0
 - **Optimized Implementation sources**:
   - **neon**:<a name="neon"></a>
-      - **Source**: https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4
+      - **Source**: https://github.com/pqov/pqov/commit/7409e038d2bee2e92fed54f2566a0feb93a2cb25
       - **Implementation license (SPDX-Identifier)**: CC0 OR Apache-2.0
   - **avx2**:<a name="avx2"></a>
-      - **Source**: https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4
+      - **Source**: https://github.com/pqov/pqov/commit/7409e038d2bee2e92fed54f2566a0feb93a2cb25
       - **Implementation license (SPDX-Identifier)**: CC0 OR Apache-2.0
 
 
