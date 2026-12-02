@@ -531,9 +531,9 @@ RECORDING_FREE_SCHEDULE(AES256_free_schedule)
 static int test_aes_default_table_self_contained(struct OQS_AES_callbacks *restore) {
 	const struct OQS_AES_callbacks *def = oqs_aes_default_callbacks();
 	struct OQS_AES_callbacks recording = *def;
-	uint8_t key[32] = {0};
-	uint8_t iv[16] = {0};
-	uint8_t block[16] = {0};
+	uint8_t key[32] = { 0 };
+	uint8_t iv[16] = { 0 };
+	uint8_t block[16] = { 0 };
 	uint8_t out[64];
 	void *schedule = NULL;
 

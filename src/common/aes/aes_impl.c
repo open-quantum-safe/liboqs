@@ -115,8 +115,8 @@ static const struct OQS_AES_callbacks aes_ni_callbacks = {
 #if OQS_AES_HAVE_ARM
 /* The ARMv8 backend has never provided a 64-bit IV loader; keep it a no-op. */
 static void aes_armv8_load_iv_u64_noop(uint64_t iv, void *schedule) {
-	(void) iv;
-	(void) schedule;
+	(void)iv;
+	(void)schedule;
 }
 
 OQS_AES_DEFINE_ECB_ENC(aes128_ecb_enc_armv8, oqs_aes128_load_schedule_no_bitslice, oqs_aes128_ecb_enc_sch_armv8, oqs_aes128_free_schedule_no_bitslice)
@@ -178,6 +178,6 @@ const char *oqs_aes_default_backend_name(void) {
 		return "armv8";
 	}
 #endif
-	(void) cb;
+	(void)cb;
 	return "c";
 }
