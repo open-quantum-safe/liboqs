@@ -92,9 +92,18 @@ For a full list of such options and their default values, consult [.CMake/alg_su
 
 ## OQS_ALGS_ENABLED
 
-A selected algorithm set is enabled. Possible values are "STD" selecting all algorithms standardized by NIST; "NIST_R4" selecting all algorithms evaluated in round 4 of the NIST PQC competition; "NIST_SIG_ONRAMP" selecting algorithms evaluated in the NIST PQC "onramp" standardization for additional signature schemes; "All" (or any other value) leaving each algorithm at its `OQS_ENABLE_*` setting, so algorithms that are disabled by default, such as Classic McEliece, must be enabled explicitly. Parameter setting "STD" minimizes library size but may require re-running code generator scripts in projects integrating `liboqs`; e.g., [oqs-provider](https://github.com/open-quantum-safe/oqs-provider) and [oqs-boringssl](https://github.com/open-quantum-safe/boringssl).
+Restricts the build to a predefined set of algorithms. Possible values are:
 
-**Attention**: If you use any predefined value (`STD` or `NIST_R4` or `NIST_SIG_ONRAMP` as of now) for this variable, the values added via [OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG](#OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG) variables will be ignored.
+- `STD`: algorithms standardized by NIST (ML-KEM, ML-DSA, Falcon and pure SLH-DSA).
+- `NIST_R4`: KEMs from round 4 of the NIST PQC competition (BIKE, Classic McEliece and HQC).
+- `NIST_SIG_ONRAMP`: schemes from the NIST PQC "onramp" for additional signatures that liboqs implements (CROSS, FAEST, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign and UOV).
+- `All` (or any other value): leaves each algorithm at its `OQS_ENABLE_*` setting.
+
+`NIST_R4` and `NIST_SIG_ONRAMP` include every parameter set and platform-specific implementation of the schemes they name. `STD` includes only the standardized parameter sets. The sets are defined in [.CMake/alg_support.cmake](https://github.com/open-quantum-safe/liboqs/blob/main/.CMake/alg_support.cmake).
+
+Parameter setting `STD` minimizes library size but may require re-running code generator scripts in projects integrating `liboqs`; e.g., [oqs-provider](https://github.com/open-quantum-safe/oqs-provider) and [oqs-boringssl](https://github.com/open-quantum-safe/boringssl).
+
+**Attention**: A predefined set (`STD`, `NIST_R4` or `NIST_SIG_ONRAMP`) can only narrow the algorithms enabled via [OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG](#OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG): setting one of those options to `ON` does not add an algorithm outside the set, and an algorithm in the set that is disabled, including by default as Classic McEliece is, stays disabled unless enabled explicitly, e.g. with `-DOQS_ENABLE_KEM_CLASSIC_MCELIECE=ON`.
 
 **Default**: `All`.
 
