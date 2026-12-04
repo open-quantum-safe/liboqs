@@ -13,7 +13,37 @@ Settings exported from the UI carry extra fields (`id`, `source`,
 `source_type`, timestamps). They are not needed for import and are left out
 here.
 
-## Current state (read 2026-11-24)
+## Release branch and tag rulesets
+
+Release branch and tag rulesets were activated on Nov 30, 2026.
+
+Release references include release branches (`release/major.minor`) and release
+tags (`major.minor.patch[-rcN]`). The branch rulesets cover all branches under
+`release/`. The tag rulesets cover all tags. These rulesets are defined across
+four files.
+
+| File                           | Rule | Bypass |
+|--------------------------------|---|---|
+| `release-branch-lifecycles.json` | Restrict branch creation and deletion | `oqs-release-managers` |
+| `release-branch-protection.json` | Block force pushes (non-fast-forward) and require a pull request | No bypass |
+| `release-tag-creation.json`      | Restrict tag creation | `oqs-release-managers` |
+| `release-tag-immutability.json`  | No tag can be updated or deleted | No bypass |
+
+The release lifecycle begins when a release manager creates a new `release/x.y`
+branch. All subsequent changes to the release branch, such as updating the version
+string and release notes, must go through a pull request. The pull request has
+the same requirements as merging into main: one approval, no bypass, automatic
+dismissal of stale approvals, etc. Only release managers can create tags to
+finalize a release. Tags must be immutable. Release managers can delete release
+branches for versions that reach end of life. Tags cannot be deleted.
+
+Note that `release-branch-protection.json` does not require linear commit history.
+This is because liboqs `main` currently contains a merge commit, so enforcing
+linear history on release branch will block release branches from being created.
+
+## Main branch and GitHub pages branch
+
+### Current state (read 2026-11-24)
 
 Two rulesets are live and each file here matches one of them. There is no
 classic branch protection any more.
@@ -37,7 +67,7 @@ How it got here:
   `main-classic-no-force-push-no-delete.json`), whose rules `main.json`
   already includes. `main-proposed.json` was renamed to `main.json`.
 
-## The #2662 ruleset
+### The #2662 ruleset
 
 `main.json` is the ruleset discussed in issue #2662, active since
 2026-11-24. The live ruleset is still named "proposed in #2662", and the
@@ -62,7 +92,7 @@ Settings deliberately left at their current values, each a one-line change if
 wanted later: code owner review off, last-push approval off, conversation
 resolution not required, no required status checks.
 
-## What changes in practice
+### What changes in practice
 
 This section and the two after it were written before the change and are
 kept as the record of what was decided and why. "Now" means the classic rule
@@ -91,7 +121,7 @@ author. Because stale approvals are dismissed on push, the approval must be
 on the final commit. The minimum to land a change becomes two people: an
 author and one approver, with nobody able to go around it.
 
-### Measured against the last year
+#### Measured against the last year
 
 Of the 146 PRs merged into `main` between 2025-11-01 and 2026-11-01:
 
@@ -112,7 +142,7 @@ In other words, about one PR in six would have needed one more action, a
 second maintainer clicking approve, and nothing else about the year's
 history would have changed.
 
-## Risks and how to handle them
+### Risks and how to handle them
 
 - **Dependabot PRs need a human approver.** Thirteen of last year's
   zero-approval merges were Dependabot. Under the proposal the maintainer who
@@ -152,7 +182,7 @@ history would have changed.
   from "admins can" to "nobody can". Nine merges last year were of this
   kind, all small maintainer PRs. This is the behaviour the issue asks for.
 
-## Rollout
+### Rollout
 
 Done. The ruleset ran in `evaluate` mode from 2026-11-02 to 2026-11-24. Rule
 insights for that period show 28 merges into `main`, of which the ruleset

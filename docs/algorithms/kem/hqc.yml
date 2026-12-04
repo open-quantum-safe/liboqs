@@ -7,7 +7,7 @@ website: https://pqc-hqc.org/
 nist-round: 4
 standardization-status: Selected by [NIST](https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf)
   for upcoming standardization
-upstream-maintenance: TBD
+upstream-maintenance: Actively maintained
 upstream-statement-url: null
 oqs-support-tier: 2
 spec-version: v5.1.0
