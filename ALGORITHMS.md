@@ -4,6 +4,12 @@ This file documents the algorithms currently integrated into `liboqs`, with per-
 
 ## Definitions
 
+### Constant-time
+
+The **Constant-time** column records success or failure of a very narrow test suite that this project runs to check whether this property may hold on a specific algorithm: Most notably, only non-optimized code on a limited set of `x86_64` type chips with `gcc` compiler optimization level `-O0` is being checked. Only the algorithm family `ML-KEM` has been subject to further scrutiny. Progress regarding other algorithms is [being tracked in an ongoing issue](https://github.com/open-quantum-safe/liboqs/issues/2691).
+
+Therefore, under no circumstances should a checkbox be understood to mean that any algorithm's implementation bearing this designation in this library possesses this property generally across platforms and build environments.
+
 ### Upstream-maintenance
 
 The **Upstream maintenance** column records the maintenance level the upstream implementation team has committed to, using one of the labels below. A label is only set when the upstream has confirmed it; otherwise the entry reads `TBD`.
