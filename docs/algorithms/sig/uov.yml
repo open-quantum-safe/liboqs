@@ -22,7 +22,7 @@ oqs-support-tier: 3
 nist-round: 3
 spec-version: NIST Round 3
 primary-upstream:
-  source: https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4
+  source: https://github.com/pqov/pqov/commit/7409e038d2bee2e92fed54f2566a0feb93a2cb25
   spdx-license-identifier: CC0 OR Apache-2.0
 parameter-sets:
 - name: OV-Is

@@ -112,16 +112,16 @@ void gf256v_add_neon( uint8_t *accu_b, const uint8_t *a, unsigned _num_byte ) {
 
 static inline
 void gf256v_conditional_add_neon( uint8_t *accu_b, uint8_t predicate, const uint8_t *a, unsigned _num_byte ) {
-    uint8x16_t mm = vdupq_n_u8(-predicate);
+    uint8_t m8 = gf_value_barrier_u32(((uint32_t)0) - predicate);
+    uint8x16_t mm = vdupq_n_u8(m8);
     while ( _num_byte >= 16 ) {
         vst1q_u8( accu_b, (mm & vld1q_u8(a))^vld1q_u8(accu_b) );
         _num_byte -= 16;
         a += 16;
         accu_b += 16;
     }
-    //for(unsigned j=0;j<_num_byte;j++) { accu_b[j] ^= a[j]*predicate; }
     while ( _num_byte-- ) {
-        *accu_b ^= a[0] * predicate;
+        *accu_b ^= a[0] & m8;
         accu_b++;
         a++;
     }
