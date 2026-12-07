@@ -1,0 +1,65 @@
+diff --git a/src/snova_avx2_16.c b/src/snova_avx2_16.c
+index 1670306..c8a08a4 100644
+--- a/src/snova_avx2_16.c
++++ b/src/snova_avx2_16.c
+@@ -7229,29 +7229,10 @@ static void rct_vf_contract_nonaq(rct_vf_ctx *c1) {
+ 	uint8_t *whipped_sig2 = c1->whipped_sig2;
+ 	uint8_t *sum_t1p = c1->sum_t1p;
+ #if RCT_VF_MTK2
+-	static uint16_t rct_vf_ppair[SNOVA_m1 * SNOVA_n * SNOVA_n * 8];
+ 	RCT_SCRATCH _Alignas(32) uint16_t rct_vf_wpair[SNOVA_n * SNOVA_l * 16];
++	const __m256i ppl = _mm256_load_si256((const __m256i *)RCT_VF_PPL);
++	const __m256i pph = _mm256_load_si256((const __m256i *)RCT_VF_PPH);
+ 	{
+-		const __m256i ppl = _mm256_load_si256((const __m256i *)RCT_VF_PPL);
+-		const __m256i pph = _mm256_load_si256((const __m256i *)RCT_VF_PPH);
+-		const int ncell = SNOVA_m1 * SNOVA_n * SNOVA_n;
+-		int c = 0;
+-		for (; c + 2 <= ncell; c += 2)
+-			_mm256_storeu_si256(
+-			    (__m256i *)&rct_vf_ppair[c * 8],
+-			    _mm256_slli_epi16(
+-			        _mm256_cvtepu8_epi16(rct_vf_pack_pair32(
+-			                                 _mm256_loadu_si256((const __m256i *)&pkx->P[c * SNOVA_l2]), ppl, pph)),
+-			        4));
+-		if (c < ncell)
+-			_mm_storeu_si128(
+-			    (__m128i *)&rct_vf_ppair[c * 8],
+-			    _mm256_castsi256_si128(_mm256_slli_epi16(
+-			                               _mm256_cvtepu8_epi16(rct_vf_pack_pair32(
+-			                                       _mm256_zextsi128_si256(
+-			                                               _mm_loadu_si128((const __m128i *)&pkx->P[c * SNOVA_l2])),
+-			                                       ppl, pph)),
+-			                               4)));
+ 		const __m256i wpl = _mm256_load_si256((const __m256i *)RCT_VF_WPL);
+ 		const __m256i wph = _mm256_load_si256((const __m256i *)RCT_VF_WPH);
+ 		for (int rw = 0; rw < SNOVA_n * SNOVA_l; ++rw)
+@@ -7267,7 +7248,27 @@ static void rct_vf_contract_nonaq(rct_vf_ctx *c1) {
+ 		RCT_SCRATCH _Alignas(32) uint8_t sum_t0[SNOVA_n * SNOVA_l * SNOVA_lr32];
+ 		for (int ni = 0; ni < SNOVA_n; ++ni) {
+ 			__m256i acc01 = _mm256_setzero_si256(), acc23 = _mm256_setzero_si256();
+-			const uint16_t *pp = &rct_vf_ppair[(mi * SNOVA_n + ni) * SNOVA_n * 8];
++			_Alignas(32) uint16_t pp[SNOVA_n * 8];
++			{
++				const gf_t *prow = &pkx->P[(size_t)(mi * SNOVA_n + ni) * SNOVA_n * SNOVA_l2];
++				int c = 0;
++				for (; c + 2 <= SNOVA_n; c += 2)
++					_mm256_storeu_si256(
++					    (__m256i *)&pp[c * 8],
++					    _mm256_slli_epi16(
++					        _mm256_cvtepu8_epi16(rct_vf_pack_pair32(
++					                                 _mm256_loadu_si256((const __m256i *)&prow[c * SNOVA_l2]), ppl, pph)),
++					        4));
++				if (c < SNOVA_n)
++					_mm_storeu_si128(
++					    (__m128i *)&pp[c * 8],
++					    _mm256_castsi256_si128(_mm256_slli_epi16(
++					                               _mm256_cvtepu8_epi16(rct_vf_pack_pair32(
++					                                       _mm256_zextsi128_si256(
++					                                               _mm_loadu_si128((const __m128i *)&prow[c * SNOVA_l2])),
++					                                       ppl, pph)),
++					                               4)));
++			}
+ 			for (int nj = 0; nj < SNOVA_n; ++nj)
+ 				for (int k1 = 0; k1 < SNOVA_l; k1++) {
+ 					__m256i wp = _mm256_load_si256(

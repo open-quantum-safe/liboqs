@@ -23,6 +23,7 @@ upstream-statement-url: null
 oqs-support-tier: 3
 primary-upstream:
   source: https://github.com/PQCLAB-SNOVA/S/commit/9b29c1e332cbd85757c8d6362a57b9a8c8298a38
+    with copy_from_upstream patches
   spdx-license-identifier: MIT
 parameter-sets:
 - name: SNOVA_I_K
