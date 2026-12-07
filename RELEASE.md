@@ -38,7 +38,7 @@ language-specific wrappers:
 
 ## Release notes
 
-liboqs 0.17.0 was released on Tuesday, December 8, 2026.
+liboqs 0.17.0 was released on Wednesday, December 9, 2026.
 
 ### Deprecation notice
 
@@ -162,6 +162,8 @@ These can be run using the unified `tests/ct_tooling/ct_test.sh` tool.
 
 ### Bug fixes
 
+- Updated algorithm presets under `OQS_ALGS_ENABLED="<NIST_R4|NIST_SIG_ONRAMP>"`
+[#2757](https://github.com/open-quantum-safe/liboqs/pull/2757)
 - Fixed RDTSC bug on x86_64
 [#2708](https://github.com/open-quantum-safe/liboqs/pull/2708)
 - Fixed XGETBV inline assembly usage in CPU extension detection
