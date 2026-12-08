@@ -43,10 +43,11 @@ linear history on release branch will block release branches from being created.
 
 ## Main branch and GitHub pages branch
 
-### Current state (read 2026-11-24)
+### Current state (read 2026-12-04)
 
-Two rulesets are live and each file here matches one of them. There is no
-classic branch protection any more.
+Six rulesets are live in total and each file here matches one of them: the four
+release rulesets above, and the two below that cover the default branch and
+`gh-pages`. There is no classic branch protection any more.
 
 | File | Ruleset | Branch | Rules | Bypass |
 | --- | --- | --- | --- | --- |
