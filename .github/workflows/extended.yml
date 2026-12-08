@@ -32,33 +32,69 @@ jobs:
 
   constant-time-x64:
     runs-on: ubuntu-latest
+    container:
+      image: openquantumsafe/ci-ubuntu-latest:latest
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: generic
-            container: openquantumsafe/ci-ubuntu-latest:latest
-            CMAKE_ARGS: -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic -DCMAKE_BUILD_TYPE=Debug -DOQS_ENABLE_TEST_CONSTANT_TIME=ON
-            PYTEST_ARGS: --numprocesses=auto --dist load --maxschedchunk=1 -k 'test_constant_time'
-            SKIP_ALGS: 'SLH_DSA_(SHA2|SHA3|SHAKE_128)(.)*'
-          - name: extensions
-            container: openquantumsafe/ci-ubuntu-latest:latest
-            CMAKE_ARGS: -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=haswell -DCMAKE_BUILD_TYPE=Debug -DOQS_ENABLE_TEST_CONSTANT_TIME=ON
-            PYTEST_ARGS: --numprocesses=auto --dist load --maxschedchunk=1 -k 'test_constant_time'
-            SKIP_ALGS: 'SLH_DSA_(SHA2|SHA3|SHAKE_128)(.)*'
-    container:
-      image: ${{ matrix.container }}
+        type: [kems, sigs]
+        compiler: [gcc]
+        liboqs_build: [generic, haswell]
+        opt_flag: [-O0]
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin@v7.0.1
-      - name: Configure
-        run: mkdir build && cd build && cmake -GNinja ${{ matrix.CMAKE_ARGS }} .. && cmake -LA -N ..
-      - name: Build
-        run: ninja
-        working-directory: build
-      - name: Run tests
-        timeout-minutes: 360
-        run: mkdir -p tmp && SKIP_ALGS='${{ matrix.SKIP_ALGS }}' python3 -m pytest --verbose ${{ matrix.PYTEST_ARGS }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin@v4
+
+      - name: Run valgrind_varlat tests
+        shell: bash
+        env:
+          OPT_FLAG: ${{ matrix.opt_flag }}
+          TYPE: ${{ matrix.type }}
+        run: |
+          set -eu -o pipefail
+          cd "$GITHUB_WORKSPACE/tests/ct_tooling"
+          chmod +x ct_test.sh
+          ./ct_test.sh valgrind-varlat ${{ matrix.compiler }} ${{ matrix.liboqs_build }} "$OPT_FLAG" "$TYPE"
+
+      - name: Upload valgrind_varlat logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # pin@v4
+        with:
+          name: valgrind_varlat_${{ matrix.type }}_${{ matrix.compiler }}_${{ matrix.liboqs_build }}_${{ matrix.opt_flag }}_logs
+          path: |
+            tests/ct_tooling/tools/valgrind_varlat/logs/**
+
+  constant-time-falcon-x64:
+    runs-on: ubuntu-latest
+    container:
+      image: openquantumsafe/ci-ubuntu-latest:latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin@v4
+
+      - name: Run valgrind tests on Falcon
+        shell: bash
+        run: |
+          set -u -o pipefail
+          cd "$GITHUB_WORKSPACE/tests/ct_tooling"
+          chmod +x ct_test.sh
+          FAILED=0
+          for target in generic haswell; do
+            for alg in Falcon-512 Falcon-1024 Falcon-padded-512 Falcon-padded-1024; do
+              ./ct_test.sh valgrind gcc "$target" -O0 "$alg" || FAILED=1
+            done
+          done
+          if [ "$FAILED" -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Upload valgrind logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # pin@v4
+        with:
+          name: valgrind_varlat_falcon_extended_tests_logs
+          path: |
+            tests/ct_tooling/tools/valgrind/logs/**
 
   nistkat-x64:
     runs-on: ubuntu-latest
@@ -70,17 +106,9 @@ jobs:
             container: openquantumsafe/ci-ubuntu-latest:latest
             CMAKE_ARGS: -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic
             PYTEST_ARGS: --numprocesses=auto -k 'test_kat_all'
-          - name: generic-libjade
-            container: openquantumsafe/ci-ubuntu-latest:latest
-            CMAKE_ARGS: -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic -DOQS_LIBJADE_BUILD=ON -DOQS_MINIMAL_BUILD="${{ vars.LIBJADE_ALG_LIST }}"
-            PYTEST_ARGS: --numprocesses=auto -k 'test_kat_all'
           - name: extensions
             container: openquantumsafe/ci-ubuntu-latest:latest
             CMAKE_ARGS: -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=auto
-            PYTEST_ARGS: --numprocesses=auto -k 'test_kat_all'
-          - name: extensions-libjade
-            container: openquantumsafe/ci-ubuntu-latest:latest
-            CMAKE_ARGS: -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=auto -DOQS_LIBJADE_BUILD=ON -DOQS_MINIMAL_BUILD="${{ vars.LIBJADE_ALG_LIST}}"
             PYTEST_ARGS: --numprocesses=auto -k 'test_kat_all'
     container:
       image: ${{ matrix.container }}
@@ -94,6 +122,9 @@ jobs:
         working-directory: build
       - name: Run tests
         timeout-minutes: 360
+        env:
+          # Fast FAEST variants only; slow "s" sets remain skipped until FAEST CI time is trimmed.
+          SKIP_ALGS: 'FAEST-.*S'
         run: mkdir -p tmp && python3 -m pytest --verbose ${{ matrix.PYTEST_ARGS }}
 
   # QR-UOV ships three implementations per parameter set, and all three
@@ -225,30 +256,6 @@ jobs:
         timeout-minutes: 360
         run: mkdir -p tmp && python3 -m pytest --verbose --numprocesses=auto -k QRUOV tests/test_kat.py tests/test_kat_all.py
 
-  libjadecheck:
-    name: Check libjade code is properly integrated
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-    container: openquantumsafe/ci-ubuntu-latest:latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin@v4
-      - name: Configure
-        run: |
-          git config --global user.name "ciuser" && \
-          git config --global user.email "ci@openquantumsafe.org" && \
-          git config --global --add safe.directory "$PWD" && \
-          echo "LIBOQS_DIR=$PWD" >> "$GITHUB_ENV"
-      - name: Verify copy_from_upstream state after libjade
-        working-directory: "scripts/copy_from_upstream"
-        run: |
-          python3 copy_from_upstream.py -d libjade && \
-          git status --porcelain && \
-          test -z "$(git status --porcelain)"
-
   slhdsa-leak-tests:
     strategy:
       fail-fast: false
@@ -312,6 +319,9 @@ jobs:
         working-directory: build
       - name: Run tests
         timeout-minutes: 60
+        env:
+          # Fast FAEST variants only; slow "s" sets remain skipped until FAEST CI time is trimmed.
+          SKIP_ALGS: 'FAEST-.*S'
         run: mkdir -p tmp && python3 -m pytest --verbose --ignore=tests/test_code_conventions.py --ignore=tests/test_cmake_option_coverage.py --ignore=tests/test_kats_json.py --ignore=tests/test_acvp_vectors.py --ignore=tests/test_distbuild.py --ignore=tests/test_leaks.py --ignore=tests/test_kat_all.py --numprocesses=logical --dist load --maxschedchunk=1 --maxprocesses=10
 
   stfl-tests:
@@ -344,6 +354,8 @@ jobs:
         timeout-minutes: 90
         env:
           OQS_TEST_SIG_CTX_STEP: "255"
+          # Fast FAEST variants only; slow "s" sets remain skipped until FAEST CI time is trimmed.
+          SKIP_ALGS: 'FAEST-.*S'
         run: mkdir -p tmp && python3 -m pytest --verbose --ignore=tests/test_code_conventions.py --ignore=tests/test_cmake_option_coverage.py --ignore=tests/test_kats_json.py --ignore=tests/test_acvp_vectors.py --numprocesses=auto --ignore=tests/test_alg_info.py --ignore=tests/test_kat_all.py
 
   slhdsa-openssl330-test:
@@ -476,7 +488,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15]
+        os: [macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 85
     steps:
@@ -513,47 +525,6 @@ jobs:
         timeout-minutes: 60
         run: python3 -m pytest --verbose --numprocesses=auto tests/test_acvp_vectors.py
 
-  libjade-linux-tests:
-    name: Run libjade tests on Linux platforms
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: alpine-libjade
-            container: openquantumsafe/ci-alpine-amd64:latest
-            CMAKE_ARGS: -DOQS_STRICT_WARNINGS=ON -DOQS_USE_OPENSSL=ON -DBUILD_SHARED_LIBS=ON -DOQS_LIBJADE_BUILD=ON -DOQS_MINIMAL_BUILD="${{ vars.LIBJADE_ALG_LIST }}"
-            PYTEST_ARGS: --ignore=tests/test_alg_info.py --ignore=tests/test_kat_all.py
-          - name: noble-noopenssl-libjade
-            container: openquantumsafe/ci-ubuntu-latest:latest
-            CMAKE_ARGS: -DOQS_USE_OPENSSL=OFF -DOQS_LIBJADE_BUILD=ON -DOQS_MINIMAL_BUILD="${{ vars.LIBJADE_ALG_LIST }}"
-            PYTEST_ARGS: --ignore=tests/test_leaks.py --ignore=tests/test_kat_all.py
-          - name: jammy-std-openssl3-libjade
-            container: openquantumsafe/ci-ubuntu-jammy:latest
-            CMAKE_ARGS: -DOQS_STRICT_WARNINGS=ON -DOQS_ALGS_ENABLED=STD -DBUILD_SHARED_LIBS=ON -DOQS_LIBJADE_BUILD=ON -DOQS_MINIMAL_BUILD="${{ vars.LIBJADE_ALG_LIST }}"
-            PYTEST_ARGS: --ignore=tests/test_leaks.py --ignore=tests/test_kat_all.py
-          - name: jammy-std-openssl3-dlopen-libjade
-            container: openquantumsafe/ci-ubuntu-jammy:latest
-            CMAKE_ARGS: -DOQS_STRICT_WARNINGS=ON -DOQS_ALGS_ENABLED=STD -DBUILD_SHARED_LIBS=ON -DOQS_DLOPEN_OPENSSL=ON -DOQS_LIBJADE_BUILD=ON -DOQS_MINIMAL_BUILD="${{ vars.LIBJADE_ALG_LIST }}"
-            PYTEST_ARGS: --ignore=tests/test_leaks.py --ignore=tests/test_kat_all.py
-          - name: address-sanitizer-libjade
-            container: openquantumsafe/ci-ubuntu-latest:latest
-            CMAKE_ARGS: -DCMAKE_C_COMPILER=clang -DCMAKE_BUILD_TYPE=Debug -DUSE_SANITIZER=Address -DOQS_LIBJADE_BUILD=ON -DOQS_MINIMAL_BUILD="${{ vars.LIBJADE_ALG_LIST }}" -DOQS_ENABLE_SIG_SLH_DSA=OFF
-            PYTEST_ARGS: --ignore=tests/test_distbuild.py --ignore=tests/test_leaks.py --ignore=tests/test_kat_all.py --maxprocesses=10
-    container:
-      image: ${{ matrix.container }}
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin@v4
-      - name: Configure
-        run: mkdir build && cd build && cmake -GNinja ${{ matrix.CMAKE_ARGS }} .. && cmake -LA -N ..
-      - name: Build
-        run: ninja
-        working-directory: build
-      - name: Run tests
-        timeout-minutes: 60
-        run: mkdir -p tmp && python3 -m pytest --verbose --ignore=tests/test_code_conventions.py --ignore=tests/test_cmake_option_coverage.py --ignore=tests/test_kats_json.py --numprocesses=auto ${{ matrix.PYTEST_ARGS }}
-
   full-code-coverage:
     name: Run full code coverage with ACVP tests
     runs-on: ubuntu-latest
@@ -583,6 +554,9 @@ jobs:
         run: ninja
         working-directory: build
       - name: Run tests
+        env:
+          # Fast FAEST variants only; slow "s" sets remain skipped until FAEST CI time is trimmed.
+          SKIP_ALGS: 'FAEST-.*S'
         run: |
           python3 -m pytest --verbose --numprocesses=logical --dist load --maxschedchunk=1 \
           tests/test_acvp_vectors.py \

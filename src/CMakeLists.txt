@@ -79,6 +79,14 @@ if(OQS_ENABLE_SIG_SDITH)
     add_subdirectory(sig/sdith)
     set(SIG_OBJS ${SIG_OBJS} ${SDITH_OBJS})
 endif()
+if(OQS_ENABLE_SIG_SQISIGN)
+    add_subdirectory(sig/sqisign)
+    set(SIG_OBJS ${SIG_OBJS} ${SQISIGN_OBJS})
+endif()
+if(OQS_ENABLE_SIG_FAEST)
+    add_subdirectory(sig/faest)
+    set(SIG_OBJS ${SIG_OBJS} ${FAEST_OBJS})
+endif()
 ##### OQS_COPY_FROM_UPSTREAM_FRAGMENT_ADD_ALG_OBJECTS_END
 
 # SDitH is imported upstream code that is not yet free of compiler warnings
@@ -139,15 +147,17 @@ if(${OQS_USE_ICICLE})
 endif()
 
 # SDitH (and potentially other algorithms) reference log2() and friends from
-# libm. Link it to the oqs target so the dependency propagates to consumers:
-# static builds otherwise fail to resolve these symbols at final link. The
-# PRIVATE dependency is recorded in the exported target for STATIC liboqs (as
-# libcrypto already is) and baked in as DT_NEEDED for SHARED liboqs. libm lives
-# in the CRT on Windows, so find_library() returns NOTFOUND there and is skipped.
-find_library(OQS_LIBM m)
-if(OQS_LIBM)
-    target_link_libraries(oqs PRIVATE ${OQS_LIBM})
-    target_link_libraries(oqs-internal PRIVATE ${OQS_LIBM})
+# libm. Declare it as a PRIVATE dependency so the requirement propagates to
+# consumers: static builds otherwise fail to resolve these symbols at their
+# final link. Use the bare "m" link item rather than an absolute path from
+# find_library() so (a) the exported target stays relocatable instead of baking
+# in the builder's libm path, and (b) cross-compiling consumers resolve libm
+# from their own sysroot/linker search path. MSVC keeps the math functions in
+# the CRT and ships no separate m library, so it is skipped.
+if(NOT MSVC)
+    target_link_libraries(oqs PRIVATE m)
+    target_link_libraries(oqs-internal PRIVATE m)
+    set(_oqs_pkgconfig_libs_private "-lm")
 endif()
 
 target_include_directories(oqs
@@ -200,11 +210,7 @@ write_basic_package_version_file(
 )
 
 if(OQS_USE_OPENSSL)
-    set(_oqs_pkgconfig_requires_private openssl)
-endif()
-
-if(OQS_LIBM)
-    set(_oqs_pkgconfig_libs_private "-lm")
+    set(_oqs_pkgconfig_requires_private "openssl >= 3.0")
 endif()
 
 # generate pkg-config file

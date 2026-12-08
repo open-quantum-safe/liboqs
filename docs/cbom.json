@@ -2,23 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:1902a28f-41dc-40cb-9f24-b45e8980ad1c",
+  "serialNumber": "urn:uuid:53991fc0-3d40-4945-b213-33fe0c58955b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-10-21T19:46:14.525685+00:00",
+    "timestamp": "2026-11-24T16:20:08.460101+00:00",
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@eb61e0df7fb9eb34d0a1d54f16b2c5a5085c467c",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c",
       "name": "liboqs",
-      "version": "eb61e0df7fb9eb34d0a1d54f16b2c5a5085c467c"
+      "version": "5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@eb61e0df7fb9eb34d0a1d54f16b2c5a5085c467c",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c",
       "name": "liboqs",
-      "version": "eb61e0df7fb9eb34d0a1d54f16b2c5a5085c467c"
+      "version": "5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c"
     },
     {
       "type": "cryptographic-asset",
@@ -982,6 +982,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:HQC-1:x86_64:x86_64",
+      "name": "HQC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "HQC-1",
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:HQC-3:ref:generic",
       "name": "HQC",
       "cryptoProperties": {
@@ -1002,6 +1022,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:HQC-3:x86_64:x86_64",
+      "name": "HQC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "HQC-3",
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:HQC-5:ref:generic",
       "name": "HQC",
       "cryptoProperties": {
@@ -1017,6 +1057,26 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:HQC-5:x86_64:x86_64",
+      "name": "HQC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "HQC-5",
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -1082,46 +1142,6 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "alg:Kyber512:jasmin_ref:x86_64",
-      "name": "Kyber",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "parameterSetIdentifier": "Kyber512",
-          "primitive": "kem",
-          "executionEnvironment": "software-plain-ram",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "nistQuantumSecurityLevel": 1,
-          "implementationPlatform": "x86_64"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "alg:Kyber512:jasmin_avx2:x86_64",
-      "name": "Kyber",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "parameterSetIdentifier": "Kyber512",
-          "primitive": "kem",
-          "executionEnvironment": "software-plain-ram",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "nistQuantumSecurityLevel": 1,
-          "implementationPlatform": "x86_64"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
       "bom-ref": "alg:Kyber768:ref:generic",
       "name": "Kyber",
       "cryptoProperties": {
@@ -1177,46 +1197,6 @@
           ],
           "nistQuantumSecurityLevel": 3,
           "implementationPlatform": "armv8-a"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "alg:Kyber768:jasmin_ref:x86_64",
-      "name": "Kyber",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "parameterSetIdentifier": "Kyber768",
-          "primitive": "kem",
-          "executionEnvironment": "software-plain-ram",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "nistQuantumSecurityLevel": 3,
-          "implementationPlatform": "x86_64"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "alg:Kyber768:jasmin_avx2:x86_64",
-      "name": "Kyber",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "parameterSetIdentifier": "Kyber768",
-          "primitive": "kem",
-          "executionEnvironment": "software-plain-ram",
-          "cryptoFunctions": [
-            "keygen",
-            "encapsulate",
-            "decapsulate"
-          ],
-          "nistQuantumSecurityLevel": 3,
-          "implementationPlatform": "x86_64"
         }
       }
     },
@@ -2397,6 +2377,246 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-128S:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-128S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-128F:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-128F",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-128S:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-128S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-128F:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-128F",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-192S:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-192S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-192F:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-192F",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-192S:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-192S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-192F:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-192F",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-256S:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-256S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-256F:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-256F",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-256S:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-256S",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:FAEST-EM-256F:ref:generic",
+      "name": "FAEST",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "FAEST-EM-256F",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
         }
       }
     },
@@ -9902,6 +10122,126 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p324-3:ref:generic",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p324-3",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p324-3:broadwell:x86_64",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p324-3",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p500-27:ref:generic",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p500-27",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p500-27:broadwell:x86_64",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p500-27",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p664-17:ref:generic",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p664-17",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "generic"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:SQIsign-p664-17:broadwell:x86_64",
+      "name": "SQIsign",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "SQIsign-p664-17",
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "x86_64"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:OV-Is:ref:generic",
       "name": "UOV",
       "cryptoProperties": {
@@ -10647,7 +10987,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-quantum-safe/liboqs@eb61e0df7fb9eb34d0a1d54f16b2c5a5085c467c",
+      "ref": "pkg:github/open-quantum-safe/liboqs@5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c",
       "provides": [
         "alg:BIKE-L1:master:x86_64",
         "alg:BIKE-L3:master:x86_64",
@@ -10697,18 +11037,17 @@
         "alg:eFrodoKEM-1344-SHAKE:master:generic",
         "alg:eFrodoKEM-1344-SHAKE:master:x86_64",
         "alg:HQC-1:ref:generic",
+        "alg:HQC-1:x86_64:x86_64",
         "alg:HQC-3:ref:generic",
+        "alg:HQC-3:x86_64:x86_64",
         "alg:HQC-5:ref:generic",
+        "alg:HQC-5:x86_64:x86_64",
         "alg:Kyber512:ref:generic",
         "alg:Kyber512:avx2:x86_64",
         "alg:Kyber512:aarch64:armv8-a",
-        "alg:Kyber512:jasmin_ref:x86_64",
-        "alg:Kyber512:jasmin_avx2:x86_64",
         "alg:Kyber768:ref:generic",
         "alg:Kyber768:avx2:x86_64",
         "alg:Kyber768:aarch64:armv8-a",
-        "alg:Kyber768:jasmin_ref:x86_64",
-        "alg:Kyber768:jasmin_avx2:x86_64",
         "alg:Kyber1024:ref:generic",
         "alg:Kyber1024:avx2:x86_64",
         "alg:Kyber1024:aarch64:armv8-a",
@@ -10768,6 +11107,18 @@
         "alg:cross-rsdpg-256-fast:avx2:x86_64",
         "alg:cross-rsdpg-256-small:clean:generic",
         "alg:cross-rsdpg-256-small:avx2:x86_64",
+        "alg:FAEST-128S:ref:generic",
+        "alg:FAEST-128F:ref:generic",
+        "alg:FAEST-EM-128S:ref:generic",
+        "alg:FAEST-EM-128F:ref:generic",
+        "alg:FAEST-192S:ref:generic",
+        "alg:FAEST-192F:ref:generic",
+        "alg:FAEST-EM-192S:ref:generic",
+        "alg:FAEST-EM-192F:ref:generic",
+        "alg:FAEST-256S:ref:generic",
+        "alg:FAEST-256F:ref:generic",
+        "alg:FAEST-EM-256S:ref:generic",
+        "alg:FAEST-EM-256F:ref:generic",
         "alg:Falcon-512:clean:generic",
         "alg:Falcon-512:avx2:x86_64",
         "alg:Falcon-512:aarch64:armv8-a",
@@ -11143,6 +11494,12 @@
         "alg:SNOVA_V_S_AES:avx2:x86_64",
         "alg:SNOVA_V_S_AES:neon:armv8-a",
         "alg:SNOVA_V_S_AES:memopt:generic",
+        "alg:SQIsign-p324-3:ref:generic",
+        "alg:SQIsign-p324-3:broadwell:x86_64",
+        "alg:SQIsign-p500-27:ref:generic",
+        "alg:SQIsign-p500-27:broadwell:x86_64",
+        "alg:SQIsign-p664-17:ref:generic",
+        "alg:SQIsign-p664-17:broadwell:x86_64",
         "alg:OV-Is:ref:generic",
         "alg:OV-Is:neon:armv8-a",
         "alg:OV-Is:avx2:x86_64",
@@ -11514,13 +11871,31 @@
       ]
     },
     {
+      "ref": "alg:HQC-1:x86_64:x86_64",
+      "dependsOn": [
+        "alg:sha3"
+      ]
+    },
+    {
       "ref": "alg:HQC-3:ref:generic",
       "dependsOn": [
         "alg:sha3"
       ]
     },
     {
+      "ref": "alg:HQC-3:x86_64:x86_64",
+      "dependsOn": [
+        "alg:sha3"
+      ]
+    },
+    {
       "ref": "alg:HQC-5:ref:generic",
+      "dependsOn": [
+        "alg:sha3"
+      ]
+    },
+    {
+      "ref": "alg:HQC-5:x86_64:x86_64",
       "dependsOn": [
         "alg:sha3"
       ]
@@ -11913,6 +12288,90 @@
       "ref": "alg:cross-rsdpg-256-small:avx2:x86_64",
       "dependsOn": [
         "alg:sha3"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-128S:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-128F:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-EM-128S:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-EM-128F:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-192S:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-192F:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-EM-192S:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-EM-192F:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-256S:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-256F:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-EM-256S:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:FAEST-EM-256F:ref:generic",
+      "dependsOn": [
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12582,7 +13041,8 @@
     {
       "ref": "alg:QRUOV-1q127L10-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12594,7 +13054,8 @@
     {
       "ref": "alg:QRUOV-1q127L3-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12606,7 +13067,8 @@
     {
       "ref": "alg:QRUOV-1q31L10-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12618,7 +13080,8 @@
     {
       "ref": "alg:QRUOV-1q31L3-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12630,7 +13093,8 @@
     {
       "ref": "alg:QRUOV-1q7L10-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12642,7 +13106,8 @@
     {
       "ref": "alg:QRUOV-3q127L10-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12654,7 +13119,8 @@
     {
       "ref": "alg:QRUOV-3q127L3-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12666,7 +13132,8 @@
     {
       "ref": "alg:QRUOV-3q31L10-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12678,7 +13145,8 @@
     {
       "ref": "alg:QRUOV-3q31L3-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12690,7 +13158,8 @@
     {
       "ref": "alg:QRUOV-3q7L10-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12702,7 +13171,8 @@
     {
       "ref": "alg:QRUOV-5q127L10-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12714,7 +13184,8 @@
     {
       "ref": "alg:QRUOV-5q127L3-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12726,7 +13197,8 @@
     {
       "ref": "alg:QRUOV-5q31L10-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12738,7 +13210,8 @@
     {
       "ref": "alg:QRUOV-5q31L3-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -12750,7 +13223,8 @@
     {
       "ref": "alg:QRUOV-5q7L10-aes:avx2:x86_64",
       "dependsOn": [
-        "alg:sha3"
+        "alg:sha3",
+        "alg:aes"
       ]
     },
     {
@@ -13345,6 +13819,42 @@
       "dependsOn": [
         "alg:sha3",
         "alg:aes"
+      ]
+    },
+    {
+      "ref": "alg:SQIsign-p324-3:ref:generic",
+      "dependsOn": [
+        "alg:sha3"
+      ]
+    },
+    {
+      "ref": "alg:SQIsign-p324-3:broadwell:x86_64",
+      "dependsOn": [
+        "alg:sha3"
+      ]
+    },
+    {
+      "ref": "alg:SQIsign-p500-27:ref:generic",
+      "dependsOn": [
+        "alg:sha3"
+      ]
+    },
+    {
+      "ref": "alg:SQIsign-p500-27:broadwell:x86_64",
+      "dependsOn": [
+        "alg:sha3"
+      ]
+    },
+    {
+      "ref": "alg:SQIsign-p664-17:ref:generic",
+      "dependsOn": [
+        "alg:sha3"
+      ]
+    },
+    {
+      "ref": "alg:SQIsign-p664-17:broadwell:x86_64",
+      "dependsOn": [
+        "alg:sha3"
       ]
     },
     {
