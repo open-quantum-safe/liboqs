@@ -103,7 +103,9 @@ Restricts the build to a predefined set of algorithms. Possible values are:
 
 Parameter setting `STD` minimizes library size but may require re-running code generator scripts in projects integrating `liboqs`; e.g., [oqs-provider](https://github.com/open-quantum-safe/oqs-provider) and [oqs-boringssl](https://github.com/open-quantum-safe/boringssl).
 
-**Attention**: A predefined set (`STD`, `NIST_R4` or `NIST_SIG_ONRAMP`) can only narrow the algorithms enabled via [OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG](#OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG): setting one of those options to `ON` does not add an algorithm outside the set, and an algorithm in the set that is disabled, including by default as Classic McEliece is, stays disabled unless enabled explicitly, e.g. with `-DOQS_ENABLE_KEM_CLASSIC_MCELIECE=ON`.
+**Attention** The `OQS_ENABLE_<KEM|SIG|SIG_STFL>_ALG` options take precedence over `OQS_ALGS_ENABLED`.
+In particular, Classic McEliece will remain disabled at compile time with `OQS_ALGS_ENABLED="NIST_R4"` alone. 
+Use `OQS_ENABLE_KEM_CLASSIC_MCELIECE=ON` or `OQS_MINIMAL_BUILD` to enable Classic McEliece.
 
 **Default**: `All`.
 
