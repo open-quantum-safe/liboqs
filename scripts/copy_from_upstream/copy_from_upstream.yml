@@ -101,7 +101,7 @@ upstreams:
     name: pqov
     git_url: https://github.com/pqov/pqov.git
     git_branch: main
-    git_commit: fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4
+    git_commit: 7409e038d2bee2e92fed54f2566a0feb93a2cb25
     sig_scheme_path: '.'
     sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
   -
