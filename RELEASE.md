@@ -1,4 +1,4 @@
-# liboqs version 0.17.0-rc1
+# liboqs version 0.17.0
 
 The **Open Quantum Safe (OQS) project** has the goal of developing and
 prototyping quantum-resistant cryptography. More information on OQS can be
@@ -38,7 +38,7 @@ language-specific wrappers:
 
 ## Release notes
 
-liboqs 0.17.0-rc1 was released on Tuesday, December 1, 2026.
+liboqs 0.17.0 was released on Wednesday, December 9, 2026.
 
 ### Deprecation notice
 
@@ -67,7 +67,7 @@ which will be removed entirely in the 0.18.0 release.
   of upstream maintenance, `OQS_ENABLE_KEM_CLASSIC_MCELIECE` now defaults to
   `OFF`; configure with `-DOQS_ENABLE_KEM_CLASSIC_MCELIECE=ON` to build it.
   `OQS_ALGS_ENABLED=NIST_R4` still enables every Classic McEliece parameter set.
-  liboqs version 0.18.0 is planned to remove Classsic McElice entirely.
+  liboqs version 0.18.0 is planned to remove Classic McEliece entirely.
   [#2640](https://github.com/open-quantum-safe/liboqs/pull/2640)
 - **MQOM v2 was replaced by MQOM v3.** The `mqom2_*` algorithm identifiers are
   removed and the NIST round 3 `mqom3_*` parameter sets are added. MQOM v3 is a
@@ -88,6 +88,8 @@ which will be removed entirely in the 0.18.0 release.
 
 ### Security issues
 
+- Fixed thread-unsafe static `rct_vf_ppair` buffer in SNOVA AVX2 verify
+[#2762](https://github.com/open-quantum-safe/liboqs/pull/2762)
 - Fixed out-of-bounds read in SLH-DSA verification on a short signature
 [#2587](https://github.com/open-quantum-safe/liboqs/pull/2587)
 - Added missing signature length check in CROSS `crypto_sign_verify`
@@ -160,6 +162,8 @@ These can be run using the unified `tests/ct_tooling/ct_test.sh` tool.
 
 ### Bug fixes
 
+- Updated algorithm presets under `OQS_ALGS_ENABLED="<NIST_R4|NIST_SIG_ONRAMP>"`
+[#2757](https://github.com/open-quantum-safe/liboqs/pull/2757)
 - Fixed RDTSC bug on x86_64
 [#2708](https://github.com/open-quantum-safe/liboqs/pull/2708)
 - Fixed XGETBV inline assembly usage in CPU extension detection
