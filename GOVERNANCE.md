@@ -108,7 +108,6 @@ Votes are to be executed by way of open GitHub discussions. No quorum is needed 
 
 @baentsch
 @dstebila
-@xuganyu96
 
 ### Committers
 
@@ -118,7 +117,6 @@ Votes are to be executed by way of open GitHub discussions. No quorum is needed 
 @dstebila
 @mkannwischer
 @RodriM11
-@xuganyu96
 @owaldron
 
 ## Former Maintainers and Committers
@@ -128,6 +126,7 @@ OQS is grateful to the following individuals who have previously served as Maint
 ### Emeritus Maintainers
 
 @SWilson4
+@xuganyu96
 
 ### Emeritus Committers
 
@@ -136,6 +135,7 @@ OQS is grateful to the following individuals who have previously served as Maint
 @Martyrshot
 @praveksharma
 @SWilson4
+@xuganyu96
 @vsoftco
 
 ## Afterword
