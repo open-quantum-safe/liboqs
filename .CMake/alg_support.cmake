@@ -4,48 +4,48 @@ include(CMakeDependentOption)
 
 # Switch off all algs except for those passed in the alglist
 function(filter_algs alglist)
-  # Set every OQS_ENABLE_* variable =OFF unless one of the following conditions holds:
-  #  1. the switch for one of the requested minimal build algorithm's family, e.g OQS_ENABLE_KEM_KYBER
-  #  2. the switch for one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768.
-  #  3. the switch for platform-specific ("_aesni" or "_avx2") implementation of
-  #     one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768_avx2.
+    # Set every OQS_ENABLE_* variable =OFF unless one of the following conditions holds:
+    #  1. the switch for one of the requested minimal build algorithm's family, e.g OQS_ENABLE_KEM_KYBER
+    #  2. the switch for one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768.
+    #  3. the switch for platform-specific ("_aesni" or "_avx2") implementation of
+    #     one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768_avx2.
 
-  get_cmake_property(_vars VARIABLES)
-  list(FILTER _vars INCLUDE REGEX "^OQS_ENABLE_..._") # Only process OQS_ENABLE_* variables to avoid CMP0218 warnings with CMake >= 4.4.
-  foreach (_var ${_vars})
-      if(NOT _var MATCHES "_AVAILABLE$" AND ${_var})
-          set(${_var} OFF PARENT_SCOPE)
-          # Case 1, family name
-	  foreach (_alg ${ARGV0})
-             string(TOUPPER ${_alg} upalg)
-	     if("OQS_ENABLE_${upalg}" MATCHES "^${_var}" OR  "^${_var}" MATCHES "OQS_ENABLE_${_alg}")
-                 set(${_var} ON PARENT_SCOPE)
-             endif()
-          endforeach()
-          # Case 2, exact match
-	  foreach (_alg ${ARGV0})
-	     if(${_var}X STREQUAL "OQS_ENABLE_${_alg}X")
-                 set(${_var} ON PARENT_SCOPE)
-             endif()
-          endforeach()
-          # Case 3, platform specific
-          string(REPLACE "_aesni" "" _var_base ${_var})
-          string(REPLACE "_avx2" "" _var_base ${_var_base})
-          string(REPLACE "_avx" "" _var_base ${_var_base})
-          string(REPLACE "_x86_64" "" _var_base ${_var_base})
-          string(REPLACE "_aarch64" "" _var_base ${_var_base})
-          string(REPLACE "_icicle_cuda" "" _var_base ${_var_base})
-          string(REPLACE "_cuda" "" _var_base ${_var_base})
-	  foreach (_alg ${ARGV0})
-            if(${_var}_AVAILABLE)
-              if(${_var_base}X STREQUAL ${_alg}X)
-                  set(${_var} ON PARENT_SCOPE)
-              endif()
-            endif()
-          endforeach()
-      endif()
-  endforeach()
-  message(STATUS "Algorithms filtered for ${ARGV0}")
+    get_cmake_property(_vars VARIABLES)
+    list(FILTER _vars INCLUDE REGEX "^OQS_ENABLE_..._") # Only process OQS_ENABLE_* variables to avoid CMP0218 warnings with CMake >= 4.4.
+    foreach (_var ${_vars})
+        if(NOT _var MATCHES "_AVAILABLE$" AND ${_var})
+            set(${_var} OFF PARENT_SCOPE)
+            # Case 1, family name
+            foreach (_alg ${ARGV0})
+                string(TOUPPER ${_alg} upalg)
+                if("OQS_ENABLE_${upalg}" MATCHES "^${_var}" OR  "^${_var}" MATCHES "OQS_ENABLE_${_alg}")
+                    set(${_var} ON PARENT_SCOPE)
+                endif()
+            endforeach()
+            # Case 2, exact match
+            foreach (_alg ${ARGV0})
+                if(${_var}X STREQUAL "OQS_ENABLE_${_alg}X")
+                    set(${_var} ON PARENT_SCOPE)
+                endif()
+            endforeach()
+            # Case 3, platform specific
+            string(REPLACE "_aesni" "" _var_base ${_var})
+            string(REPLACE "_avx2" "" _var_base ${_var_base})
+            string(REPLACE "_avx" "" _var_base ${_var_base})
+            string(REPLACE "_x86_64" "" _var_base ${_var_base})
+            string(REPLACE "_aarch64" "" _var_base ${_var_base})
+            string(REPLACE "_icicle_cuda" "" _var_base ${_var_base})
+            string(REPLACE "_cuda" "" _var_base ${_var_base})
+            foreach (_alg ${ARGV0})
+                if(${_var}_AVAILABLE)
+                    if(${_var_base}X STREQUAL ${_alg}X)
+                        set(${_var} ON PARENT_SCOPE)
+                    endif()
+                endif()
+            endforeach()
+        endif()
+    endforeach()
+    message(STATUS "Algorithms filtered for ${ARGV0}")
 endfunction()
 
 if(DEFINED OQS_KEM_DEFAULT)
@@ -516,6 +516,9 @@ if(NOT DEFINED OQS_ALGS_ENABLED OR OQS_ALGS_ENABLED STREQUAL "")
 	set(OQS_ALGS_ENABLED "All")
 endif()
 
+# Predefined algorithm sets selected by OQS_ALGS_ENABLED; see CONFIGURE.md.
+# An entry passed to filter_algs may be an algorithm family (e.g. SIG_mayo),
+# which keeps all of that family's parameter sets and implementations.
 if(NOT ((OQS_MINIMAL_BUILD STREQUAL "") OR (OQS_MINIMAL_BUILD STREQUAL "OFF")))
 	filter_algs("${OQS_MINIMAL_BUILD}")
 elseif (${OQS_ALGS_ENABLED} STREQUAL "STD")
@@ -523,9 +526,25 @@ elseif (${OQS_ALGS_ENABLED} STREQUAL "STD")
 	filter_algs("KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87;SIG_falcon_512;SIG_falcon_1024;SIG_falcon_padded_512;SIG_falcon_padded_1024;SIG_slh_dsa_pure_sha2_128s;SIG_slh_dsa_pure_sha2_128f;SIG_slh_dsa_pure_sha2_192s;SIG_slh_dsa_pure_sha2_192f;SIG_slh_dsa_pure_sha2_256s;SIG_slh_dsa_pure_sha2_256f;SIG_slh_dsa_pure_shake_128s;SIG_slh_dsa_pure_shake_128f;SIG_slh_dsa_pure_shake_192s;SIG_slh_dsa_pure_shake_192f;SIG_slh_dsa_pure_shake_256s;SIG_slh_dsa_pure_shake_256f")
 ##### OQS_COPY_FROM_UPSTREAM_FRAGMENT_LIST_STANDARDIZED_ALGS_END
 elseif(${OQS_ALGS_ENABLED} STREQUAL "NIST_R4")
-	filter_algs("KEM_classic_mceliece_348864;KEM_classic_mceliece_348864f;KEM_classic_mceliece_460896;KEM_classic_mceliece_460896f;KEM_classic_mceliece_6688128;KEM_classic_mceliece_6688128f;KEM_classic_mceliece_6960119;KEM_classic_mceliece_6960119f;KEM_classic_mceliece_8192128;KEM_classic_mceliece_8192128f;KEM_hqc_128;KEM_hqc_192;KEM_hqc_256;KEM_bike_l1;KEM_bike_l3;KEM_bike_l5")
+    set(OQS_NIST_R4_ALGS
+        KEM_bike
+        KEM_classic_mceliece
+        KEM_hqc
+    )
+    filter_algs("${OQS_NIST_R4_ALGS}")
 elseif(${OQS_ALGS_ENABLED} STREQUAL "NIST_SIG_ONRAMP")
-	filter_algs("SIG_mayo_1;SIG_mayo_2;SIG_mayo_3;SIG_mayo_5;SIG_cross_rsdp_128_balanced;SIG_cross_rsdp_128_fast;SIG_cross_rsdp_128_small;SIG_cross_rsdp_192_balanced;SIG_cross_rsdp_192_fast;SIG_cross_rsdp_192_small;SIG_cross_rsdp_256_balanced;SIG_cross_rsdp_256_fast;SIG_cross_rsdp_256_small;SIG_cross_rsdpg_128_balanced;SIG_cross_rsdpg_128_fast;SIG_cross_rsdpg_128_small;SIG_cross_rsdpg_192_balanced;SIG_cross_rsdpg_192_fast;SIG_cross_rsdpg_192_small;SIG_cross_rsdpg_256_balanced;SIG_cross_rsdpg_256_fast;SIG_cross_rsdpg_256_small;SIG_uov_ov_Ip;SIG_uov_ov_Is;SIG_uov_ov_III;SIG_uov_ov_V;SIG_uov_ov_Ip_pkc;SIG_uov_ov_Is_pkc;SIG_uov_ov_III_pkc;SIG_uov_ov_V_pkc;SIG_uov_ov_Ip_pkc_skc;SIG_uov_ov_Is_pkc_skc;SIG_uov_ov_III_pkc_skc;SIG_uov_ov_V_pkc_skc;SIG_snova_SNOVA_I_K;SIG_snova_SNOVA_I_K_AES;SIG_snova_SNOVA_I_B;SIG_snova_SNOVA_I_B_AES;SIG_snova_SNOVA_I_S;SIG_snova_SNOVA_I_S_AES;SIG_snova_SNOVA_III_K;SIG_snova_SNOVA_III_K_AES;SIG_snova_SNOVA_III_B;SIG_snova_SNOVA_III_B_AES;SIG_snova_SNOVA_III_S;SIG_snova_SNOVA_III_S_AES;SIG_snova_SNOVA_V_K;SIG_snova_SNOVA_V_K_AES;SIG_snova_SNOVA_V_B;SIG_snova_SNOVA_V_B_AES;SIG_snova_SNOVA_V_S;SIG_snova_SNOVA_V_S_AES")
+    set(OQS_NIST_SIG_ONRAMP_ALGS
+        SIG_cross
+        SIG_faest
+        SIG_mayo
+        SIG_mqom
+        SIG_qruov
+        SIG_sdith
+        SIG_snova
+        SIG_sqisign
+        SIG_uov
+    )
+    filter_algs("${OQS_NIST_SIG_ONRAMP_ALGS}")
 else()
 	message(STATUS "Alg enablement unchanged")
 endif()
