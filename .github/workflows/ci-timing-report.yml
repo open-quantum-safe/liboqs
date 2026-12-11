@@ -17,13 +17,6 @@ on:
   workflow_run:
     workflows: ["Pull request tests", "Push tests", "Main branch tests"]
     types: [completed]
-  # ===== BEGIN TEMPORARY DEMO (delete this block before merging) =====
-  # Lets this same-repo PR demonstrate the comment on itself before the workflow
-  # is on the default branch (workflow_run/workflow_dispatch only fire from the
-  # default branch). Reports on the PR's own latest completed "Pull request
-  # tests" run, so re-run this job once that CI has gone green.
-  pull_request:
-  # ===== END TEMPORARY DEMO =====
 
 permissions:
   contents: read
