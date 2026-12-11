@@ -1,21 +1,23 @@
 {
-  "name": "main: pull request and linear history (classic rule 925128, admin-bypassable part)",
+  "name": "Release branch protection",
   "target": "branch",
   "enforcement": "active",
   "conditions": {
     "ref_name": {
-      "include": ["refs/heads/main"],
+      "include": [
+        "refs/heads/release/**/*"
+      ],
       "exclude": []
     }
   },
   "rules": [
     {
-      "type": "required_linear_history"
+      "type": "non_fast_forward"
     },
     {
       "type": "pull_request",
       "parameters": {
-        "required_approving_review_count": 2,
+        "required_approving_review_count": 1,
         "dismiss_stale_reviews_on_push": true,
         "require_code_owner_review": false,
         "require_last_push_approval": false,
@@ -23,11 +25,5 @@
       }
     }
   ],
-  "bypass_actors": [
-    {
-      "actor_id": 5,
-      "actor_type": "RepositoryRole",
-      "bypass_mode": "always"
-    }
-  ]
+  "bypass_actors": []
 }

@@ -121,6 +121,7 @@ upstreams:
     sig_scheme_path: '.'
     sig_meta_path: 'liboqs/META/{pretty_name_full}_META.yml'
     common_meta_path: 'liboqs/META/snova_common_META.yml'
+    patches: [snova-avx2-thread-safe-verify.patch]
   -
     name: mqom
     git_url: https://github.com/mqom/mqom-v3.git
