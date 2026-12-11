@@ -92,7 +92,7 @@ def render_alg_support_tbl(doc_dir: str, anchor_alg_name: bool = False) -> str:
     yaml_paths.sort()
     rows = [ALG_SUPPORT_HEADER]
     for yaml_path in yaml_paths:
-        with open(yaml_path) as f:
+        with open(yaml_path, encoding="utf-8") as f:
             algdata = yaml.safe_load(f)
         alg_name = algdata["name"]
         # kem, sig or sig_stfl
@@ -146,11 +146,11 @@ def update_readme(liboqs_dir: str):
     readme_path = os.path.join(liboqs_dir, "README.md")
     fragment_start = "<!-- OQS_TEMPLATE_FRAGMENT_ALG_SUPPORT_START -->\n"
     fragment_end = "<!-- OQS_TEMPLATE_FRAGMENT_ALG_SUPPORT_END -->"
-    with open(readme_path, "r") as f:
+    with open(readme_path, "r", encoding="utf-8") as f:
         readme = f.read()
         fragment_start_loc = readme.find(fragment_start) + len(fragment_start)
         fragment_end_loc = readme.find(fragment_end)
-    with open(readme_path, "w") as f:
+    with open(readme_path, "w", encoding="utf-8") as f:
         f.write(readme[:fragment_start_loc])
         f.write(md_str)
         f.write(readme[fragment_end_loc:])
