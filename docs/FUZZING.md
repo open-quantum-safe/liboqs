@@ -35,7 +35,20 @@ cmake -GNinja -DOQS_BUILD_FUZZ_TESTS=ON ..
 ninja
 ```
 
-`OQS_BUILD_FUZZ_TESTS` will build two test binaries: `tests/fuzz_test_sig` and `tests/fuzz_test_kem`.
+`OQS_BUILD_FUZZ_TESTS` builds the fuzz test binaries under `tests/`, including
+`fuzz_test_sig`, `fuzz_test_kem`, the stateful-signature harnesses, and
+`fuzz_test_sig_verify`.
+
+`fuzz_test_sig_verify` targets the `OQS_SIG_verify` path with an
+attacker-controlled public key and signature (rather than signing freshly
+generated material and only mutating the message, as `fuzz_test_sig` does),
+reflecting that in a real protocol the signature — and often the public key —
+arrive from the wire. Per input it either fills the public key and signature
+straight from the fuzz data (reaching the length/format rejection and parsing
+paths) or starts from a genuine keypair and signature and flips bits, asserting
+that a changed signature or public key is never accepted. Randomness is seeded
+from the input (via `srand`/`rand`, as in `fuzz_test_sig`) so a crash replays
+deterministically on the same libc.
 
 The fuzzer will run indefinitely or;
 - until it finds a bug and crashes,
