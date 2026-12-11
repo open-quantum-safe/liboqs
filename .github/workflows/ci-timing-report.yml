@@ -46,18 +46,6 @@ jobs:
             // --- resolve the run to report on ----------------------------------
             // Production: the completed run that triggered us (workflow_run).
             let run = context.payload.workflow_run;
-            // ===== BEGIN TEMPORARY DEMO (delete this block before merging) =====
-            // pull_request demo: look up this PR's own latest completed
-            // "Pull request tests" run and report on that.
-            if (!run) {
-              const sha = context.payload.pull_request?.head?.sha;
-              const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo,
-                { owner, repo, event: 'pull_request', status: 'completed',
-                  head_sha: sha, per_page: 100 });
-              run = runs.find(r => r.name === 'Pull request tests');
-              if (!run) { core.info(`No completed "Pull request tests" run for ${sha} yet; re-run once CI is green.`); return; }
-            }
-            // ===== END TEMPORARY DEMO =====
 
             // pr.yml and push.yml cancel superseded runs; skip those so their
             // partial numbers don't overwrite the report.
