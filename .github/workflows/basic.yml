@@ -196,6 +196,14 @@ jobs:
         run: ./tests/fuzz_test_sig -max_total_time=30
         working-directory: ${{ env.RANDOM_BUILD_DIR }}
 
+      - name: Build verify-path fuzzer
+        run: ninja fuzz_test_sig_verify
+        working-directory: ${{ env.RANDOM_BUILD_DIR }}
+
+      - name: Short fuzz check, verify path (30s)
+        run: ./tests/fuzz_test_sig_verify -max_total_time=30
+        working-directory: ${{ env.RANDOM_BUILD_DIR }}
+
   nixflakecheck:
     name: Check that Nix flake has correct syntax and can build
     needs: [workflowcheck]
