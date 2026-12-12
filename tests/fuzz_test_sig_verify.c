@@ -17,15 +17,24 @@
 //
 // Two strategies, chosen per input by a flag bit, because they reach different
 // code:
-//   WIRE  - fill the public key and signature straight from the fuzz input and
-//           use the remainder as the message. Every byte verify compares
-//           appears verbatim in the input, so libFuzzer's value profiling can
-//           steer it. Exercises the length/format rejection paths and whatever
-//           parsing precedes them.
-//   FORGE - start from a genuine keypair and signature, then flip bits whose
-//           positions are read from the input. Keeps enough structure to clear
-//           the early checks and reach the arithmetic, and lets us assert that a
-//           changed signature/public key is never accepted.
+//   WIRE   - fill the public key and signature straight from the fuzz input and
+//            use the remainder as the message. Every byte verify compares
+//            appears verbatim in the input, so libFuzzer's value profiling can
+//            steer it. Exercises the length/format rejection paths and whatever
+//            parsing precedes them.
+//   MUTATE - start from a genuine keypair and signature, then flip bits whose
+//            positions come from the input. Staying close to a valid input
+//            clears the early checks and drives the arithmetic deeper in verify
+//            than raw bytes usually reach.
+//
+// The harness asserts nothing about verify's accept/reject result; a sanitizer
+// (ASan here) is the oracle. In particular, a mutated public key that still
+// verifies the original (message, signature) is a failure of "exclusive
+// ownership", and a mutated signature that still verifies is a failure of
+// strong unforgeability -- neither is guaranteed by the EUF-CMA schemes here
+// (see e.g. eprint 2024/591 for exclusive-ownership attacks on UOV / MAYO /
+// QR-UOV / SNOVA). Treating either as a forgery raises false alarms, so the
+// only contract checked is that verify stays memory-safe on hostile input.
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -44,10 +53,10 @@ typedef struct {
 } fuzz_hdr_t;
 
 #define STRATEGY_WIRE 0
-#define STRATEGY_FORGE 1
+#define STRATEGY_MUTATE 1
 
 // rand()-backed OQS randomness, seeded per input for reproducibility (see
-// fuzz_test_sig.c). Only reached by the FORGE strategy, which makes a keypair.
+// fuzz_test_sig.c). Only reached by the MUTATE strategy, which makes a keypair.
 static void fuzz_rand(uint8_t *out, size_t len) {
 	for (size_t i = 0; i < len; i++) {
 		out[i] = (uint8_t)rand();
@@ -99,7 +108,7 @@ static void fuzz_verify(const uint8_t *data, size_t data_len) {
 	const uint8_t *body = data + sizeof(hdr);
 	const size_t body_len = data_len - sizeof(hdr);
 
-	// Reproducible randomness for the keypair/sign in the FORGE path.
+	// Reproducible randomness for the keypair/sign in the MUTATE path.
 	srand(hdr.random_seed);
 	OQS_randombytes_custom_algorithm(&fuzz_rand);
 
@@ -115,19 +124,17 @@ static void fuzz_verify(const uint8_t *data, size_t data_len) {
 	uint8_t *pk = malloc(sig->length_public_key);
 	uint8_t *sk = malloc(sig->length_secret_key);
 	uint8_t *sm = malloc(sig->length_signature);
-	uint8_t *pk0 = malloc(sig->length_public_key);
-	uint8_t *sm0 = malloc(sig->length_signature);
 	uint8_t *msg = malloc(body_len); // worst case the whole body is the message
-	if (!pk || !sk || !sm || !pk0 || !sm0 || !msg) {
+	if (!pk || !sk || !sm || !msg) {
 		goto done;
 	}
 
 	size_t msg_len = 0;
 	size_t sig_len = sig->length_signature; // length handed to verify
-	size_t genuine_sig_len = 0;             // length sign() produced (FORGE only)
 	const uint8_t strategy = (uint8_t)(hdr.strategy & 1u);
 
-	if (strategy == STRATEGY_FORGE) {
+	if (strategy == STRATEGY_MUTATE) {
+		size_t genuine_sig_len = 0;
 		if (OQS_SIG_keypair(sig, pk, sk) != OQS_SUCCESS) {
 			goto done;
 		}
@@ -136,17 +143,13 @@ static void fuzz_verify(const uint8_t *data, size_t data_len) {
 		}
 		memcpy(msg, body, body_len);
 		msg_len = body_len;
-		memcpy(pk0, pk, sig->length_public_key);
-		memcpy(sm0, sm, sig->length_signature);
 		sig_len = genuine_sig_len;
 
-		// Flip bits at positions read from the input. Each flip writes the
-		// complement of the *original* bit, so repeated positions cannot undo
-		// one another (idempotent) and any non-empty set of flips changes at
-		// least one bit - no anti-cancellation RNG or fallback needed. Only the
-		// genuine signature bytes are eligible for a signature flip, so a flip
-		// in a variable-length scheme's unused tail can't masquerade as a
-		// forgery that verify never actually saw.
+		// Flip bits at positions read from the input: in the public key, or in
+		// the genuine signature bytes (not a variable-length scheme's unused
+		// tail, which verify never reads). The result is a near-valid input,
+		// not a forgery attempt -- see the file header on why the accept/reject
+		// result is deliberately not asserted.
 		const unsigned nflips = (hdr.flips % 16u) + 1u;
 		for (unsigned f = 0; f < nflips; f++) {
 			const size_t base = (size_t)f * 3u;
@@ -155,15 +158,12 @@ static void fuzz_verify(const uint8_t *data, size_t data_len) {
 			const uint8_t b2 = body[(base + 2u) % body_len];
 			const bool target_pk = (b0 & 1u) != 0u;
 			uint8_t *buf = target_pk ? pk : sm;
-			const uint8_t *buf0 = target_pk ? pk0 : sm0;
 			const size_t buf_len = target_pk ? sig->length_public_key : genuine_sig_len;
 			if (buf_len == 0) {
 				continue;
 			}
 			const size_t bitpos = (((size_t)b1 << 8) | (size_t)b2) % (buf_len * 8u);
-			const size_t byte = bitpos / 8u;
-			const uint8_t mask = (uint8_t)(1u << (bitpos % 8u));
-			buf[byte] = (uint8_t)((buf[byte] & (uint8_t)~mask) | (uint8_t)(~buf0[byte] & mask));
+			buf[bitpos / 8u] ^= (uint8_t)(1u << (bitpos % 8u));
 		}
 	} else {
 		// WIRE: public key, then signature, straight from the input; the rest is
@@ -183,22 +183,9 @@ static void fuzz_verify(const uint8_t *data, size_t data_len) {
 	}
 
 	// The contract under test: for any bytes, verify returns a status and does
-	// not read out of bounds, double free or crash. ASan is the oracle.
-	const OQS_STATUS rc = OQS_SIG_verify(sig, msg, msg_len, sm, sig_len, pk);
-
-	// In FORGE, verify succeeding at the genuine signature length after we
-	// changed the signature or public key is a real forgery, not a crash, so
-	// assert it. Compare against genuine_sig_len (not length_signature) so
-	// variable-length schemes such as unpadded Falcon are handled correctly.
-	if (rc == OQS_SUCCESS && strategy == STRATEGY_FORGE && sig_len == genuine_sig_len) {
-		const bool changed =
-		    (memcmp(sm0, sm, genuine_sig_len) != 0) ||
-		    (memcmp(pk0, pk, sig->length_public_key) != 0);
-		if (changed) {
-			fprintf(stderr, "FORGERY: %s accepted a mutated signature/public key\n", alg);
-			abort();
-		}
-	}
+	// not read out of bounds, double free or crash. ASan is the oracle. The
+	// accept/reject result itself is not asserted (see the file header).
+	(void)OQS_SIG_verify(sig, msg, msg_len, sm, sig_len, pk);
 
 done:
 	if (sig != NULL) {
@@ -209,8 +196,6 @@ done:
 	OQS_MEM_insecure_free(pk);
 	OQS_MEM_insecure_free(sm);
 	OQS_MEM_insecure_free(msg);
-	OQS_MEM_insecure_free(pk0);
-	OQS_MEM_insecure_free(sm0);
 	OQS_SIG_free(sig);
 }
 

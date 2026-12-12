@@ -45,10 +45,13 @@ generated material and only mutating the message, as `fuzz_test_sig` does),
 reflecting that in a real protocol the signature — and often the public key —
 arrive from the wire. Per input it either fills the public key and signature
 straight from the fuzz data (reaching the length/format rejection and parsing
-paths) or starts from a genuine keypair and signature and flips bits, asserting
-that a changed signature or public key is never accepted. Randomness is seeded
-from the input (via `srand`/`rand`, as in `fuzz_test_sig`) so a crash replays
-deterministically on the same libc.
+paths) or starts from a genuine keypair and signature and flips bits to drive
+the deeper verification arithmetic with a near-valid input. It asserts nothing
+about verify's accept/reject result — a sanitizer is the oracle — because a
+mutated public key or signature that still verifies reflects exclusive-ownership
+or strong-unforgeability properties the EUF-CMA schemes are not required to
+provide, not a forgery. Randomness is seeded from the input (via `srand`/`rand`,
+as in `fuzz_test_sig`) so a crash replays deterministically on the same libc.
 
 The fuzzer will run indefinitely or;
 - until it finds a bug and crashes,
