@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797126578533,
+  "lastUpdate": 1797126730551,
   "repoUrl": "https://github.com/open-quantum-safe/liboqs",
   "entries": {
     "Dilithium2": [
@@ -224510,6 +224510,46 @@ window.BENCHMARK_DATA = {
             "value": 2570156,
             "unit": "cycles",
             "extra": "Target platform: x86_64-Linux-7.0.0-1020-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.18.0-dev (major: 0, minor: 18, patch: 0, pre-release: -dev) | Git commit: c6afe364978323eedd045038c94035ecb00cec38 | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX2 | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 BMI1 BMI2 PCLMULQDQ POPCNT SSE SSE2 SSE3 | "
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Bruce",
+            "username": "xuganyu96",
+            "email": "g66xu@uwaterloo.ca"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "b1cbbb105ca2e1822ccbf8e981cd7a966ec23244",
+          "message": "@xuganyu96 departed from OQS on Dec 11, 2026 (#2773)\n\nSigned-off-by: Ganyu (Bruce) Xu <g66xu@uwaterloo.ca>",
+          "timestamp": "2026-12-11T21:04:36Z",
+          "url": "https://github.com/open-quantum-safe/liboqs/commit/b1cbbb105ca2e1822ccbf8e981cd7a966ec23244"
+        },
+        "date": 1797126728695,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "cross-rsdpg-192-small keypair",
+            "value": 44228,
+            "unit": "cycles",
+            "extra": "Target platform: x86_64-Linux-7.0.0-1020-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.18.0-dev (major: 0, minor: 18, patch: 0, pre-release: -dev) | Git commit: b1cbbb105ca2e1822ccbf8e981cd7a966ec23244 | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX2 | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 BMI1 BMI2 PCLMULQDQ POPCNT SSE SSE2 SSE3 | "
+          },
+          {
+            "name": "cross-rsdpg-192-small sign",
+            "value": 3493002,
+            "unit": "cycles",
+            "extra": "Target platform: x86_64-Linux-7.0.0-1020-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.18.0-dev (major: 0, minor: 18, patch: 0, pre-release: -dev) | Git commit: b1cbbb105ca2e1822ccbf8e981cd7a966ec23244 | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX2 | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 BMI1 BMI2 PCLMULQDQ POPCNT SSE SSE2 SSE3 | "
+          },
+          {
+            "name": "cross-rsdpg-192-small verify",
+            "value": 2519378,
+            "unit": "cycles",
+            "extra": "Target platform: x86_64-Linux-7.0.0-1020-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.18.0-dev (major: 0, minor: 18, patch: 0, pre-release: -dev) | Git commit: b1cbbb105ca2e1822ccbf8e981cd7a966ec23244 | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX2 | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 BMI1 BMI2 PCLMULQDQ POPCNT SSE SSE2 SSE3 | "
           }
         ]
       }
