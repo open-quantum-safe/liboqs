@@ -153,7 +153,8 @@ int xmssmt_core_sign_open(const xmss_params *params,
      * the message-hash prefix at sig_bytes - prefix_length, then each layer's
      * WOTS+ signature and authentication path). Reject a signature that does
      * not carry that many bytes before dereferencing it. The per-variant verify
-     * wrappers already enforce this length (GHSA-2wxh-55qf-c7wg); checking it
+     * wrappers already enforce this length (GHSA-wf7v-fhxj-73m2) and the pk OID
+     * (GHSA-2wxh-55qf-c7wg), both of which led to over-reads here; checking it
      * here keeps the core self-contained for every caller. */
     if (smlen != params->sig_bytes) {
         return -1;
