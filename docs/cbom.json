@@ -2,23 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:33f3227e-6e6b-4e26-8870-e5d18968d906",
+  "serialNumber": "urn:uuid:d9e1c1f4-a0f6-4f66-90da-f995a7101f57",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-08T13:04:14.152269+00:00",
+    "timestamp": "2026-12-14T16:19:46.044966+00:00",
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@95d870906017c883c705fe32415731811e07dffb",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@f555bd2b075660cd4699fcadce738ad4d543bb7d",
       "name": "liboqs",
-      "version": "95d870906017c883c705fe32415731811e07dffb"
+      "version": "f555bd2b075660cd4699fcadce738ad4d543bb7d"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@95d870906017c883c705fe32415731811e07dffb",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@f555bd2b075660cd4699fcadce738ad4d543bb7d",
       "name": "liboqs",
-      "version": "95d870906017c883c705fe32415731811e07dffb"
+      "version": "f555bd2b075660cd4699fcadce738ad4d543bb7d"
     },
     {
       "type": "cryptographic-asset",
@@ -1322,6 +1322,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:ML-KEM-512:ppc64le:ppc64le",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "ML-KEM-512",
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 1,
+          "implementationPlatform": "ppc64le"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:ML-KEM-768:ref:generic",
       "name": "ML-KEM",
       "cryptoProperties": {
@@ -1382,6 +1402,26 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "alg:ML-KEM-768:ppc64le:ppc64le",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "ML-KEM-768",
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 3,
+          "implementationPlatform": "ppc64le"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "alg:ML-KEM-1024:ref:generic",
       "name": "ML-KEM",
       "cryptoProperties": {
@@ -1437,6 +1477,26 @@
           ],
           "nistQuantumSecurityLevel": 5,
           "implementationPlatform": "armv8-a"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:ML-KEM-1024:ppc64le:ppc64le",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "ML-KEM-1024",
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 5,
+          "implementationPlatform": "ppc64le"
         }
       }
     },
@@ -11246,8 +11306,8 @@
       "bom-ref": "upstream:ml_dsa:primary-upstream",
       "name": "mldsa-native",
       "group": "pq-code-package",
-      "version": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
-      "purl": "pkg:github/pq-code-package/mldsa-native@834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+      "version": "c9999d77599a9f0f0281ad745ad59a83f177b22c",
+      "purl": "pkg:github/pq-code-package/mldsa-native@c9999d77599a9f0f0281ad745ad59a83f177b22c",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0 OR ISC"
@@ -11260,7 +11320,7 @@
         },
         {
           "type": "source-distribution",
-          "url": "https://github.com/pq-code-package/mldsa-native/commit/834a90d5e846ffa1e1611bd24e160bb2e9b86d35"
+          "url": "https://github.com/pq-code-package/mldsa-native/commit/c9999d77599a9f0f0281ad745ad59a83f177b22c"
         }
       ]
     },
@@ -11292,8 +11352,8 @@
       "bom-ref": "upstream:ml_kem:primary-upstream",
       "name": "mlkem-native",
       "group": "pq-code-package",
-      "version": "d1b2fe782888bdb761a50336012923180be7f502",
-      "purl": "pkg:github/pq-code-package/mlkem-native@d1b2fe782888bdb761a50336012923180be7f502",
+      "version": "4d69d6b0358e678e3a694ea1bb8404a41770f68e",
+      "purl": "pkg:github/pq-code-package/mlkem-native@4d69d6b0358e678e3a694ea1bb8404a41770f68e",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0 OR ISC"
@@ -11306,7 +11366,7 @@
         },
         {
           "type": "source-distribution",
-          "url": "https://github.com/pq-code-package/mlkem-native/commit/d1b2fe782888bdb761a50336012923180be7f502"
+          "url": "https://github.com/pq-code-package/mlkem-native/commit/4d69d6b0358e678e3a694ea1bb8404a41770f68e"
         }
       ]
     },
@@ -11530,7 +11590,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-quantum-safe/liboqs@95d870906017c883c705fe32415731811e07dffb",
+      "ref": "pkg:github/open-quantum-safe/liboqs@f555bd2b075660cd4699fcadce738ad4d543bb7d",
       "dependsOn": [
         "upstream:bike:primary-upstream",
         "upstream:classic_mceliece:primary-upstream",
@@ -11622,12 +11682,15 @@
         "alg:ML-KEM-512:ref:generic",
         "alg:ML-KEM-512:x86_64:x86_64",
         "alg:ML-KEM-512:aarch64:armv8-a",
+        "alg:ML-KEM-512:ppc64le:ppc64le",
         "alg:ML-KEM-768:ref:generic",
         "alg:ML-KEM-768:x86_64:x86_64",
         "alg:ML-KEM-768:aarch64:armv8-a",
+        "alg:ML-KEM-768:ppc64le:ppc64le",
         "alg:ML-KEM-1024:ref:generic",
         "alg:ML-KEM-1024:x86_64:x86_64",
         "alg:ML-KEM-1024:aarch64:armv8-a",
+        "alg:ML-KEM-1024:ppc64le:ppc64le",
         "alg:NTRU-HPS-2048-509:clean:generic",
         "alg:NTRU-HPS-2048-509:avx2:x86_64",
         "alg:NTRU-HPS-2048-677:clean:generic",
@@ -12606,6 +12669,13 @@
       ]
     },
     {
+      "ref": "alg:ML-KEM-512:ppc64le:ppc64le",
+      "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
+        "alg:sha3"
+      ]
+    },
+    {
       "ref": "alg:ML-KEM-768:ref:generic",
       "dependsOn": [
         "upstream:ml_kem:primary-upstream",
@@ -12627,6 +12697,13 @@
       ]
     },
     {
+      "ref": "alg:ML-KEM-768:ppc64le:ppc64le",
+      "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
+        "alg:sha3"
+      ]
+    },
+    {
       "ref": "alg:ML-KEM-1024:ref:generic",
       "dependsOn": [
         "upstream:ml_kem:primary-upstream",
@@ -12642,6 +12719,13 @@
     },
     {
       "ref": "alg:ML-KEM-1024:aarch64:armv8-a",
+      "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
+        "alg:sha3"
+      ]
+    },
+    {
+      "ref": "alg:ML-KEM-1024:ppc64le:ppc64le",
       "dependsOn": [
         "upstream:ml_kem:primary-upstream",
         "alg:sha3"
