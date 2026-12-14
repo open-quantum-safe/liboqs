@@ -2,23 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:53991fc0-3d40-4945-b213-33fe0c58955b",
+  "serialNumber": "urn:uuid:33f3227e-6e6b-4e26-8870-e5d18968d906",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T16:20:08.460101+00:00",
+    "timestamp": "2026-12-08T13:04:14.152269+00:00",
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@95d870906017c883c705fe32415731811e07dffb",
       "name": "liboqs",
-      "version": "5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c"
+      "version": "95d870906017c883c705fe32415731811e07dffb"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@95d870906017c883c705fe32415731811e07dffb",
       "name": "liboqs",
-      "version": "5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c"
+      "version": "95d870906017c883c705fe32415731811e07dffb"
     },
     {
       "type": "cryptographic-asset",
@@ -10983,11 +10983,579 @@
           "executionEnvironment": "software-plain-ram"
         }
       }
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:bike:primary-upstream",
+      "name": "bike-kem",
+      "group": "awslabs",
+      "purl": "pkg:github/awslabs/bike-kem",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/awslabs/bike-kem"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:classic_mceliece:primary-upstream",
+      "name": "PQClean",
+      "group": "PQClean",
+      "version": "1eacfdafc15ddc5d5759d0b85b4cef26627df181",
+      "purl": "pkg:github/PQClean/PQClean@1eacfdafc15ddc5d5759d0b85b4cef26627df181",
+      "licenses": [
+        {
+          "license": {
+            "name": "Public domain"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/PQClean/PQClean"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/PQClean/PQClean/commit/1eacfdafc15ddc5d5759d0b85b4cef26627df181"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:cross:primary-upstream",
+      "name": "CROSS-lib-oqs",
+      "group": "CROSS-signature",
+      "version": "ce9933c7023a7aace4ac05b779995334a9996e6a",
+      "purl": "pkg:github/CROSS-signature/CROSS-lib-oqs@ce9933c7023a7aace4ac05b779995334a9996e6a",
+      "licenses": [
+        {
+          "expression": "CC0-1.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/CROSS-signature/CROSS-lib-oqs"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/CROSS-signature/CROSS-lib-oqs/commit/ce9933c7023a7aace4ac05b779995334a9996e6a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:faest:primary-upstream",
+      "name": "faest-ref",
+      "group": "faest-sign",
+      "version": "6edd814491d56ba29a37510825493c7041221ed6",
+      "purl": "pkg:github/faest-sign/faest-ref@6edd814491d56ba29a37510825493c7041221ed6",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/faest-sign/faest-ref"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/faest-sign/faest-ref/commit/6edd814491d56ba29a37510825493c7041221ed6"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:falcon:pqclean-aarch64",
+      "name": "PQClean",
+      "group": "PQClean",
+      "version": "7707d1bcc8ae7f9ffd296dd13b1d76d2767d14f8",
+      "purl": "pkg:github/PQClean/PQClean@7707d1bcc8ae7f9ffd296dd13b1d76d2767d14f8",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/PQClean/PQClean"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/PQClean/PQClean/commit/7707d1bcc8ae7f9ffd296dd13b1d76d2767d14f8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:falcon:primary-upstream",
+      "name": "PQClean",
+      "group": "PQClean",
+      "version": "1eacfdafc15ddc5d5759d0b85b4cef26627df181",
+      "purl": "pkg:github/PQClean/PQClean@1eacfdafc15ddc5d5759d0b85b4cef26627df181",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/PQClean/PQClean"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/PQClean/PQClean/commit/1eacfdafc15ddc5d5759d0b85b4cef26627df181"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:frodokem:primary-upstream",
+      "name": "PQCrypto-LWEKE",
+      "group": "microsoft",
+      "version": "a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "purl": "pkg:github/microsoft/PQCrypto-LWEKE@a2f9dec8917ccc3464b3378d46b140fa7353320d",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/microsoft/PQCrypto-LWEKE"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/microsoft/PQCrypto-LWEKE/commit/a2f9dec8917ccc3464b3378d46b140fa7353320d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:hqc:primary-upstream",
+      "name": "hqc",
+      "group": "pqc-hqc",
+      "version": "06567ccbad10580d78dd7863b15d23f41076d57f",
+      "licenses": [
+        {
+          "license": {
+            "name": "Public domain"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://gitlab.com/pqc-hqc/hqc"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://gitlab.com/pqc-hqc/hqc/commit/06567ccbad10580d78dd7863b15d23f41076d57f"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:kyber:oldpqclean-aarch64",
+      "name": "PQClean",
+      "group": "PQClean",
+      "version": "8e220a87308154d48fdfac40abbb191ac7fce06a",
+      "purl": "pkg:github/PQClean/PQClean@8e220a87308154d48fdfac40abbb191ac7fce06a",
+      "licenses": [
+        {
+          "expression": "CC0-1.0 AND (CC0-1.0 OR Apache-2.0) AND (CC0-1.0 OR MIT) AND MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/PQClean/PQClean"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/PQClean/PQClean/commit/8e220a87308154d48fdfac40abbb191ac7fce06a"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:kyber:primary-upstream",
+      "name": "kyber",
+      "group": "pq-crystals",
+      "version": "441c0519a07e8b86c8d079954a6b10bd31d29efc",
+      "purl": "pkg:github/pq-crystals/kyber@441c0519a07e8b86c8d079954a6b10bd31d29efc",
+      "licenses": [
+        {
+          "expression": "CC0-1.0 OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/pq-crystals/kyber"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/pq-crystals/kyber/commit/441c0519a07e8b86c8d079954a6b10bd31d29efc"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:mayo:primary-upstream",
+      "name": "MAYO-C",
+      "group": "PQCMayo",
+      "version": "74de637a7c4a7f9fafa888183bc05f5cf920cd2d",
+      "purl": "pkg:github/PQCMayo/MAYO-C@74de637a7c4a7f9fafa888183bc05f5cf920cd2d",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/PQCMayo/MAYO-C"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/PQCMayo/MAYO-C/commit/74de637a7c4a7f9fafa888183bc05f5cf920cd2d"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:ml_dsa:primary-upstream",
+      "name": "mldsa-native",
+      "group": "pq-code-package",
+      "version": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+      "purl": "pkg:github/pq-code-package/mldsa-native@834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0 OR ISC"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/pq-code-package/mldsa-native"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/pq-code-package/mldsa-native/commit/834a90d5e846ffa1e1611bd24e160bb2e9b86d35"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:ml_kem:cupqc-cuda",
+      "name": "liboqs-cupqc-meta",
+      "group": "open-quantum-safe",
+      "version": "b026f4e5475cd9c20c2082c7d9bad80e5b0ba89e",
+      "purl": "pkg:github/open-quantum-safe/liboqs-cupqc-meta@b026f4e5475cd9c20c2082c7d9bad80e5b0ba89e",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/open-quantum-safe/liboqs-cupqc-meta"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/open-quantum-safe/liboqs-cupqc-meta/commit/b026f4e5475cd9c20c2082c7d9bad80e5b0ba89e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:ml_kem:primary-upstream",
+      "name": "mlkem-native",
+      "group": "pq-code-package",
+      "version": "d1b2fe782888bdb761a50336012923180be7f502",
+      "purl": "pkg:github/pq-code-package/mlkem-native@d1b2fe782888bdb761a50336012923180be7f502",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0 OR ISC"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/pq-code-package/mlkem-native"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/pq-code-package/mlkem-native/commit/d1b2fe782888bdb761a50336012923180be7f502"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:mqom:primary-upstream",
+      "name": "mqom-v3",
+      "group": "mqom",
+      "version": "df26239dd22f194371003f403ec1a9920772b769",
+      "purl": "pkg:github/mqom/mqom-v3@df26239dd22f194371003f403ec1a9920772b769",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mqom/mqom-v3"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/mqom/mqom-v3/commit/df26239dd22f194371003f403ec1a9920772b769"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:ntru:primary-upstream",
+      "name": "PQClean",
+      "group": "PQClean",
+      "version": "4c9e5a3aa715cc8d1d0e377e4e6e682ebd7602d6",
+      "purl": "pkg:github/PQClean/PQClean@4c9e5a3aa715cc8d1d0e377e4e6e682ebd7602d6",
+      "licenses": [
+        {
+          "expression": "CC0-1.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/PQClean/PQClean"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/PQClean/PQClean/commit/4c9e5a3aa715cc8d1d0e377e4e6e682ebd7602d6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:ntruprime:primary-upstream",
+      "name": "openssh-portable",
+      "group": "openssh",
+      "version": "1cc936b2fabffeac7fff14ca1070d7d7a317ab7b",
+      "purl": "pkg:github/openssh/openssh-portable@1cc936b2fabffeac7fff14ca1070d7d7a317ab7b",
+      "licenses": [
+        {
+          "license": {
+            "name": "Public domain"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/openssh/openssh-portable"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/openssh/openssh-portable/blob/1cc936b2fabffeac7fff14ca1070d7d7a317ab7b/sntrup761.c"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:qruov:primary-upstream",
+      "name": "round3",
+      "group": "0rlych1kk4",
+      "version": "3965b56ca41484f6359ee71f1c508b1da7b77711",
+      "purl": "pkg:github/0rlych1kk4/round3@3965b56ca41484f6359ee71f1c508b1da7b77711",
+      "licenses": [
+        {
+          "expression": "0BSD"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/0rlych1kk4/round3"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/0rlych1kk4/round3/commit/3965b56ca41484f6359ee71f1c508b1da7b77711"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:sdith:primary-upstream",
+      "name": "sdith",
+      "group": "sdith",
+      "version": "ce7adf06476674d4ff990f378f83f9981cd6745b",
+      "purl": "pkg:github/sdith/sdith@ce7adf06476674d4ff990f378f83f9981cd6745b",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/sdith/sdith"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/sdith/sdith/commit/ce7adf06476674d4ff990f378f83f9981cd6745b"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:slh_dsa:primary-upstream",
+      "name": "slhdsa-c",
+      "group": "pq-code-package",
+      "version": "47451432bb04faf8217ffe8a961a75b542bf88e8",
+      "purl": "pkg:github/pq-code-package/slhdsa-c@47451432bb04faf8217ffe8a961a75b542bf88e8",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT or ISC or Apache 2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/pq-code-package/slhdsa-c"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/pq-code-package/slhdsa-c/commit/47451432bb04faf8217ffe8a961a75b542bf88e8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:snova:primary-upstream",
+      "name": "S",
+      "group": "PQCLAB-SNOVA",
+      "version": "9b29c1e332cbd85757c8d6362a57b9a8c8298a38",
+      "purl": "pkg:github/PQCLAB-SNOVA/S@9b29c1e332cbd85757c8d6362a57b9a8c8298a38",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/PQCLAB-SNOVA/S"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/PQCLAB-SNOVA/S/commit/9b29c1e332cbd85757c8d6362a57b9a8c8298a38"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:sqisign:primary-upstream",
+      "name": "the-sqisign",
+      "group": "bhess",
+      "version": "bf37fc8f7f162e4348f6c9535f37ac8c59bc2990",
+      "purl": "pkg:github/bhess/the-sqisign@bf37fc8f7f162e4348f6c9535f37ac8c59bc2990",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/bhess/the-sqisign"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/bhess/the-sqisign/commit/bf37fc8f7f162e4348f6c9535f37ac8c59bc2990"
+        }
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
+    },
+    {
+      "type": "library",
+      "bom-ref": "upstream:uov:primary-upstream",
+      "name": "pqov",
+      "group": "pqov",
+      "version": "fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4",
+      "purl": "pkg:github/pqov/pqov@fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4",
+      "licenses": [
+        {
+          "license": {
+            "name": "CC0 OR Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/pqov/pqov"
+        },
+        {
+          "type": "source-distribution",
+          "url": "https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4"
+        }
+      ]
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-quantum-safe/liboqs@5d13bc5ca4eb5befb165ffcdccd3a1225bd4692c",
+      "ref": "pkg:github/open-quantum-safe/liboqs@95d870906017c883c705fe32415731811e07dffb",
+      "dependsOn": [
+        "upstream:bike:primary-upstream",
+        "upstream:classic_mceliece:primary-upstream",
+        "upstream:cross:primary-upstream",
+        "upstream:faest:primary-upstream",
+        "upstream:falcon:pqclean-aarch64",
+        "upstream:falcon:primary-upstream",
+        "upstream:frodokem:primary-upstream",
+        "upstream:hqc:primary-upstream",
+        "upstream:kyber:oldpqclean-aarch64",
+        "upstream:kyber:primary-upstream",
+        "upstream:mayo:primary-upstream",
+        "upstream:ml_dsa:primary-upstream",
+        "upstream:ml_kem:cupqc-cuda",
+        "upstream:ml_kem:primary-upstream",
+        "upstream:mqom:primary-upstream",
+        "upstream:ntru:primary-upstream",
+        "upstream:ntruprime:primary-upstream",
+        "upstream:qruov:primary-upstream",
+        "upstream:sdith:primary-upstream",
+        "upstream:slh_dsa:primary-upstream",
+        "upstream:snova:primary-upstream",
+        "upstream:sqisign:primary-upstream",
+        "upstream:uov:primary-upstream"
+      ],
       "provides": [
         "alg:BIKE-L1:master:x86_64",
         "alg:BIKE-L3:master:x86_64",
@@ -11541,24 +12109,28 @@
     {
       "ref": "alg:BIKE-L1:master:x86_64",
       "dependsOn": [
+        "upstream:bike:primary-upstream",
         "alg:aes"
       ]
     },
     {
       "ref": "alg:BIKE-L3:master:x86_64",
       "dependsOn": [
+        "upstream:bike:primary-upstream",
         "alg:aes"
       ]
     },
     {
       "ref": "alg:BIKE-L5:master:x86_64",
       "dependsOn": [
+        "upstream:bike:primary-upstream",
         "alg:aes"
       ]
     },
     {
       "ref": "alg:Classic-McEliece-348864:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11566,6 +12138,7 @@
     {
       "ref": "alg:Classic-McEliece-348864:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11573,6 +12146,7 @@
     {
       "ref": "alg:Classic-McEliece-348864f:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11580,6 +12154,7 @@
     {
       "ref": "alg:Classic-McEliece-348864f:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11587,6 +12162,7 @@
     {
       "ref": "alg:Classic-McEliece-460896:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11594,6 +12170,7 @@
     {
       "ref": "alg:Classic-McEliece-460896:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11601,6 +12178,7 @@
     {
       "ref": "alg:Classic-McEliece-460896f:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11608,6 +12186,7 @@
     {
       "ref": "alg:Classic-McEliece-460896f:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11615,6 +12194,7 @@
     {
       "ref": "alg:Classic-McEliece-6688128:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11622,6 +12202,7 @@
     {
       "ref": "alg:Classic-McEliece-6688128:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11629,6 +12210,7 @@
     {
       "ref": "alg:Classic-McEliece-6688128f:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11636,6 +12218,7 @@
     {
       "ref": "alg:Classic-McEliece-6688128f:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11643,6 +12226,7 @@
     {
       "ref": "alg:Classic-McEliece-6960119:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11650,6 +12234,7 @@
     {
       "ref": "alg:Classic-McEliece-6960119:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11657,6 +12242,7 @@
     {
       "ref": "alg:Classic-McEliece-6960119f:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11664,6 +12250,7 @@
     {
       "ref": "alg:Classic-McEliece-6960119f:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11671,6 +12258,7 @@
     {
       "ref": "alg:Classic-McEliece-8192128:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11678,6 +12266,7 @@
     {
       "ref": "alg:Classic-McEliece-8192128:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11685,6 +12274,7 @@
     {
       "ref": "alg:Classic-McEliece-8192128f:clean:generic",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11692,6 +12282,7 @@
     {
       "ref": "alg:Classic-McEliece-8192128f:avx2:x86_64",
       "dependsOn": [
+        "upstream:classic_mceliece:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11699,6 +12290,7 @@
     {
       "ref": "alg:FrodoKEM-640-AES:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11706,6 +12298,7 @@
     {
       "ref": "alg:FrodoKEM-640-AES:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11713,6 +12306,7 @@
     {
       "ref": "alg:FrodoKEM-640-SHAKE:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11720,6 +12314,7 @@
     {
       "ref": "alg:FrodoKEM-640-SHAKE:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11727,6 +12322,7 @@
     {
       "ref": "alg:FrodoKEM-976-AES:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11734,6 +12330,7 @@
     {
       "ref": "alg:FrodoKEM-976-AES:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11741,6 +12338,7 @@
     {
       "ref": "alg:FrodoKEM-976-SHAKE:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11748,6 +12346,7 @@
     {
       "ref": "alg:FrodoKEM-976-SHAKE:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11755,6 +12354,7 @@
     {
       "ref": "alg:FrodoKEM-1344-AES:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11762,6 +12362,7 @@
     {
       "ref": "alg:FrodoKEM-1344-AES:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11769,6 +12370,7 @@
     {
       "ref": "alg:FrodoKEM-1344-SHAKE:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11776,6 +12378,7 @@
     {
       "ref": "alg:FrodoKEM-1344-SHAKE:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11783,6 +12386,7 @@
     {
       "ref": "alg:eFrodoKEM-640-AES:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11790,6 +12394,7 @@
     {
       "ref": "alg:eFrodoKEM-640-AES:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11797,6 +12402,7 @@
     {
       "ref": "alg:eFrodoKEM-640-SHAKE:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11804,6 +12410,7 @@
     {
       "ref": "alg:eFrodoKEM-640-SHAKE:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11811,6 +12418,7 @@
     {
       "ref": "alg:eFrodoKEM-976-AES:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11818,6 +12426,7 @@
     {
       "ref": "alg:eFrodoKEM-976-AES:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11825,6 +12434,7 @@
     {
       "ref": "alg:eFrodoKEM-976-SHAKE:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11832,6 +12442,7 @@
     {
       "ref": "alg:eFrodoKEM-976-SHAKE:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11839,6 +12450,7 @@
     {
       "ref": "alg:eFrodoKEM-1344-AES:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11846,6 +12458,7 @@
     {
       "ref": "alg:eFrodoKEM-1344-AES:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11853,6 +12466,7 @@
     {
       "ref": "alg:eFrodoKEM-1344-SHAKE:master:generic",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11860,6 +12474,7 @@
     {
       "ref": "alg:eFrodoKEM-1344-SHAKE:master:x86_64",
       "dependsOn": [
+        "upstream:frodokem:primary-upstream",
         "alg:aes",
         "alg:sha3"
       ]
@@ -11867,432 +12482,504 @@
     {
       "ref": "alg:HQC-1:ref:generic",
       "dependsOn": [
+        "upstream:hqc:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:HQC-1:x86_64:x86_64",
       "dependsOn": [
+        "upstream:hqc:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:HQC-3:ref:generic",
       "dependsOn": [
+        "upstream:hqc:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:HQC-3:x86_64:x86_64",
       "dependsOn": [
+        "upstream:hqc:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:HQC-5:ref:generic",
       "dependsOn": [
+        "upstream:hqc:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:HQC-5:x86_64:x86_64",
       "dependsOn": [
+        "upstream:hqc:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Kyber512:ref:generic",
       "dependsOn": [
+        "upstream:kyber:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Kyber512:avx2:x86_64",
       "dependsOn": [
+        "upstream:kyber:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Kyber512:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:kyber:oldpqclean-aarch64",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Kyber768:ref:generic",
       "dependsOn": [
+        "upstream:kyber:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Kyber768:avx2:x86_64",
       "dependsOn": [
+        "upstream:kyber:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Kyber768:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:kyber:oldpqclean-aarch64",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Kyber1024:ref:generic",
       "dependsOn": [
+        "upstream:kyber:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Kyber1024:avx2:x86_64",
       "dependsOn": [
+        "upstream:kyber:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Kyber1024:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:kyber:oldpqclean-aarch64",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-KEM-512:ref:generic",
       "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-KEM-512:x86_64:x86_64",
       "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-KEM-512:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-KEM-768:ref:generic",
       "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-KEM-768:x86_64:x86_64",
       "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-KEM-768:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-KEM-1024:ref:generic",
       "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-KEM-1024:x86_64:x86_64",
       "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-KEM-1024:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:ml_kem:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HPS-2048-509:clean:generic",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HPS-2048-509:avx2:x86_64",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HPS-2048-677:clean:generic",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HPS-2048-677:avx2:x86_64",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HPS-4096-821:clean:generic",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HPS-4096-821:avx2:x86_64",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HPS-4096-1229:clean:generic",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HRSS-701:clean:generic",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HRSS-701:avx2:x86_64",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:NTRU-HRSS-1373:clean:generic",
       "dependsOn": [
+        "upstream:ntru:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:sntrup761:master:generic",
       "dependsOn": [
+        "upstream:ntruprime:primary-upstream",
         "alg:aes"
       ]
     },
     {
       "ref": "alg:cross-rsdp-128-balanced:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-128-balanced:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-128-fast:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-128-fast:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-128-small:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-128-small:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-192-balanced:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-192-balanced:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-192-fast:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-192-fast:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-192-small:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-192-small:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-256-balanced:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-256-balanced:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-256-fast:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-256-fast:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-256-small:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdp-256-small:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-128-balanced:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-128-balanced:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-128-fast:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-128-fast:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-128-small:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-128-small:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-192-balanced:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-192-balanced:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-192-fast:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-192-fast:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-192-small:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-192-small:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-256-balanced:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-256-balanced:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-256-fast:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-256-fast:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-256-small:clean:generic",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:cross-rsdpg-256-small:avx2:x86_64",
       "dependsOn": [
+        "upstream:cross:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:FAEST-128S:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12300,6 +12987,7 @@
     {
       "ref": "alg:FAEST-128F:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12307,6 +12995,7 @@
     {
       "ref": "alg:FAEST-EM-128S:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12314,6 +13003,7 @@
     {
       "ref": "alg:FAEST-EM-128F:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12321,6 +13011,7 @@
     {
       "ref": "alg:FAEST-192S:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12328,6 +13019,7 @@
     {
       "ref": "alg:FAEST-192F:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12335,6 +13027,7 @@
     {
       "ref": "alg:FAEST-EM-192S:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12342,6 +13035,7 @@
     {
       "ref": "alg:FAEST-EM-192F:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12349,6 +13043,7 @@
     {
       "ref": "alg:FAEST-256S:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12356,6 +13051,7 @@
     {
       "ref": "alg:FAEST-256F:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12363,6 +13059,7 @@
     {
       "ref": "alg:FAEST-EM-256S:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12370,6 +13067,7 @@
     {
       "ref": "alg:FAEST-EM-256F:ref:generic",
       "dependsOn": [
+        "upstream:faest:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12377,78 +13075,91 @@
     {
       "ref": "alg:Falcon-512:clean:generic",
       "dependsOn": [
+        "upstream:falcon:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-512:avx2:x86_64",
       "dependsOn": [
+        "upstream:falcon:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-512:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:falcon:pqclean-aarch64",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-1024:clean:generic",
       "dependsOn": [
+        "upstream:falcon:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-1024:avx2:x86_64",
       "dependsOn": [
+        "upstream:falcon:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-1024:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:falcon:pqclean-aarch64",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-padded-512:clean:generic",
       "dependsOn": [
+        "upstream:falcon:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-padded-512:avx2:x86_64",
       "dependsOn": [
+        "upstream:falcon:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-padded-512:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:falcon:pqclean-aarch64",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-padded-1024:clean:generic",
       "dependsOn": [
+        "upstream:falcon:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-padded-1024:avx2:x86_64",
       "dependsOn": [
+        "upstream:falcon:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:Falcon-padded-1024:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:falcon:pqclean-aarch64",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:MAYO-1:opt:generic",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12456,6 +13167,7 @@
     {
       "ref": "alg:MAYO-1:avx2:x86_64",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12463,6 +13175,7 @@
     {
       "ref": "alg:MAYO-1:neon:armv8-a",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12470,6 +13183,7 @@
     {
       "ref": "alg:MAYO-2:opt:generic",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12477,6 +13191,7 @@
     {
       "ref": "alg:MAYO-2:avx2:x86_64",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12484,6 +13199,7 @@
     {
       "ref": "alg:MAYO-2:neon:armv8-a",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12491,12 +13207,14 @@
     {
       "ref": "alg:MAYO-3:opt:generic",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:MAYO-3:avx2:x86_64",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12504,6 +13222,7 @@
     {
       "ref": "alg:MAYO-3:neon:armv8-a",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12511,12 +13230,14 @@
     {
       "ref": "alg:MAYO-5:opt:generic",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:MAYO-5:avx2:x86_64",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12524,6 +13245,7 @@
     {
       "ref": "alg:MAYO-5:neon:armv8-a",
       "dependsOn": [
+        "upstream:mayo:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12531,60 +13253,70 @@
     {
       "ref": "alg:ML-DSA-44:ref:generic",
       "dependsOn": [
+        "upstream:ml_dsa:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-DSA-44:x86_64:x86_64",
       "dependsOn": [
+        "upstream:ml_dsa:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-DSA-44:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:ml_dsa:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-DSA-65:ref:generic",
       "dependsOn": [
+        "upstream:ml_dsa:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-DSA-65:x86_64:x86_64",
       "dependsOn": [
+        "upstream:ml_dsa:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-DSA-65:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:ml_dsa:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-DSA-87:ref:generic",
       "dependsOn": [
+        "upstream:ml_dsa:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-DSA-87:x86_64:x86_64",
       "dependsOn": [
+        "upstream:ml_dsa:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:ML-DSA-87:aarch64:armv8-a",
       "dependsOn": [
+        "upstream:ml_dsa:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat1_gf16_fast_ct:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12592,6 +13324,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_fast_ct:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12599,6 +13332,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_fast_ct:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12606,6 +13340,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_fast_ct:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12613,6 +13348,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_fast_ot:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12620,6 +13356,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_fast_ot:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12627,6 +13364,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_fast_ot:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12634,6 +13372,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_fast_ot:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12641,6 +13380,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_short_ct:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12648,6 +13388,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_short_ct:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12655,6 +13396,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_short_ct:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12662,6 +13404,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_short_ct:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12669,6 +13412,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_short_ot:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12676,6 +13420,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_short_ot:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12683,6 +13428,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_short_ot:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12690,6 +13436,7 @@
     {
       "ref": "alg:mqom3_cat1_gf16_short_ot:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12697,6 +13444,7 @@
     {
       "ref": "alg:mqom3_cat1_gf2_shorter_ct:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12704,6 +13452,7 @@
     {
       "ref": "alg:mqom3_cat1_gf2_shorter_ct:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12711,6 +13460,7 @@
     {
       "ref": "alg:mqom3_cat1_gf2_shorter_ct:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12718,6 +13468,7 @@
     {
       "ref": "alg:mqom3_cat1_gf2_shorter_ct:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12725,6 +13476,7 @@
     {
       "ref": "alg:mqom3_cat1_gf2_shorter_ot:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12732,6 +13484,7 @@
     {
       "ref": "alg:mqom3_cat1_gf2_shorter_ot:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12739,6 +13492,7 @@
     {
       "ref": "alg:mqom3_cat1_gf2_shorter_ot:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12746,6 +13500,7 @@
     {
       "ref": "alg:mqom3_cat1_gf2_shorter_ot:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -12753,294 +13508,343 @@
     {
       "ref": "alg:mqom3_cat3_gf16_fast_ct:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_fast_ct:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_fast_ct:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_fast_ct:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_fast_ot:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_fast_ot:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_fast_ot:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_fast_ot:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_short_ct:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_short_ct:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_short_ct:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_short_ct:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_short_ot:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_short_ot:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_short_ot:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf16_short_ot:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf2_shorter_ct:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf2_shorter_ct:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf2_shorter_ct:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf2_shorter_ct:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf2_shorter_ot:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf2_shorter_ot:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf2_shorter_ot:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat3_gf2_shorter_ot:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_fast_ct:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_fast_ct:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_fast_ct:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_fast_ct:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_fast_ot:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_fast_ot:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_fast_ot:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_fast_ot:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_short_ct:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_short_ct:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_short_ct:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_short_ct:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_short_ot:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_short_ot:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_short_ot:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf16_short_ot:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf2_shorter_ct:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf2_shorter_ct:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf2_shorter_ct:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf2_shorter_ct:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf2_shorter_ot:default:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf2_shorter_ot:memopt:generic",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf2_shorter_ot:avx2:x86_64",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:mqom3_cat5_gf2_shorter_ot:neon:armv8-a",
       "dependsOn": [
+        "upstream:mqom:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-1q127L10-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13048,12 +13852,14 @@
     {
       "ref": "alg:QRUOV-1q127L10-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-1q127L3-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13061,12 +13867,14 @@
     {
       "ref": "alg:QRUOV-1q127L3-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-1q31L10-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13074,12 +13882,14 @@
     {
       "ref": "alg:QRUOV-1q31L10-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-1q31L3-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13087,12 +13897,14 @@
     {
       "ref": "alg:QRUOV-1q31L3-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-1q7L10-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13100,12 +13912,14 @@
     {
       "ref": "alg:QRUOV-1q7L10-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-3q127L10-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13113,12 +13927,14 @@
     {
       "ref": "alg:QRUOV-3q127L10-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-3q127L3-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13126,12 +13942,14 @@
     {
       "ref": "alg:QRUOV-3q127L3-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-3q31L10-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13139,12 +13957,14 @@
     {
       "ref": "alg:QRUOV-3q31L10-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-3q31L3-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13152,12 +13972,14 @@
     {
       "ref": "alg:QRUOV-3q31L3-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-3q7L10-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13165,12 +13987,14 @@
     {
       "ref": "alg:QRUOV-3q7L10-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-5q127L10-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13178,12 +14002,14 @@
     {
       "ref": "alg:QRUOV-5q127L10-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-5q127L3-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13191,12 +14017,14 @@
     {
       "ref": "alg:QRUOV-5q127L3-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-5q31L10-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13204,12 +14032,14 @@
     {
       "ref": "alg:QRUOV-5q31L10-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-5q31L3-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13217,12 +14047,14 @@
     {
       "ref": "alg:QRUOV-5q31L3-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:QRUOV-5q7L10-aes:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13230,12 +14062,14 @@
     {
       "ref": "alg:QRUOV-5q7L10-shake:avx2:x86_64",
       "dependsOn": [
+        "upstream:qruov:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:SDitH3-L1-gf2-short:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13243,6 +14077,7 @@
     {
       "ref": "alg:SDitH3-L1-gf2-short-cipherpow:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13250,6 +14085,7 @@
     {
       "ref": "alg:SDitH3-L1-gf2-fast:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13257,6 +14093,7 @@
     {
       "ref": "alg:SDitH3-L1-gf2-fast-cipherpow:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13264,6 +14101,7 @@
     {
       "ref": "alg:SDitH3-L3-gf2-short:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13271,6 +14109,7 @@
     {
       "ref": "alg:SDitH3-L3-gf2-short-cipherpow:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13278,6 +14117,7 @@
     {
       "ref": "alg:SDitH3-L3-gf2-fast:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13285,6 +14125,7 @@
     {
       "ref": "alg:SDitH3-L3-gf2-fast-cipherpow:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13292,6 +14133,7 @@
     {
       "ref": "alg:SDitH3-L5-gf2-short:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13299,6 +14141,7 @@
     {
       "ref": "alg:SDitH3-L5-gf2-short-cipherpow:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13306,6 +14149,7 @@
     {
       "ref": "alg:SDitH3-L5-gf2-fast:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13313,13 +14157,951 @@
     {
       "ref": "alg:SDitH3-L5-gf2-fast-cipherpow:avx2:x86_64",
       "dependsOn": [
+        "upstream:sdith:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
     },
     {
+      "ref": "alg:SLH_DSA_PURE_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_PURE_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHA2_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHA2_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHA2_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHA2_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHA2_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHA2_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHAKE_128S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHAKE_128F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHAKE_192S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHAKE_192F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHAKE_256S:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_224_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_256_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_384_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_224_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_256_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_384_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHA3_512_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_128_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
+      "ref": "alg:SLH_DSA_SHAKE_256_PREHASH_SHAKE_256F:slhdsa-c:generic",
+      "dependsOn": [
+        "upstream:slh_dsa:primary-upstream"
+      ]
+    },
+    {
       "ref": "alg:SNOVA_I_K:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13327,6 +15109,7 @@
     {
       "ref": "alg:SNOVA_I_K:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13334,6 +15117,7 @@
     {
       "ref": "alg:SNOVA_I_K:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13341,6 +15125,7 @@
     {
       "ref": "alg:SNOVA_I_K:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13348,6 +15133,7 @@
     {
       "ref": "alg:SNOVA_I_K_AES:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13355,6 +15141,7 @@
     {
       "ref": "alg:SNOVA_I_K_AES:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13362,6 +15149,7 @@
     {
       "ref": "alg:SNOVA_I_K_AES:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13369,6 +15157,7 @@
     {
       "ref": "alg:SNOVA_I_K_AES:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13376,6 +15165,7 @@
     {
       "ref": "alg:SNOVA_I_B:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13383,6 +15173,7 @@
     {
       "ref": "alg:SNOVA_I_B:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13390,6 +15181,7 @@
     {
       "ref": "alg:SNOVA_I_B:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13397,6 +15189,7 @@
     {
       "ref": "alg:SNOVA_I_B:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13404,6 +15197,7 @@
     {
       "ref": "alg:SNOVA_I_B_AES:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13411,6 +15205,7 @@
     {
       "ref": "alg:SNOVA_I_B_AES:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13418,6 +15213,7 @@
     {
       "ref": "alg:SNOVA_I_B_AES:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13425,6 +15221,7 @@
     {
       "ref": "alg:SNOVA_I_B_AES:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13432,6 +15229,7 @@
     {
       "ref": "alg:SNOVA_I_S:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13439,6 +15237,7 @@
     {
       "ref": "alg:SNOVA_I_S:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13446,6 +15245,7 @@
     {
       "ref": "alg:SNOVA_I_S:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13453,6 +15253,7 @@
     {
       "ref": "alg:SNOVA_I_S:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13460,6 +15261,7 @@
     {
       "ref": "alg:SNOVA_I_S_AES:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13467,6 +15269,7 @@
     {
       "ref": "alg:SNOVA_I_S_AES:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13474,6 +15277,7 @@
     {
       "ref": "alg:SNOVA_I_S_AES:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13481,6 +15285,7 @@
     {
       "ref": "alg:SNOVA_I_S_AES:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13488,6 +15293,7 @@
     {
       "ref": "alg:SNOVA_III_K:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13495,6 +15301,7 @@
     {
       "ref": "alg:SNOVA_III_K:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13502,6 +15309,7 @@
     {
       "ref": "alg:SNOVA_III_K:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13509,6 +15317,7 @@
     {
       "ref": "alg:SNOVA_III_K:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13516,6 +15325,7 @@
     {
       "ref": "alg:SNOVA_III_K_AES:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13523,6 +15333,7 @@
     {
       "ref": "alg:SNOVA_III_K_AES:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13530,6 +15341,7 @@
     {
       "ref": "alg:SNOVA_III_K_AES:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13537,6 +15349,7 @@
     {
       "ref": "alg:SNOVA_III_K_AES:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13544,6 +15357,7 @@
     {
       "ref": "alg:SNOVA_III_B:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13551,6 +15365,7 @@
     {
       "ref": "alg:SNOVA_III_B:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13558,6 +15373,7 @@
     {
       "ref": "alg:SNOVA_III_B:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13565,6 +15381,7 @@
     {
       "ref": "alg:SNOVA_III_B:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13572,6 +15389,7 @@
     {
       "ref": "alg:SNOVA_III_B_AES:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13579,6 +15397,7 @@
     {
       "ref": "alg:SNOVA_III_B_AES:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13586,6 +15405,7 @@
     {
       "ref": "alg:SNOVA_III_B_AES:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13593,6 +15413,7 @@
     {
       "ref": "alg:SNOVA_III_B_AES:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13600,6 +15421,7 @@
     {
       "ref": "alg:SNOVA_III_S:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13607,6 +15429,7 @@
     {
       "ref": "alg:SNOVA_III_S:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13614,6 +15437,7 @@
     {
       "ref": "alg:SNOVA_III_S:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13621,6 +15445,7 @@
     {
       "ref": "alg:SNOVA_III_S:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13628,6 +15453,7 @@
     {
       "ref": "alg:SNOVA_III_S_AES:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13635,6 +15461,7 @@
     {
       "ref": "alg:SNOVA_III_S_AES:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13642,6 +15469,7 @@
     {
       "ref": "alg:SNOVA_III_S_AES:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13649,6 +15477,7 @@
     {
       "ref": "alg:SNOVA_III_S_AES:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13656,6 +15485,7 @@
     {
       "ref": "alg:SNOVA_V_K:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13663,6 +15493,7 @@
     {
       "ref": "alg:SNOVA_V_K:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13670,6 +15501,7 @@
     {
       "ref": "alg:SNOVA_V_K:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13677,6 +15509,7 @@
     {
       "ref": "alg:SNOVA_V_K:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13684,6 +15517,7 @@
     {
       "ref": "alg:SNOVA_V_K_AES:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13691,6 +15525,7 @@
     {
       "ref": "alg:SNOVA_V_K_AES:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13698,6 +15533,7 @@
     {
       "ref": "alg:SNOVA_V_K_AES:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13705,6 +15541,7 @@
     {
       "ref": "alg:SNOVA_V_K_AES:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13712,6 +15549,7 @@
     {
       "ref": "alg:SNOVA_V_B:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13719,6 +15557,7 @@
     {
       "ref": "alg:SNOVA_V_B:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13726,6 +15565,7 @@
     {
       "ref": "alg:SNOVA_V_B:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13733,6 +15573,7 @@
     {
       "ref": "alg:SNOVA_V_B:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13740,6 +15581,7 @@
     {
       "ref": "alg:SNOVA_V_B_AES:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13747,6 +15589,7 @@
     {
       "ref": "alg:SNOVA_V_B_AES:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13754,6 +15597,7 @@
     {
       "ref": "alg:SNOVA_V_B_AES:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13761,6 +15605,7 @@
     {
       "ref": "alg:SNOVA_V_B_AES:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13768,6 +15613,7 @@
     {
       "ref": "alg:SNOVA_V_S:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13775,6 +15621,7 @@
     {
       "ref": "alg:SNOVA_V_S:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13782,6 +15629,7 @@
     {
       "ref": "alg:SNOVA_V_S:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13789,6 +15637,7 @@
     {
       "ref": "alg:SNOVA_V_S:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13796,6 +15645,7 @@
     {
       "ref": "alg:SNOVA_V_S_AES:opt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13803,6 +15653,7 @@
     {
       "ref": "alg:SNOVA_V_S_AES:avx2:x86_64",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13810,6 +15661,7 @@
     {
       "ref": "alg:SNOVA_V_S_AES:neon:armv8-a",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13817,6 +15669,7 @@
     {
       "ref": "alg:SNOVA_V_S_AES:memopt:generic",
       "dependsOn": [
+        "upstream:snova:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13824,42 +15677,49 @@
     {
       "ref": "alg:SQIsign-p324-3:ref:generic",
       "dependsOn": [
+        "upstream:sqisign:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:SQIsign-p324-3:broadwell:x86_64",
       "dependsOn": [
+        "upstream:sqisign:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:SQIsign-p500-27:ref:generic",
       "dependsOn": [
+        "upstream:sqisign:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:SQIsign-p500-27:broadwell:x86_64",
       "dependsOn": [
+        "upstream:sqisign:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:SQIsign-p664-17:ref:generic",
       "dependsOn": [
+        "upstream:sqisign:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:SQIsign-p664-17:broadwell:x86_64",
       "dependsOn": [
+        "upstream:sqisign:primary-upstream",
         "alg:sha3"
       ]
     },
     {
       "ref": "alg:OV-Is:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13867,6 +15727,7 @@
     {
       "ref": "alg:OV-Is:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13874,6 +15735,7 @@
     {
       "ref": "alg:OV-Is:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13881,6 +15743,7 @@
     {
       "ref": "alg:OV-Ip:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13888,6 +15751,7 @@
     {
       "ref": "alg:OV-Ip:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13895,6 +15759,7 @@
     {
       "ref": "alg:OV-Ip:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13902,6 +15767,7 @@
     {
       "ref": "alg:OV-III:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13909,6 +15775,7 @@
     {
       "ref": "alg:OV-III:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13916,6 +15783,7 @@
     {
       "ref": "alg:OV-III:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13923,6 +15791,7 @@
     {
       "ref": "alg:OV-V:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13930,6 +15799,7 @@
     {
       "ref": "alg:OV-V:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13937,6 +15807,7 @@
     {
       "ref": "alg:OV-V:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13944,6 +15815,7 @@
     {
       "ref": "alg:OV-Is-pkc:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13951,6 +15823,7 @@
     {
       "ref": "alg:OV-Is-pkc:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13958,6 +15831,7 @@
     {
       "ref": "alg:OV-Is-pkc:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13965,6 +15839,7 @@
     {
       "ref": "alg:OV-Ip-pkc:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13972,6 +15847,7 @@
     {
       "ref": "alg:OV-Ip-pkc:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13979,6 +15855,7 @@
     {
       "ref": "alg:OV-Ip-pkc:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13986,6 +15863,7 @@
     {
       "ref": "alg:OV-III-pkc:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -13993,6 +15871,7 @@
     {
       "ref": "alg:OV-III-pkc:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14000,6 +15879,7 @@
     {
       "ref": "alg:OV-III-pkc:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14007,6 +15887,7 @@
     {
       "ref": "alg:OV-V-pkc:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14014,6 +15895,7 @@
     {
       "ref": "alg:OV-V-pkc:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14021,6 +15903,7 @@
     {
       "ref": "alg:OV-V-pkc:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14028,6 +15911,7 @@
     {
       "ref": "alg:OV-Is-pkc-skc:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14035,6 +15919,7 @@
     {
       "ref": "alg:OV-Is-pkc-skc:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14042,6 +15927,7 @@
     {
       "ref": "alg:OV-Is-pkc-skc:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14049,6 +15935,7 @@
     {
       "ref": "alg:OV-Ip-pkc-skc:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14056,6 +15943,7 @@
     {
       "ref": "alg:OV-Ip-pkc-skc:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14063,6 +15951,7 @@
     {
       "ref": "alg:OV-Ip-pkc-skc:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14070,6 +15959,7 @@
     {
       "ref": "alg:OV-III-pkc-skc:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14077,6 +15967,7 @@
     {
       "ref": "alg:OV-III-pkc-skc:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14084,6 +15975,7 @@
     {
       "ref": "alg:OV-III-pkc-skc:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14091,6 +15983,7 @@
     {
       "ref": "alg:OV-V-pkc-skc:ref:generic",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14098,6 +15991,7 @@
     {
       "ref": "alg:OV-V-pkc-skc:neon:armv8-a",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
@@ -14105,6 +15999,7 @@
     {
       "ref": "alg:OV-V-pkc-skc:avx2:x86_64",
       "dependsOn": [
+        "upstream:uov:primary-upstream",
         "alg:sha3",
         "alg:aes"
       ]
