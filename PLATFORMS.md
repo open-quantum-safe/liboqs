@@ -58,7 +58,7 @@ In this policy, the words "must" and "must not" specify absolute requirements th
 - aarch64 for Apple iOS and tvOS (CMake `-DPLATFORM=OS64` and `TVOS`)
 - arm64, arm (32 bit), x86, x86_64, riscv32, riscv64 for Zephyr
 - amd64 for Alpine Linux
-- ppc64le for Ubuntu (Noble)
+- ppc64le for Ubuntu (Resolute)
 
 ### Tier 3
 
