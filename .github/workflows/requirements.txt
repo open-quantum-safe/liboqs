@@ -291,6 +291,7 @@ pluggy==1.7.0 \
     # via
     #   -r requirements.in
     #   pytest
+    #   pytest-xdist
 pygments==2.20.0 \
     --hash=sha256:6757cd03768053ff99f3039c1a36d6c0aa0b263438fcab17520b30a303a82b5f \
     --hash=sha256:81a9e26dd42fd28a23a2d169d86d7ac03b46e2f8b59ed4698fb4785f946d0176
@@ -301,9 +302,9 @@ pytest==9.2.0 \
     # via
     #   -r requirements.in
     #   pytest-xdist
-pytest-xdist==3.8.0 \
-    --hash=sha256:202ca578cfeb7370784a8c33d6d05bc6e13b4f25b5053c30a152269fd10f0b88 \
-    --hash=sha256:7e578125ec9bc6050861aa93f2d59f1d8d085595d6551c2c90b6f4fad8d3a9f1
+pytest-xdist==3.9.0 \
+    --hash=sha256:be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8 \
+    --hash=sha256:e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186
     # via -r requirements.in
 pyyaml==6.0.4 \
     --hash=sha256:070c22b6f490d6cc30912be9fb9ab1af9c752769b39b53616f6510c3f038ee6a \
