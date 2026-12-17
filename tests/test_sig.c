@@ -17,6 +17,7 @@
 #include "system_info.c"
 #include "test_helpers.h"
 
+
 typedef struct magic_s {
 	uint8_t val[31];
 } magic_t;
@@ -114,6 +115,8 @@ static OQS_STATUS sig_test_correctness(const char *method_name, bool bitflips_al
 		goto err;
 	}
 
+// Signature verification can be skipped under CT tests because it doesn't involve secret inputs
+#ifndef OQS_ENABLE_TEST_CONSTANT_TIME
 	OQS_TEST_CT_DECLASSIFY(public_key, sig->length_public_key);
 	OQS_TEST_CT_DECLASSIFY(signature, signature_len);
 	rc = OQS_SIG_verify(sig, message, message_len, signature, signature_len, public_key);
@@ -123,6 +126,24 @@ static OQS_STATUS sig_test_correctness(const char *method_name, bool bitflips_al
 		goto err;
 	}
 
+	/* A signature shorter than the SLH-DSA parameter set's n-byte randomizer must
+	   be rejected before Hmsg reads it; verifying against a 1-byte buffer used to
+	   read out of bounds in the slh_dsa verify path. */
+	if (!strncmp(sig->method_name, "SLH_DSA", 7)) {
+		uint8_t *short_sig = OQS_MEM_malloc(1);
+		if (short_sig == NULL) {
+			fprintf(stderr, "ERROR: OQS_MEM_malloc failed\n");
+			goto err;
+		}
+		short_sig[0] = 0;
+		rc = OQS_SIG_verify(sig, message, message_len, short_sig, 1, public_key);
+		OQS_MEM_insecure_free(short_sig);
+		if (rc != OQS_ERROR) {
+			fprintf(stderr, "ERROR: OQS_SIG_verify accepted a truncated signature\n");
+			goto err;
+		}
+	}
+
 	if (extended_tests) {
 		rc = test_sig_bitflip(sig, message, message_len, signature, signature_len, public_key, bitflips_all, bitflips, false, NULL, 0);
 		OQS_TEST_CT_DECLASSIFY(&rc, sizeof(rc));
@@ -130,6 +151,7 @@ static OQS_STATUS sig_test_correctness(const char *method_name, bool bitflips_al
 			goto err;
 		}
 	}
+#endif
 
 	/* testing signing with context, if supported */
 	OQS_randombytes(ctx, 257);
@@ -150,6 +172,7 @@ static OQS_STATUS sig_test_correctness(const char *method_name, bool bitflips_al
 					goto err;
 				}
 
+#ifndef OQS_ENABLE_TEST_CONSTANT_TIME
 				OQS_TEST_CT_DECLASSIFY(public_key, sig->length_public_key);
 				OQS_TEST_CT_DECLASSIFY(signature, signature_len);
 				rc = OQS_SIG_verify_with_ctx_str(sig, message, message_len, signature, signature_len, ctx, i, public_key);
@@ -166,6 +189,7 @@ static OQS_STATUS sig_test_correctness(const char *method_name, bool bitflips_al
 						goto err;
 					}
 				}
+#endif
 			}
 		}
 
@@ -193,6 +217,7 @@ static OQS_STATUS sig_test_correctness(const char *method_name, bool bitflips_al
 			fprintf(stderr, "ERROR: OQS_SIG_sign_with_ctx_str should always succeed when providing a NULL context string\n");
 			goto err;
 		}
+#ifndef OQS_ENABLE_TEST_CONSTANT_TIME
 		OQS_TEST_CT_DECLASSIFY(public_key, sig->length_public_key);
 		OQS_TEST_CT_DECLASSIFY(signature, signature_len);
 		rc = OQS_SIG_verify_with_ctx_str(sig, message, message_len, signature, signature_len, NULL, 0, public_key);
@@ -207,6 +232,7 @@ static OQS_STATUS sig_test_correctness(const char *method_name, bool bitflips_al
 		if (rc != OQS_SUCCESS) {
 			goto err;
 		}
+#endif
 	}
 
 #ifndef OQS_ENABLE_TEST_CONSTANT_TIME
@@ -321,8 +347,8 @@ int main(int argc, char **argv) {
 	}
 
 	/* by default, flip 50 random bits of the message and signature (to test EUF-CMA and SUF-CMA, respectively) */
-	bool bitflips_all[2] = {false, false};
-	size_t bitflips[2] = {50, 50};
+	bool bitflips_all[2] = { false, false };
+	size_t bitflips[2] = { 50, 50 };
 	if (argc >= 3) {
 		if (strcmp(argv[2], "all") == 0) {
 			bitflips_all[0] = true;
@@ -371,9 +397,9 @@ int main(int argc, char **argv) {
 #if OQS_USE_PTHREADS && !defined(OQS_ENABLE_TEST_CONSTANT_TIME)
 #define MAX_LEN_SIG_NAME_ 64
 	// don't run algorithms with large stack usage in threads
-	char no_thread_sig_patterns[][MAX_LEN_SIG_NAME_]  = {"MAYO-5", "cross-rsdp-128-small", "cross-rsdp-192-small", "cross-rsdp-256-balanced", "cross-rsdp-256-small", "cross-rsdpg-192-small", "cross-rsdpg-256-small", "SNOVA_III_K", "SNOVA_III_K_AES", "SNOVA_III_B", "SNOVA_III_B_AES", "SNOVA_III_S", "SNOVA_III_S_AES", "SNOVA_V_K", "SNOVA_V_K_AES", "SNOVA_V_B", "SNOVA_V_B_AES", "SNOVA_V_S", "SNOVA_V_S_AES", "mqom3_cat1_gf16_fast_ct", "mqom3_cat1_gf16_fast_ot", "mqom3_cat1_gf16_short_ct", "mqom3_cat1_gf16_short_ot", "mqom3_cat1_gf2_shorter_ct", "mqom3_cat1_gf2_shorter_ot", "mqom3_cat3_gf16_fast_ct", "mqom3_cat3_gf16_fast_ot", "mqom3_cat3_gf16_short_ct", "mqom3_cat3_gf16_short_ot", "mqom3_cat3_gf2_shorter_ct", "mqom3_cat3_gf2_shorter_ot", "mqom3_cat5_gf16_fast_ct", "mqom3_cat5_gf16_fast_ot", "mqom3_cat5_gf16_short_ct", "mqom3_cat5_gf16_short_ot", "mqom3_cat5_gf2_shorter_ct", "mqom3_cat5_gf2_shorter_ot"};
+	char no_thread_sig_patterns[][MAX_LEN_SIG_NAME_] = { "MAYO-5", "cross-rsdp-128-small", "cross-rsdp-192-small", "cross-rsdp-256-balanced", "cross-rsdp-256-small", "cross-rsdpg-192-small", "cross-rsdpg-256-small", "SNOVA_III_K", "SNOVA_III_K_AES", "SNOVA_III_B", "SNOVA_III_B_AES", "SNOVA_III_S", "SNOVA_III_S_AES", "SNOVA_V_K", "SNOVA_V_K_AES", "SNOVA_V_B", "SNOVA_V_B_AES", "SNOVA_V_S", "SNOVA_V_S_AES", "mqom3_cat1_gf16_fast_ct", "mqom3_cat1_gf16_fast_ot", "mqom3_cat1_gf16_short_ct", "mqom3_cat1_gf16_short_ot", "mqom3_cat1_gf2_shorter_ct", "mqom3_cat1_gf2_shorter_ot", "mqom3_cat3_gf16_fast_ct", "mqom3_cat3_gf16_fast_ot", "mqom3_cat3_gf16_short_ct", "mqom3_cat3_gf16_short_ot", "mqom3_cat3_gf2_shorter_ct", "mqom3_cat3_gf2_shorter_ot", "mqom3_cat5_gf16_fast_ct", "mqom3_cat5_gf16_fast_ot", "mqom3_cat5_gf16_short_ct", "mqom3_cat5_gf16_short_ot", "mqom3_cat5_gf2_shorter_ct", "mqom3_cat5_gf2_shorter_ot" };
 	int test_in_thread = 1;
-	for (size_t i = 0 ; i < sizeof(no_thread_sig_patterns) / MAX_LEN_SIG_NAME_; ++i) {
+	for (size_t i = 0; i < sizeof(no_thread_sig_patterns) / MAX_LEN_SIG_NAME_; ++i) {
 		if ((strncmp(alg_name, "SLH_DSA", 7) == 0) || (strstr(alg_name, no_thread_sig_patterns[i]) != NULL)) {
 			test_in_thread = 0;
 			break;
@@ -381,7 +407,7 @@ int main(int argc, char **argv) {
 	}
 	if (test_in_thread) {
 		pthread_t thread;
-		struct thread_data td = {.alg_name = alg_name, .bitflips_all = bitflips_all, .bitflips = bitflips, .rc = OQS_ERROR, .extended_tests = (bool)extended_tests, .ctx_step_override = ctx_step_override};
+		struct thread_data td = { .alg_name = alg_name, .bitflips_all = bitflips_all, .bitflips = bitflips, .rc = OQS_ERROR, .extended_tests = (bool)extended_tests, .ctx_step_override = ctx_step_override };
 		int trc = pthread_create(&thread, NULL, test_wrapper, &td);
 		if (trc) {
 			fprintf(stderr, "ERROR: Creating pthread\n");
