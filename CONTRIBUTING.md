@@ -35,15 +35,16 @@ them before the final "Review" stage.
 
 ### Coding style
 
-This project has adopted a slightly modified [Google code formatting style](https://astyle.sourceforge.net/astyle.html#_style=google) for the core components
-of the library as documented in the [style template](.astylerc).
-The `astyle` tool is used to check formatting in CI.
-Due to variations in behaviour across version and platforms, it is possible to encounter CI failures even if code has been locally formatted with `astyle`.
-To assist with this inconvenience, we provide a convenience script which runs `astyle` in the same Docker image that we use for the CI checks:
+This project has adopted a slightly modified [Google code formatting style](https://google.github.io/styleguide/cppguide.html#Formatting) for the core components
+of the library as documented in the [clang-format configuration](.clang-format).
+Upstream and third-party code listed in [.clang-format-ignore](.clang-format-ignore) is not formatted.
+The `clang-format` tool is used to check formatting in CI.
+Because different versions of `clang-format` may format code differently, the version is pinned in [requirements-linter.txt](requirements-linter.txt); install it with `pip3 install --require-hashes -r requirements-linter.txt` (see the [README](README.md) for setting up a virtual environment).
+To format the code, run:
 ```bash
-LIBOQS_DIR=<liboqs directory> ./scripts/format_code.sh
+./scripts/format_code.sh
 ```
-This script has been tested on x86\_64 Ubuntu and arm64 macOS. Contributions for other platforms are welcome and appreciated!
+To check the formatting without modifying any files, run `./scripts/format_code.sh --check`.
 
 ### Git hooks
 
@@ -57,6 +58,9 @@ git config core.hooksPath .githooks
 
 > `core.hooksPath` is available in git 2.9 or newer; for older versions of git,
 > please manually set up symlinks or copy the hooks into `.git/hooks`.
+
+The pre-commit hook lints Markdown with `rumdl` and checks that C files are formatted (see [Coding style](#coding-style)).
+Both tools are pinned in [requirements-linter.txt](requirements-linter.txt).
 
 ### Public and internal APIs
 
@@ -119,3 +123,40 @@ If you feel like contributing but don't know what specific topic to work on,
 please check the [open issues tagged "good first issue" or "help wanted"](https://github.com/open-quantum-safe/liboqs/issues).
 
 You can also take a look at the [contribution wishlist](https://github.com/open-quantum-safe/liboqs/wiki/Contribution-wishlist) for more substantial contributions we are interested in.
+
+## Custom CodeQL queries
+
+There are two ways in which CodeQL runs in this repo: via GitHub's standard
+code scanning settings, and via `.github/workflows/codeql.yml`:
+- GitHub's standard scans are run via liboqs' repository code scanning settings.
+  Results appear as code scanning alerts in the repository's Security tab.
+- `.github/workflows/codeql.yml` runs liboqs's own CodeQL queries on every pull
+  request and fails if any of them reports a result. Every result is listed in
+  the job log; GitHub also shows the first 10 as error annotations on the pull
+  request. Its results are not uploaded 
+  to code scanning: while default setup is enabled, GitHub rejects CodeQL results uploaded 
+  by other workflows ([details](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/troubleshoot-sarif-uploads/default-setup-enabled)).
+  The workflow can also be run manually from the repository's Actions tab.
+
+The custom queries and their tests live in `.github/codeql/`:
+- `.github/codeql/queries/` holds the queries (e.g. `openssl-return-check.ql`,
+  which flags `EVP_*` calls whose status code is discarded instead of checked
+  with `OQS_OPENSSL_GUARD`)
+- `.github/codeql/test/<query-name>/` holds a unit test for each query: a small
+  C file with good and bad examples, a `.qlref` naming the query, and a
+  `.expected` file listing the results the query must report.
+
+The commands below need the CodeQL CLI: either install the GitHub CLI extension
+(`gh extension install github/gh-codeql`, then use `gh codeql` in place of
+`codeql`), or download a CodeQL bundle from the
+[github/codeql-action releases](https://github.com/github/codeql-action/releases).
+
+To add a query, add the `.ql` file and its test directory, then generate the
+`.expected` file and check that it lists exactly the bad examples:
+
+```bash
+codeql test run --learn .github/codeql/test
+```
+
+Run `codeql test run .github/codeql/test` (without `--learn`) to check that
+existing queries still behave as expected.

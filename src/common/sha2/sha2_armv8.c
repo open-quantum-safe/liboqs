@@ -41,7 +41,7 @@ static void store_bigendian_64(uint8_t *x, uint64_t u) {
 }
 
 static size_t crypto_hashblocks_sha256_armv8(uint8_t *statebytes,
-        const uint8_t *data, size_t length) {
+                                             const uint8_t *data, size_t length) {
 	static unsigned int s256cst[64] = {
 		0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5,
 		0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -247,6 +247,13 @@ void oqs_sha2_sha224_inc_finalize_armv8(uint8_t *out, sha224ctx *state, const ui
 }
 
 void oqs_sha2_sha256_inc_blocks_armv8(sha256ctx *state, const uint8_t *in, size_t inblocks) {
+	/* No complete blocks to process; leave any buffered partial data for
+	 * inc_finalize. Returning here also avoids the buf_len - data_len
+	 * underflow below when inblocks == 0 and data_len > 0. */
+	if (inblocks == 0) {
+		return;
+	}
+
 	uint64_t bytes = load_bigendian_64(state->ctx + 32);
 	const uint8_t *new_in;
 	size_t buf_len = 64 * inblocks;

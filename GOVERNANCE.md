@@ -47,7 +47,7 @@ Responsibilities:
 
 - Further the goals of the project.
 - Monitor and respond to GitHub issues.
-- Review and merge pull requests in cooperation with other Committers.
+- Review and merge pull requests in cooperation with other Committers following the [review guidelines](https://github.com/open-quantum-safe/tsc/blob/main/guidelines/reviews.md).
 - Assist with security releases when required.
 - Jointly agree on general and technical guidelines for the project.
 - Jointly agree project priorities.
@@ -108,7 +108,6 @@ Votes are to be executed by way of open GitHub discussions. No quorum is needed 
 
 @baentsch
 @dstebila
-@xuganyu96
 
 ### Committers
 
@@ -118,7 +117,7 @@ Votes are to be executed by way of open GitHub discussions. No quorum is needed 
 @dstebila
 @mkannwischer
 @RodriM11
-@xuganyu96
+@owaldron
 
 ## Former Maintainers and Committers
 
@@ -127,6 +126,7 @@ OQS is grateful to the following individuals who have previously served as Maint
 ### Emeritus Maintainers
 
 @SWilson4
+@xuganyu96
 
 ### Emeritus Committers
 
@@ -135,6 +135,7 @@ OQS is grateful to the following individuals who have previously served as Maint
 @Martyrshot
 @praveksharma
 @SWilson4
+@xuganyu96
 @vsoftco
 
 ## Afterword

@@ -1,12 +1,12 @@
 # https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/about-code-owners
 # Note: the LAST matching pattern wins, so more general patterns must come before more specific ones.
 
-* @dstebila @baentsch @xuganyu96
-/scripts/ @xuganyu96
-/tests/ @xuganyu96 @bhess
+* @dstebila @baentsch
+/scripts/
+/tests/ @bhess
 /zephyr/ @Frauschi @bhess
 /docs/cbom.json @bhess
-/scripts/copy_from_upstream @xuganyu96
+/scripts/copy_from_upstream
 /src/common @dstebila
 /src/kem/bike @brian-jarvis-aws
 /src/kem/frodokem @dstebila

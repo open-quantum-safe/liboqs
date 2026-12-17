@@ -67,6 +67,8 @@
 
 #cmakedefine OQS_SPEED_USE_ARM_PMU 1
 
+#cmakedefine OQS_ENABLE_TEST_CONSTANT_TIME_VALGRIND 1
+#cmakedefine OQS_ENABLE_TEST_CONSTANT_TIME_MEMSAN 1
 #cmakedefine OQS_ENABLE_TEST_CONSTANT_TIME 1
 
 #cmakedefine OQS_ENABLE_SHA3_xkcp_low_avx2 1
@@ -135,8 +137,11 @@
 
 #cmakedefine OQS_ENABLE_KEM_HQC 1
 #cmakedefine OQS_ENABLE_KEM_hqc_1 1
+#cmakedefine OQS_ENABLE_KEM_hqc_1_x86_64 1
 #cmakedefine OQS_ENABLE_KEM_hqc_3 1
+#cmakedefine OQS_ENABLE_KEM_hqc_3_x86_64 1
 #cmakedefine OQS_ENABLE_KEM_hqc_5 1
+#cmakedefine OQS_ENABLE_KEM_hqc_5_x86_64 1
 
 #cmakedefine OQS_ENABLE_KEM_KYBER 1
 #cmakedefine OQS_ENABLE_KEM_kyber_512 1
@@ -251,6 +256,98 @@
 #cmakedefine OQS_ENABLE_SIG_cross_rsdpg_256_fast_avx2 1
 #cmakedefine OQS_ENABLE_SIG_cross_rsdpg_256_small 1
 #cmakedefine OQS_ENABLE_SIG_cross_rsdpg_256_small_avx2 1
+
+#cmakedefine OQS_ENABLE_SIG_QRUOV 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q7L10aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q7L10aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q7L10aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q7L10shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q7L10shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q7L10shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L3aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L3aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L3aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L3shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L3shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L3shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L10aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L10aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L10aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L10shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L10shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q31L10shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L3aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L3aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L3aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L3shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L3shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L3shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L10aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L10aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L10aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L10shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L10shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_1q127L10shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q7L10aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q7L10aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q7L10aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q7L10shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q7L10shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q7L10shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L3aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L3aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L3aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L3shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L3shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L3shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L10aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L10aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L10aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L10shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L10shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q31L10shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L3aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L3aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L3aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L3shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L3shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L3shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L10aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L10aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L10aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L10shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L10shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_3q127L10shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q7L10aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q7L10aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q7L10aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q7L10shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q7L10shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q7L10shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L3aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L3aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L3aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L3shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L3shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L3shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L10aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L10aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L10aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L10shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L10shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q31L10shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L3aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L3aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L3aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L3shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L3shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L3shake_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L10aes 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L10aes_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L10aes_avx2 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L10shake 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L10shake_opt 1
+#cmakedefine OQS_ENABLE_SIG_qruov_5q127L10shake_avx2 1
 
 #cmakedefine OQS_ENABLE_SIG_UOV 1
 #cmakedefine OQS_ENABLE_SIG_uov_ov_Is 1
@@ -437,6 +534,57 @@
 #cmakedefine OQS_ENABLE_SIG_mqom_mqom3_cat5_gf2_shorter_ot_memopt 1
 #cmakedefine OQS_ENABLE_SIG_mqom_mqom3_cat5_gf2_shorter_ot_avx2 1
 #cmakedefine OQS_ENABLE_SIG_mqom_mqom3_cat5_gf2_shorter_ot_neon 1
+
+#cmakedefine OQS_ENABLE_SIG_SDITH 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l1_gf2_short 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l1_gf2_short_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l1_gf2_short_cipherpow 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l1_gf2_short_cipherpow_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l1_gf2_fast 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l1_gf2_fast_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l1_gf2_fast_cipherpow 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l1_gf2_fast_cipherpow_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l3_gf2_short 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l3_gf2_short_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l3_gf2_short_cipherpow 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l3_gf2_short_cipherpow_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l3_gf2_fast 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l3_gf2_fast_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l3_gf2_fast_cipherpow 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l3_gf2_fast_cipherpow_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l5_gf2_short 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l5_gf2_short_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l5_gf2_short_cipherpow 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l5_gf2_short_cipherpow_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l5_gf2_fast 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l5_gf2_fast_avx2 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l5_gf2_fast_cipherpow 1
+#cmakedefine OQS_ENABLE_SIG_sdith_l5_gf2_fast_cipherpow_avx2 1
+
+#cmakedefine OQS_ENABLE_SIG_SQISIGN 1
+#cmakedefine OQS_ENABLE_SIG_sqisign_p324_3 1
+#cmakedefine OQS_ENABLE_SIG_sqisign_p324_3_broadwell 1
+#cmakedefine OQS_ENABLE_SIG_sqisign_p324_3_arm64 1
+#cmakedefine OQS_ENABLE_SIG_sqisign_p500_27 1
+#cmakedefine OQS_ENABLE_SIG_sqisign_p500_27_broadwell 1
+#cmakedefine OQS_ENABLE_SIG_sqisign_p500_27_arm64 1
+#cmakedefine OQS_ENABLE_SIG_sqisign_p664_17 1
+#cmakedefine OQS_ENABLE_SIG_sqisign_p664_17_broadwell 1
+#cmakedefine OQS_ENABLE_SIG_sqisign_p664_17_arm64 1
+
+#cmakedefine OQS_ENABLE_SIG_FAEST 1
+#cmakedefine OQS_ENABLE_SIG_faest_128s 1
+#cmakedefine OQS_ENABLE_SIG_faest_128f 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_128s 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_128f 1
+#cmakedefine OQS_ENABLE_SIG_faest_192s 1
+#cmakedefine OQS_ENABLE_SIG_faest_192f 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_192s 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_192f 1
+#cmakedefine OQS_ENABLE_SIG_faest_256s 1
+#cmakedefine OQS_ENABLE_SIG_faest_256f 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_256s 1
+#cmakedefine OQS_ENABLE_SIG_faest_em_256f 1
 ///// OQS_COPY_FROM_UPSTREAM_FRAGMENT_ADD_ALG_ENABLE_DEFINES_END
 ///// OQS_COPY_FROM_SLH_DSA_FRAGMENT_ADD_ALG_ENABLE_DEFINES_START
 #cmakedefine OQS_ENABLE_SIG_SLH_DSA 1
@@ -597,17 +745,6 @@
 #cmakedefine OQS_ENABLE_SIG_slh_dsa_shake_256_prehash_shake_256s 1
 #cmakedefine OQS_ENABLE_SIG_slh_dsa_shake_256_prehash_shake_256f 1
 ///// OQS_COPY_FROM_SLH_DSA_FRAGMENT_ADD_ALG_ENABLE_DEFINES_END
-
-///// OQS_COPY_FROM_LIBJADE_FRAGMENT_ADD_ALG_ENABLE_DEFINES_START
-
-#cmakedefine01 OQS_LIBJADE_BUILD
-
-#cmakedefine OQS_ENABLE_LIBJADE_KEM_KYBER 1
-#cmakedefine OQS_ENABLE_LIBJADE_KEM_kyber_512 1
-#cmakedefine OQS_ENABLE_LIBJADE_KEM_kyber_512_avx2 1
-#cmakedefine OQS_ENABLE_LIBJADE_KEM_kyber_768 1
-#cmakedefine OQS_ENABLE_LIBJADE_KEM_kyber_768_avx2 1
-///// OQS_COPY_FROM_LIBJADE_FRAGMENT_ADD_ALG_ENABLE_DEFINES_END
 
 #cmakedefine OQS_ENABLE_SIG_STFL_XMSS 1
 #cmakedefine OQS_ENABLE_SIG_STFL_xmss_sha256_h10 1
