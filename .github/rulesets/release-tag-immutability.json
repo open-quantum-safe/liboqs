@@ -1,16 +1,22 @@
 {
-    "name": "Release tag immutability",
-    "target": "tag",
-    "enforcement": "active",
-    "conditions": {
-        "ref_name": {
-            "include": ["~ALL"],
-            "exclude": []
-        }
+  "name": "Release tag immutability",
+  "target": "tag",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "~ALL"
+      ],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "update"
     },
-    "rules": [
-        {"type": "update"},
-        {"type": "deletion"}
-    ],
-    "bypass_actors": []
+    {
+      "type": "deletion"
+    }
+  ],
+  "bypass_actors": []
 }
