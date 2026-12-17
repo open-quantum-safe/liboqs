@@ -353,7 +353,7 @@ OQS_API int OQS_SIG_STFL_alg_is_enabled(const char *method_name) {
 		return 0;
 #endif
 	}
-//#ifdef OQS_ENABLE_SIG_STFL_LMS
+	//#ifdef OQS_ENABLE_SIG_STFL_LMS
 	else if (0 == strcasecmp(method_name, OQS_SIG_STFL_alg_lms_sha256_h5_w1)) {
 #ifdef OQS_ENABLE_SIG_STFL_lms_sha256_h5_w1
 		return 1;
@@ -561,7 +561,7 @@ OQS_API int OQS_SIG_STFL_alg_is_enabled(const char *method_name) {
 		return 0;
 #endif
 	}
-//#endif //OQS_ENABLE_SIG_STFL_LMS
+	//#endif //OQS_ENABLE_SIG_STFL_LMS
 	else {
 		return 0;
 	}
@@ -795,7 +795,7 @@ OQS_API OQS_SIG_STFL *OQS_SIG_STFL_new(const char *method_name) {
 		return NULL;
 #endif
 	}
-//#ifdef OQS_ENABLE_SIG_STFL_LMS
+	//#ifdef OQS_ENABLE_SIG_STFL_LMS
 	else if (0 == strcasecmp(method_name, OQS_SIG_STFL_alg_lms_sha256_h5_w1)) {
 #ifdef OQS_ENABLE_SIG_STFL_lms_sha256_h5_w1
 		return OQS_SIG_STFL_alg_lms_sha256_h5_w1_new();
@@ -917,7 +917,7 @@ OQS_API OQS_SIG_STFL *OQS_SIG_STFL_new(const char *method_name) {
 		return NULL;
 #endif
 	}
-//2-Level LMS
+	//2-Level LMS
 	else if (0 == strcasecmp(method_name, OQS_SIG_STFL_alg_lms_sha256_h5_w8_h5_w8)) {
 #ifdef OQS_ENABLE_SIG_STFL_lms_sha256_h5_w8_h5_w8
 		return OQS_SIG_STFL_alg_lms_sha256_h5_w8_h5_w8_new();
@@ -997,7 +997,7 @@ OQS_API OQS_SIG_STFL *OQS_SIG_STFL_new(const char *method_name) {
 		return NULL;
 #endif
 	}
-//#endif //OQS_ENABLE_SIG_STFL_LMS
+	//#endif //OQS_ENABLE_SIG_STFL_LMS
 	else {
 		return NULL;
 	}
@@ -1061,7 +1061,7 @@ OQS_API OQS_STATUS OQS_SIG_STFL_sigs_remaining(const OQS_SIG_STFL *sig, unsigned
 	} else {
 		return OQS_SUCCESS;
 	}
-#endif //OQS_ALLOW_STFL_KEY_AND_SIG_GEN 
+#endif //OQS_ALLOW_STFL_KEY_AND_SIG_GEN
 }
 
 OQS_API OQS_STATUS OQS_SIG_STFL_sigs_total(const OQS_SIG_STFL *sig, unsigned long long *max, const OQS_SIG_STFL_SECRET_KEY *secret_key) {
@@ -1314,7 +1314,7 @@ OQS_API OQS_SIG_STFL_SECRET_KEY *OQS_SIG_STFL_SECRET_KEY_new(const char *method_
 		return NULL;
 #endif
 	}
-//#ifdef OQS_ENABLE_SIG_STFL_LMS
+	//#ifdef OQS_ENABLE_SIG_STFL_LMS
 	else if (0 == strcasecmp(method_name, OQS_SIG_STFL_alg_lms_sha256_h5_w1)) {
 #ifdef OQS_ENABLE_SIG_STFL_lms_sha256_h5_w1
 		return OQS_SECRET_KEY_LMS_SHA256_H5_W1_new();
@@ -1436,7 +1436,7 @@ OQS_API OQS_SIG_STFL_SECRET_KEY *OQS_SIG_STFL_SECRET_KEY_new(const char *method_
 		return NULL;
 #endif
 	}
-//2-Level LMS
+	//2-Level LMS
 	else if (0 == strcasecmp(method_name, OQS_SIG_STFL_alg_lms_sha256_h5_w8_h5_w8)) {
 #ifdef OQS_ENABLE_SIG_STFL_lms_sha256_h5_w8_h5_w8
 		return OQS_SECRET_KEY_LMS_SHA256_H5_W8_H5_W8_new();
@@ -1516,7 +1516,7 @@ OQS_API OQS_SIG_STFL_SECRET_KEY *OQS_SIG_STFL_SECRET_KEY_new(const char *method_
 		return NULL;
 #endif
 	}
-//#endif //OQS_ENABLE_SIG_STFL_LMS
+	//#endif //OQS_ENABLE_SIG_STFL_LMS
 	else {
 		return NULL;
 	}
@@ -1583,35 +1583,41 @@ OQS_API void OQS_SIG_STFL_SECRET_KEY_SET_mutex(OQS_SIG_STFL_SECRET_KEY *sk, void
 	sk->mutex = mutex;
 }
 
-/* OQS_SIG_STFL_SECRET_KEY_lock  */
-OQS_STATUS OQS_SIG_STFL_SECRET_KEY_lock(OQS_SIG_STFL_SECRET_KEY *sk) {
+static OQS_STATUS oqs_sig_stfl_secret_key_validate_lock_tuple(const OQS_SIG_STFL_SECRET_KEY *sk) {
 	if (sk == NULL) {
+		return OQS_ERROR;
+	}
+
+	if (sk->lock_key == NULL && sk->unlock_key == NULL && sk->mutex == NULL) {
+		return OQS_SUCCESS;
+	}
+
+	if (sk->lock_key == NULL || sk->unlock_key == NULL || sk->mutex == NULL) {
+		return OQS_ERROR;
+	}
+
+	return OQS_SUCCESS;
+}
+
+/* OQS_SIG_STFL_SECRET_KEY_lock  */
+OQS_STATUS OQS_SIG_STFL_SECRET_KEY_lock(const OQS_SIG_STFL_SECRET_KEY *sk) {
+	if (oqs_sig_stfl_secret_key_validate_lock_tuple(sk) != OQS_SUCCESS) {
 		return OQS_ERROR;
 	}
 	if (sk->lock_key == NULL) {
 		return OQS_SUCCESS;
 	}
 
-	// Try to lock the private key but the mutex is unset.
-	if (sk->mutex == NULL) {
-		return OQS_ERROR;
-	}
-
 	return (sk->lock_key(sk->mutex));
 }
 
 /* OQS_SIG_STFL_SECRET_KEY_unlock */
-OQS_STATUS OQS_SIG_STFL_SECRET_KEY_unlock(OQS_SIG_STFL_SECRET_KEY *sk) {
-	if (sk == NULL) {
+OQS_STATUS OQS_SIG_STFL_SECRET_KEY_unlock(const OQS_SIG_STFL_SECRET_KEY *sk) {
+	if (oqs_sig_stfl_secret_key_validate_lock_tuple(sk) != OQS_SUCCESS) {
 		return OQS_ERROR;
 	}
 	if (sk->unlock_key == NULL) {
 		return OQS_SUCCESS;
-	}
-
-	// Try to unlock the private key but the mutex is unset.
-	if (sk->mutex == NULL) {
-		return OQS_ERROR;
 	}
 
 	return (sk->unlock_key(sk->mutex));

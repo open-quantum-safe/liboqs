@@ -96,7 +96,7 @@ int ReadHex(FILE *infile, unsigned char *a, unsigned long Length, char *str) {
 	}
 	OQS_MEM_cleanse(a, Length);
 	started = 0;
-	if (FindMarker(infile, str))
+	if (FindMarker(infile, str)) {
 		while ((ch = fgetc(infile)) != EOF) {
 			if (!isxdigit(ch)) {
 				if (!started) {
@@ -122,10 +122,11 @@ int ReadHex(FILE *infile, unsigned char *a, unsigned long Length, char *str) {
 			}
 
 			for (i = 0; i < Length - 1; i++) {
-				a[i] = (unsigned char) (a[i] << 4) | (unsigned char) (a[i + 1] >> 4);
+				a[i] = (unsigned char)(a[i] << 4) | (unsigned char)(a[i + 1] >> 4);
 			}
-			a[Length - 1] = (unsigned char) (a[Length - 1] << 4) | (unsigned char) ich;
-		} else {
+			a[Length - 1] = (unsigned char)(a[Length - 1] << 4) | (unsigned char)ich;
+		}
+	} else {
 		return 0;
 	}
 
@@ -164,6 +165,10 @@ static size_t signature_len_2;
 static uint8_t message_1[] = "The quick brown fox ...";
 static uint8_t message_2[] = "The quick brown fox jumped from the tree.";
 
+/* Count lock/unlock calls so a test can confirm a key-reading wrapper took the lock. */
+static int sk_lock_acquisitions = 0;
+static int sk_lock_releases = 0;
+
 static OQS_STATUS lock_sk_key(void *mutex) {
 	if (mutex == NULL) {
 		return OQS_ERROR;
@@ -172,7 +177,8 @@ static OQS_STATUS lock_sk_key(void *mutex) {
 	if (pthread_mutex_lock((pthread_mutex_t *)mutex)) {
 		return OQS_ERROR;
 	}
-	return  OQS_SUCCESS;
+	sk_lock_acquisitions++;
+	return OQS_SUCCESS;
 }
 
 static OQS_STATUS unlock_sk_key(void *mutex) {
@@ -183,7 +189,8 @@ static OQS_STATUS unlock_sk_key(void *mutex) {
 	if (pthread_mutex_unlock((pthread_mutex_t *)mutex)) {
 		return OQS_ERROR;
 	}
-	return  OQS_SUCCESS;
+	sk_lock_releases++;
+	return OQS_SUCCESS;
 }
 #else
 static OQS_STATUS lock_sk_key(UNUSED void *mutex) {
@@ -252,7 +259,7 @@ cleanup:
  * XMSSMT-SHAKE_60/3_256
  */
 OQS_STATUS sig_stfl_KATs_keygen(OQS_SIG_STFL *sig, uint8_t *public_key, OQS_SIG_STFL_SECRET_KEY *secret_key, const char *katfile) {
-	if (sig == NULL || public_key == NULL || secret_key == NULL ) {
+	if (sig == NULL || public_key == NULL || secret_key == NULL) {
 		return OQS_ERROR;
 	}
 
@@ -462,11 +469,11 @@ static OQS_STATUS test_invalid_sig(const char *method_name) {
 		return OQS_ERROR;
 	}
 
-	uint8_t pk[TEST_INVALID_SIG_PK_LEN] = {0};
+	uint8_t pk[TEST_INVALID_SIG_PK_LEN] = { 0 };
 	pk[TEST_XMSS_OID_LEN - 1] = (uint8_t)TEST_XMSS_OID_SHA2_10_256;
 
 	uint8_t message[] = "test";
-	uint8_t malicious_sig[TEST_INVALID_SIG_MALICIOUS_SIG_LEN] = {0};
+	uint8_t malicious_sig[TEST_INVALID_SIG_MALICIOUS_SIG_LEN] = { 0 };
 
 	// Sub-case 1 (GHSA-wf7v-fhxj-73m2): caller-supplied signature_len shorter than the
 	// declared algorithm's expected size. Must be rejected by the wrapper length check.
@@ -527,7 +534,7 @@ static OQS_STATUS test_invalid_sig(const char *method_name) {
 		/* Acceptance by any of the three consumers is the failure being tested for, so it
 		 * must leave status == OQS_SUCCESS for the check below to flag. */
 		if (OQS_SIG_STFL_sigs_remaining(sig, &dummy, foreign_sk) == OQS_SUCCESS ||
-		        OQS_SIG_STFL_sigs_total(sig, &dummy, foreign_sk) == OQS_SUCCESS) {
+		    OQS_SIG_STFL_sigs_total(sig, &dummy, foreign_sk) == OQS_SUCCESS) {
 			status = OQS_SUCCESS;
 		} else {
 			size_t foreign_sig_len = 0;
@@ -572,7 +579,7 @@ static OQS_STATUS test_invalid_sig_lms(const char *method_name) {
 
 	/* hss_validate_signature_init derives every parameter from the pk and
 	 * signature bytes, so one well-formed single-level pk covers all variants. */
-	uint8_t pk[TEST_INVALID_SIG_LMS_PK_LEN] = {0};
+	uint8_t pk[TEST_INVALID_SIG_LMS_PK_LEN] = { 0 };
 	pk[TEST_LMS_LEVELS_OFFSET] = 1;
 	pk[TEST_LMS_TYPE_OFFSET] = TEST_LMS_TYPE_SHA256_H5;
 	pk[TEST_LMS_OTS_TYPE_OFFSET] = TEST_LMOTS_TYPE_SHA256_N32_W2;
@@ -673,9 +680,6 @@ static OQS_STATUS sig_stfl_test_correctness(const char *method_name, const char 
 	secret_key = OQS_SIG_STFL_SECRET_KEY_new(sig->method_name);
 	secret_key_rd = OQS_SIG_STFL_SECRET_KEY_new(sig->method_name);
 
-	OQS_SIG_STFL_SECRET_KEY_SET_lock(secret_key, lock_sk_key);
-	OQS_SIG_STFL_SECRET_KEY_SET_unlock(secret_key, unlock_sk_key);
-
 	file_store = convert_method_name_to_file_name(sig->method_name);
 	if (file_store == NULL) {
 		fprintf(stderr, "%s: file_store is null\n", __func__);
@@ -686,7 +690,13 @@ static OQS_STATUS sig_stfl_test_correctness(const char *method_name, const char 
 	context = strdup(((file_store)));
 	OQS_SIG_STFL_SECRET_KEY_SET_store_cb(secret_key, save_secret_key, (void *)context);
 
+	/*
+	 * The lock, unlock and mutex must be set together or not at all; a partial
+	 * set makes locking fail. Without pthreads there is no mutex, so set none.
+	 */
 #if OQS_USE_PTHREADS
+	OQS_SIG_STFL_SECRET_KEY_SET_lock(secret_key, lock_sk_key);
+	OQS_SIG_STFL_SECRET_KEY_SET_unlock(secret_key, unlock_sk_key);
 	OQS_SIG_STFL_SECRET_KEY_SET_mutex(secret_key, sk_lock);
 #endif
 	public_key = OQS_MEM_malloc(sig->length_public_key + 2 * sizeof(magic_t));
@@ -757,6 +767,10 @@ static OQS_STATUS sig_stfl_test_correctness(const char *method_name, const char 
 
 	/* Read public key and re-test verify.*/
 	read_pk_buf = OQS_MEM_malloc(sig->length_public_key);
+	if (read_pk_buf == NULL) {
+		fprintf(stderr, "ERROR: OQS_MEM_malloc failed\n");
+		goto err;
+	}
 	if (oqs_fload("pk", file_store, read_pk_buf, sig->length_public_key, &read_pk_len) != OQS_SUCCESS) {
 		goto err;
 	}
@@ -844,6 +858,10 @@ static OQS_STATUS sig_stfl_test_secret_key(const char *method_name, const char *
 	}
 
 	public_key = OQS_MEM_malloc(sig_obj->length_public_key * sizeof(uint8_t));
+	if (public_key == NULL) {
+		fprintf(stderr, "ERROR: OQS_MEM_malloc failed\n");
+		goto err;
+	}
 
 	printf("================================================================================\n");
 	printf("Create stateful Secret Key  %s\n", method_name);
@@ -889,7 +907,7 @@ static OQS_STATUS sig_stfl_test_secret_key(const char *method_name, const char *
 		goto err;
 	}
 
-	file_store_name  = convert_method_name_to_file_name(sig_obj->method_name);
+	file_store_name = convert_method_name_to_file_name(sig_obj->method_name);
 	if (oqs_fstore("sk", file_store_name, to_file_sk_buf, to_file_sk_len) != OQS_SUCCESS) {
 		goto err;
 	}
@@ -907,6 +925,10 @@ static OQS_STATUS sig_stfl_test_secret_key(const char *method_name, const char *
 
 	/* read secret key from disk */
 	from_file_sk_buf = OQS_MEM_malloc(to_file_sk_len);
+	if (from_file_sk_buf == NULL) {
+		fprintf(stderr, "ERROR: OQS_MEM_malloc failed\n");
+		goto err;
+	}
 	if (oqs_fload("sk", file_store_name, from_file_sk_buf, to_file_sk_len, &from_file_sk_len) != OQS_SUCCESS) {
 		goto err;
 	}
@@ -979,9 +1001,9 @@ static OQS_STATUS sig_stfl_test_query_key(const char *method_name) {
 	printf("Testing stateful Signature Verification %s\n", method_name);
 	printf("================================================================================\n");
 
-	if ( lock_test_sk == NULL || lock_test_sig_obj == NULL ||
-	        signature_1 == NULL || signature_2 == NULL ||
-	        lock_test_public_key == NULL) {
+	if (lock_test_sk == NULL || lock_test_sig_obj == NULL ||
+	    signature_1 == NULL || signature_2 == NULL ||
+	    lock_test_public_key == NULL) {
 		return OQS_ERROR;
 	}
 
@@ -1032,7 +1054,7 @@ static OQS_STATUS sig_stfl_test_sig_gen(const char *method_name) {
 	printf("Testing stateful Signature Generation %s\n", method_name);
 	printf("================================================================================\n");
 
-	if ( lock_test_sk == NULL || lock_test_sig_obj == NULL) {
+	if (lock_test_sk == NULL || lock_test_sig_obj == NULL) {
 		return OQS_ERROR;
 	}
 
@@ -1064,6 +1086,10 @@ static OQS_STATUS sig_stfl_test_sig_gen(const char *method_name) {
 	printf("================================================================================\n");
 
 	signature_1 = OQS_MEM_malloc(lock_test_sig_obj->length_signature);
+	if (signature_1 == NULL) {
+		fprintf(stderr, "ERROR: OQS_MEM_malloc failed\n");
+		goto err;
+	}
 
 	rc = OQS_SIG_STFL_sign(lock_test_sig_obj, signature_1, &signature_len_1, message_1, message_len_1, lock_test_sk);
 	OQS_TEST_CT_DECLASSIFY(&rc, sizeof(rc));
@@ -1095,6 +1121,10 @@ static OQS_STATUS sig_stfl_test_sig_gen(const char *method_name) {
 	printf("================================================================================\n");
 
 	signature_2 = OQS_MEM_malloc(lock_test_sig_obj->length_signature);
+	if (signature_2 == NULL) {
+		fprintf(stderr, "ERROR: OQS_MEM_malloc failed\n");
+		goto err;
+	}
 
 	rc = OQS_SIG_STFL_sign(lock_test_sig_obj, signature_2, &signature_len_2, message_2, message_len_2, lock_test_sk);
 	OQS_TEST_CT_DECLASSIFY(&rc, sizeof(rc));
@@ -1158,6 +1188,10 @@ static OQS_STATUS sig_stfl_test_secret_key_lock(const char *method_name, const c
 	}
 
 	lock_test_public_key = OQS_MEM_malloc(lock_test_sig_obj->length_public_key * sizeof(uint8_t));
+	if (lock_test_public_key == NULL) {
+		fprintf(stderr, "ERROR: OQS_MEM_malloc failed\n");
+		goto err;
+	}
 
 	printf("================================================================================\n");
 	printf("Create stateful Secret Key  %s\n", method_name);
@@ -1194,6 +1228,25 @@ static OQS_STATUS sig_stfl_test_secret_key_lock(const char *method_name, const c
 	if (lock_test_sk->set_scrt_key_store_cb) {
 		lock_test_context = convert_method_name_to_file_name(method_name);
 		lock_test_sk->set_scrt_key_store_cb(lock_test_sk, save_secret_key, (void *)lock_test_context);
+	}
+
+	/* Querying the remaining signatures reads the leaf index that the signer
+	 * advances in place, so it must take the same secret-key lock the signer
+	 * uses. Confirm the wrapper acquires and releases it exactly once. The
+	 * XMSS/XMSSMT wrappers skipped the lock before this was fixed. */
+	{
+		unsigned long long remain = 0;
+		int acq = sk_lock_acquisitions;
+		int rel = sk_lock_releases;
+		if (OQS_SIG_STFL_sigs_remaining(lock_test_sig_obj, &remain, lock_test_sk) != OQS_SUCCESS) {
+			fprintf(stderr, "ERROR: sigs_remaining failed in lock test\n");
+			goto err;
+		}
+		if (sk_lock_acquisitions != acq + 1 || sk_lock_releases != rel + 1) {
+			fprintf(stderr, "ERROR: sigs_remaining did not take the secret key lock (acquire %d->%d, release %d->%d)\n",
+			        acq, sk_lock_acquisitions, rel, sk_lock_releases);
+			goto err;
+		}
 	}
 
 	return OQS_SUCCESS;
@@ -1268,7 +1321,7 @@ void *test_secret_key_wrapper(void *arg) {
  * When key and signature generation is off
  * these operations should fail. So flip the results.
  */
-static OQS_STATUS update_test_result( OQS_STATUS rc, int xmss_or_lms) {
+static OQS_STATUS update_test_result(OQS_STATUS rc, int xmss_or_lms) {
 	OQS_STATUS rc_update = rc;
 	if (xmss_or_lms) {
 		;
@@ -1293,7 +1346,7 @@ static OQS_STATUS update_test_result( OQS_STATUS rc, int xmss_or_lms) {
 }
 
 int main(int argc, char **argv) {
-	OQS_STATUS  rc = OQS_ERROR, rc1 = OQS_ERROR, rc2 = OQS_SUCCESS;
+	OQS_STATUS rc = OQS_ERROR, rc1 = OQS_ERROR, rc2 = OQS_SUCCESS;
 	OQS_init();
 	rc = oqs_fstore_init();
 	if (rc != OQS_SUCCESS) {
@@ -1334,8 +1387,8 @@ int main(int argc, char **argv) {
 	}
 
 	/* by default, flip 50 random bits of the message and signature (to test EUF-CMA and SUF-CMA, respectively) */
-	bool bitflips_all[2] = {false, false};
-	size_t bitflips[2] = {50, 50};
+	bool bitflips_all[2] = { false, false };
+	size_t bitflips[2] = { 50, 50 };
 	if (argc >= 4) {
 		if (strcmp(argv[2], "all") == 0) {
 			bitflips_all[0] = true;
@@ -1395,12 +1448,12 @@ int main(int argc, char **argv) {
 	pthread_t sign_key_thread;
 	pthread_t query_key_thread;
 
-	thread_data_t td = {.alg_name = alg_name, .katfile = katfile, .bitflips_all = bitflips_all, .bitflips = bitflips, .rc = OQS_ERROR, .rc2 = OQS_SUCCESS};
-	thread_data_t td_2 = {.alg_name = alg_name, .katfile = katfile, .bitflips_all = bitflips_all, .bitflips = bitflips, .rc = OQS_ERROR, .rc2 = OQS_SUCCESS};
+	thread_data_t td = { .alg_name = alg_name, .katfile = katfile, .bitflips_all = bitflips_all, .bitflips = bitflips, .rc = OQS_ERROR, .rc2 = OQS_SUCCESS };
+	thread_data_t td_2 = { .alg_name = alg_name, .katfile = katfile, .bitflips_all = bitflips_all, .bitflips = bitflips, .rc = OQS_ERROR, .rc2 = OQS_SUCCESS };
 
-	lock_test_data_t td_create = {.alg_name = alg_name, .katfile = katfile, .rc = OQS_ERROR};
-	lock_test_data_t td_sign = {.alg_name = alg_name, .katfile = katfile, .rc = OQS_ERROR};
-	lock_test_data_t td_query = {.alg_name = alg_name, .katfile = katfile, .rc = OQS_ERROR};
+	lock_test_data_t td_create = { .alg_name = alg_name, .katfile = katfile, .rc = OQS_ERROR };
+	lock_test_data_t td_sign = { .alg_name = alg_name, .katfile = katfile, .rc = OQS_ERROR };
+	lock_test_data_t td_query = { .alg_name = alg_name, .katfile = katfile, .rc = OQS_ERROR };
 
 	pthread_mutex_t *test_sk_lock_local = (pthread_mutex_t *)OQS_MEM_malloc(sizeof(pthread_mutex_t));
 	if (test_sk_lock_local == NULL) {

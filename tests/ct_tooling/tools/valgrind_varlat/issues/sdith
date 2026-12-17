@@ -1,0 +1,15 @@
+## ref suppressions
+# The ref implementation does not claim constant-time behaviour
+# (docs/algorithms/sig/sdith.yml: no-secret-dependent-branching-claimed: false).
+{
+   SDitH ref implementation does not claim constant-time behaviour
+   Memcheck:Cond
+   ...
+   fun:oqs_sig_private_sdith_ref_*
+}
+{
+   SDitH ref implementation does not claim constant-time behaviour
+   Memcheck:Value8
+   ...
+   fun:oqs_sig_private_sdith_ref_*
+}

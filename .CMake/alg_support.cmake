@@ -4,47 +4,48 @@ include(CMakeDependentOption)
 
 # Switch off all algs except for those passed in the alglist
 function(filter_algs alglist)
-  # Set every OQS_ENABLE_* variable =OFF unless one of the following conditions holds:
-  #  1. the switch for one of the requested minimal build algorithm's family, e.g OQS_ENABLE_KEM_KYBER
-  #  2. the switch for one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768.
-  #  3. the switch for platform-specific ("_aesni" or "_avx2") implementation of
-  #     one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768_avx2.
+    # Set every OQS_ENABLE_* variable =OFF unless one of the following conditions holds:
+    #  1. the switch for one of the requested minimal build algorithm's family, e.g OQS_ENABLE_KEM_KYBER
+    #  2. the switch for one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768.
+    #  3. the switch for platform-specific ("_aesni" or "_avx2") implementation of
+    #     one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768_avx2.
 
-  get_cmake_property(_vars VARIABLES)
-  foreach (_var ${_vars})
-      if(_var MATCHES "^OQS_ENABLE_..._" AND NOT _var MATCHES "_AVAILABLE$" AND ${_var})
-          set(${_var} OFF PARENT_SCOPE)
-          # Case 1, family name
-	  foreach (_alg ${ARGV0})
-             string(TOUPPER ${_alg} upalg)
-	     if("OQS_ENABLE_${upalg}" MATCHES "^${_var}" OR  "^${_var}" MATCHES "OQS_ENABLE_${_alg}")
-                 set(${_var} ON PARENT_SCOPE)
-             endif()
-          endforeach()
-          # Case 2, exact match
-	  foreach (_alg ${ARGV0})
-	     if(${_var}X STREQUAL "OQS_ENABLE_${_alg}X")
-                 set(${_var} ON PARENT_SCOPE)
-             endif()
-          endforeach()
-          # Case 3, platform specific
-          string(REPLACE "_aesni" "" _var_base ${_var})
-          string(REPLACE "_avx2" "" _var_base ${_var_base})
-          string(REPLACE "_avx" "" _var_base ${_var_base})
-          string(REPLACE "_x86_64" "" _var_base ${_var_base})
-          string(REPLACE "_aarch64" "" _var_base ${_var_base})
-          string(REPLACE "_icicle_cuda" "" _var_base ${_var_base})
-          string(REPLACE "_cuda" "" _var_base ${_var_base})
-	  foreach (_alg ${ARGV0})
-            if(${_var}_AVAILABLE)
-              if(${_var_base}X STREQUAL ${_alg}X)
-                  set(${_var} ON PARENT_SCOPE)
-              endif()
-            endif()
-          endforeach()
-      endif()
-  endforeach()
-  message(STATUS "Algorithms filtered for ${ARGV0}")
+    get_cmake_property(_vars VARIABLES)
+    list(FILTER _vars INCLUDE REGEX "^OQS_ENABLE_..._") # Only process OQS_ENABLE_* variables to avoid CMP0218 warnings with CMake >= 4.4.
+    foreach (_var ${_vars})
+        if(NOT _var MATCHES "_AVAILABLE$" AND ${_var})
+            set(${_var} OFF PARENT_SCOPE)
+            # Case 1, family name
+            foreach (_alg ${ARGV0})
+                string(TOUPPER ${_alg} upalg)
+                if("OQS_ENABLE_${upalg}" MATCHES "^${_var}" OR  "^${_var}" MATCHES "OQS_ENABLE_${_alg}")
+                    set(${_var} ON PARENT_SCOPE)
+                endif()
+            endforeach()
+            # Case 2, exact match
+            foreach (_alg ${ARGV0})
+                if(${_var}X STREQUAL "OQS_ENABLE_${_alg}X")
+                    set(${_var} ON PARENT_SCOPE)
+                endif()
+            endforeach()
+            # Case 3, platform specific
+            string(REPLACE "_aesni" "" _var_base ${_var})
+            string(REPLACE "_avx2" "" _var_base ${_var_base})
+            string(REPLACE "_avx" "" _var_base ${_var_base})
+            string(REPLACE "_x86_64" "" _var_base ${_var_base})
+            string(REPLACE "_aarch64" "" _var_base ${_var_base})
+            string(REPLACE "_icicle_cuda" "" _var_base ${_var_base})
+            string(REPLACE "_cuda" "" _var_base ${_var_base})
+            foreach (_alg ${ARGV0})
+                if(${_var}_AVAILABLE)
+                    if(${_var_base}X STREQUAL ${_alg}X)
+                        set(${_var} ON PARENT_SCOPE)
+                    endif()
+                endif()
+            endforeach()
+        endif()
+    endforeach()
+    message(STATUS "Algorithms filtered for ${ARGV0}")
 endfunction()
 
 if(DEFINED OQS_KEM_DEFAULT)
@@ -97,6 +98,20 @@ cmake_dependent_option(OQS_ENABLE_KEM_bike_l1 "" ON "OQS_ENABLE_KEM_BIKE" OFF)
 cmake_dependent_option(OQS_ENABLE_KEM_bike_l3 "" ON "OQS_ENABLE_KEM_BIKE" OFF)
 cmake_dependent_option(OQS_ENABLE_KEM_bike_l5 "" ON "OQS_ENABLE_KEM_BIKE" OFF)
 
+# SDitH is not supported on Windows: its reference code uses __uint128_t and GCC/Clang function
+# attributes, neither of which MSVC provides.
+# SDitH is also not supported on S390X or PPC64 (big endian): the code reinterprets uint64_t and
+# __uint128_t words as byte strings in several places (e.g. the AES-CTR domain separation in
+# sdith_prng_private.h and the proof-of-work counter in the signature), so it is little endian only.
+# This does not conflict with the later `option(OQS_ENABLE_SIG_SDITH ...)`,
+# since `option()` does nothing if the variable is already set as a normal or
+# cache variable: https://cmake.org/cmake/help/latest/command/option.html
+cmake_dependent_option(OQS_ENABLE_SIG_SDITH "Enable sdith algorithm family" ON "NOT WIN32; NOT ARCH_S390X; NOT ARCH_PPC64" OFF)
+# SDitH doesn't work on any 32-bit platform: __uint128_t requires 128-bit int support
+if(CMAKE_SIZEOF_VOID_P MATCHES "4")
+set(OQS_ENABLE_SIG_SDITH OFF)
+endif()
+
 option(OQS_ENABLE_KEM_FRODOKEM "Enable Frodo algorithm family" ON)
 cmake_dependent_option(OQS_ENABLE_KEM_frodokem_640_aes "" ON "OQS_ENABLE_KEM_FRODOKEM" OFF)
 cmake_dependent_option(OQS_ENABLE_KEM_frodokem_640_shake "" ON "OQS_ENABLE_KEM_FRODOKEM" OFF)
@@ -147,7 +162,7 @@ endif()
 cmake_dependent_option(OQS_ENABLE_KEM_ntru_hrss1373 "" ON "OQS_ENABLE_KEM_NTRU" OFF)
 
 ##### OQS_COPY_FROM_UPSTREAM_FRAGMENT_ADD_ENABLE_BY_ALG_START
-option(OQS_ENABLE_KEM_CLASSIC_MCELIECE "Enable classic_mceliece algorithm family" ON)
+option(OQS_ENABLE_KEM_CLASSIC_MCELIECE "Enable classic_mceliece algorithm family" OFF)
 cmake_dependent_option(OQS_ENABLE_KEM_classic_mceliece_348864 "" ON "OQS_ENABLE_KEM_CLASSIC_MCELIECE" OFF)
 cmake_dependent_option(OQS_ENABLE_KEM_classic_mceliece_348864f "" ON "OQS_ENABLE_KEM_CLASSIC_MCELIECE" OFF)
 cmake_dependent_option(OQS_ENABLE_KEM_classic_mceliece_460896 "" ON "OQS_ENABLE_KEM_CLASSIC_MCELIECE" OFF)
@@ -214,6 +229,38 @@ cmake_dependent_option(OQS_ENABLE_SIG_cross_rsdpg_256_balanced "" ON "OQS_ENABLE
 cmake_dependent_option(OQS_ENABLE_SIG_cross_rsdpg_256_fast "" ON "OQS_ENABLE_SIG_CROSS" OFF)
 cmake_dependent_option(OQS_ENABLE_SIG_cross_rsdpg_256_small "" ON "OQS_ENABLE_SIG_CROSS" OFF)
 
+option(OQS_ENABLE_SIG_QRUOV "Enable qruov algorithm family" ON)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q7L10aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q7L10shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q31L3aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q31L3shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q31L10aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q31L10shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q127L3aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q127L3shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q127L10aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q127L10shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q7L10aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q7L10shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q31L3aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q31L3shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q31L10aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q31L10shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q127L3aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q127L3shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q127L10aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q127L10shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q7L10aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q7L10shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q31L3aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q31L3shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q31L10aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q31L10shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q127L3aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q127L3shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q127L10aes "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q127L10shake "" ON "OQS_ENABLE_SIG_QRUOV" OFF)
+
 option(OQS_ENABLE_SIG_UOV "Enable uov algorithm family" ON)
 cmake_dependent_option(OQS_ENABLE_SIG_uov_ov_Is "" ON "OQS_ENABLE_SIG_UOV" OFF)
 cmake_dependent_option(OQS_ENABLE_SIG_uov_ov_Ip "" ON "OQS_ENABLE_SIG_UOV" OFF)
@@ -267,6 +314,39 @@ cmake_dependent_option(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_short_ct "" ON "OQS_E
 cmake_dependent_option(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf16_short_ot "" ON "OQS_ENABLE_SIG_MQOM" OFF)
 cmake_dependent_option(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf2_shorter_ct "" ON "OQS_ENABLE_SIG_MQOM" OFF)
 cmake_dependent_option(OQS_ENABLE_SIG_mqom_mqom3_cat5_gf2_shorter_ot "" ON "OQS_ENABLE_SIG_MQOM" OFF)
+
+option(OQS_ENABLE_SIG_SDITH "Enable sdith algorithm family" ON)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l1_gf2_short "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l1_gf2_short_cipherpow "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l1_gf2_fast "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l1_gf2_fast_cipherpow "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l3_gf2_short "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l3_gf2_short_cipherpow "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l3_gf2_fast "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l3_gf2_fast_cipherpow "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l5_gf2_short "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l5_gf2_short_cipherpow "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l5_gf2_fast "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sdith_l5_gf2_fast_cipherpow "" ON "OQS_ENABLE_SIG_SDITH" OFF)
+
+option(OQS_ENABLE_SIG_SQISIGN "Enable sqisign algorithm family" ON)
+cmake_dependent_option(OQS_ENABLE_SIG_sqisign_p324_3 "" ON "OQS_ENABLE_SIG_SQISIGN" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sqisign_p500_27 "" ON "OQS_ENABLE_SIG_SQISIGN" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_sqisign_p664_17 "" ON "OQS_ENABLE_SIG_SQISIGN" OFF)
+
+option(OQS_ENABLE_SIG_FAEST "Enable faest algorithm family" ON)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_128s "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_128f "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_em_128s "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_em_128f "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_192s "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_192f "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_em_192s "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_em_192f "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_256s "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_256f "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_em_256s "" ON "OQS_ENABLE_SIG_FAEST" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_faest_em_256f "" ON "OQS_ENABLE_SIG_FAEST" OFF)
 ##### OQS_COPY_FROM_UPSTREAM_FRAGMENT_ADD_ENABLE_BY_ALG_END
 ##### OQS_COPY_FROM_SLH_DSA_FRAGMENT_ADD_ENABLE_BY_ALG_START
 option(OQS_ENABLE_SIG_SLH_DSA "Enable slh_dsa algorithm family" ON)
@@ -428,15 +508,6 @@ cmake_dependent_option(OQS_ENABLE_SIG_slh_dsa_shake_256_prehash_shake_256s "" ON
 cmake_dependent_option(OQS_ENABLE_SIG_slh_dsa_shake_256_prehash_shake_256f "" ON "OQS_ENABLE_SIG_SLH_DSA" OFF)
 ##### OQS_COPY_FROM_SLH_DSA_FRAGMENT_ADD_ENABLE_BY_ALG_END
 
-##### OQS_COPY_FROM_LIBJADE_FRAGMENT_ADD_ENABLE_BY_ALG_START
-if ((OQS_LIBJADE_BUILD STREQUAL "ON"))
-
-option(OQS_ENABLE_LIBJADE_KEM_KYBER "Enable libjade implementation of kyber algorithm family" ON)
-cmake_dependent_option(OQS_ENABLE_LIBJADE_KEM_kyber_512 "" ON "OQS_ENABLE_LIBJADE_KEM_KYBER" OFF)
-cmake_dependent_option(OQS_ENABLE_LIBJADE_KEM_kyber_768 "" ON "OQS_ENABLE_LIBJADE_KEM_KYBER" OFF)
-endif()
-##### OQS_COPY_FROM_LIBJADE_FRAGMENT_ADD_ENABLE_BY_ALG_END
-
 if((OQS_MINIMAL_BUILD STREQUAL "ON"))
    message(FATAL_ERROR "OQS_MINIMAL_BUILD option ${OQS_MINIMAL_BUILD} no longer supported")
 endif()
@@ -445,6 +516,9 @@ if(NOT DEFINED OQS_ALGS_ENABLED OR OQS_ALGS_ENABLED STREQUAL "")
 	set(OQS_ALGS_ENABLED "All")
 endif()
 
+# Predefined algorithm sets selected by OQS_ALGS_ENABLED; see CONFIGURE.md.
+# An entry passed to filter_algs may be an algorithm family (e.g. SIG_mayo),
+# which keeps all of that family's parameter sets and implementations.
 if(NOT ((OQS_MINIMAL_BUILD STREQUAL "") OR (OQS_MINIMAL_BUILD STREQUAL "OFF")))
 	filter_algs("${OQS_MINIMAL_BUILD}")
 elseif (${OQS_ALGS_ENABLED} STREQUAL "STD")
@@ -452,9 +526,25 @@ elseif (${OQS_ALGS_ENABLED} STREQUAL "STD")
 	filter_algs("KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87;SIG_falcon_512;SIG_falcon_1024;SIG_falcon_padded_512;SIG_falcon_padded_1024;SIG_slh_dsa_pure_sha2_128s;SIG_slh_dsa_pure_sha2_128f;SIG_slh_dsa_pure_sha2_192s;SIG_slh_dsa_pure_sha2_192f;SIG_slh_dsa_pure_sha2_256s;SIG_slh_dsa_pure_sha2_256f;SIG_slh_dsa_pure_shake_128s;SIG_slh_dsa_pure_shake_128f;SIG_slh_dsa_pure_shake_192s;SIG_slh_dsa_pure_shake_192f;SIG_slh_dsa_pure_shake_256s;SIG_slh_dsa_pure_shake_256f")
 ##### OQS_COPY_FROM_UPSTREAM_FRAGMENT_LIST_STANDARDIZED_ALGS_END
 elseif(${OQS_ALGS_ENABLED} STREQUAL "NIST_R4")
-	filter_algs("KEM_classic_mceliece_348864;KEM_classic_mceliece_348864f;KEM_classic_mceliece_460896;KEM_classic_mceliece_460896f;KEM_classic_mceliece_6688128;KEM_classic_mceliece_6688128f;KEM_classic_mceliece_6960119;KEM_classic_mceliece_6960119f;KEM_classic_mceliece_8192128;KEM_classic_mceliece_8192128f;KEM_hqc_128;KEM_hqc_192;KEM_hqc_256;KEM_bike_l1;KEM_bike_l3;KEM_bike_l5")
+    set(OQS_NIST_R4_ALGS
+        KEM_bike
+        KEM_classic_mceliece
+        KEM_hqc
+    )
+    filter_algs("${OQS_NIST_R4_ALGS}")
 elseif(${OQS_ALGS_ENABLED} STREQUAL "NIST_SIG_ONRAMP")
-	filter_algs("SIG_mayo_1;SIG_mayo_2;SIG_mayo_3;SIG_mayo_5;SIG_cross_rsdp_128_balanced;SIG_cross_rsdp_128_fast;SIG_cross_rsdp_128_small;SIG_cross_rsdp_192_balanced;SIG_cross_rsdp_192_fast;SIG_cross_rsdp_192_small;SIG_cross_rsdp_256_balanced;SIG_cross_rsdp_256_fast;SIG_cross_rsdp_256_small;SIG_cross_rsdpg_128_balanced;SIG_cross_rsdpg_128_fast;SIG_cross_rsdpg_128_small;SIG_cross_rsdpg_192_balanced;SIG_cross_rsdpg_192_fast;SIG_cross_rsdpg_192_small;SIG_cross_rsdpg_256_balanced;SIG_cross_rsdpg_256_fast;SIG_cross_rsdpg_256_small;SIG_uov_ov_Ip;SIG_uov_ov_Is;SIG_uov_ov_III;SIG_uov_ov_V;SIG_uov_ov_Ip_pkc;SIG_uov_ov_Is_pkc;SIG_uov_ov_III_pkc;SIG_uov_ov_V_pkc;SIG_uov_ov_Ip_pkc_skc;SIG_uov_ov_Is_pkc_skc;SIG_uov_ov_III_pkc_skc;SIG_uov_ov_V_pkc_skc;SIG_snova_SNOVA_I_K;SIG_snova_SNOVA_I_K_AES;SIG_snova_SNOVA_I_B;SIG_snova_SNOVA_I_B_AES;SIG_snova_SNOVA_I_S;SIG_snova_SNOVA_I_S_AES;SIG_snova_SNOVA_III_K;SIG_snova_SNOVA_III_K_AES;SIG_snova_SNOVA_III_B;SIG_snova_SNOVA_III_B_AES;SIG_snova_SNOVA_III_S;SIG_snova_SNOVA_III_S_AES;SIG_snova_SNOVA_V_K;SIG_snova_SNOVA_V_K_AES;SIG_snova_SNOVA_V_B;SIG_snova_SNOVA_V_B_AES;SIG_snova_SNOVA_V_S;SIG_snova_SNOVA_V_S_AES")
+    set(OQS_NIST_SIG_ONRAMP_ALGS
+        SIG_cross
+        SIG_faest
+        SIG_mayo
+        SIG_mqom
+        SIG_qruov
+        SIG_sdith
+        SIG_snova
+        SIG_sqisign
+        SIG_uov
+    )
+    filter_algs("${OQS_NIST_SIG_ONRAMP_ALGS}")
 else()
 	message(STATUS "Alg enablement unchanged")
 endif()
@@ -521,6 +611,24 @@ if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_POPCNT_INSTRU
 endif()
 endif()
 
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI1_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_KEM_hqc_1_x86_64 "" ON "OQS_ENABLE_KEM_hqc_1" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI1_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_KEM_hqc_3_x86_64 "" ON "OQS_ENABLE_KEM_hqc_3" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI1_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_KEM_hqc_5_x86_64 "" ON "OQS_ENABLE_KEM_hqc_5" OFF)
+endif()
+endif()
 
 
 if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
@@ -884,6 +992,187 @@ endif()
 
 if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS))
     cmake_dependent_option(OQS_ENABLE_SIG_cross_rsdpg_256_small_avx2 "" ON "OQS_ENABLE_SIG_cross_rsdpg_256_small" OFF)
+endif()
+
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q7L10aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q7L10aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q7L10shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q7L10shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q31L3aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q31L3aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q31L3shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q31L3shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q31L10aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q31L10aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q31L10shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q31L10shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q127L3aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q127L3aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q127L3shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q127L3shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q127L10aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q127L10aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_1q127L10shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_1q127L10shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q7L10aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q7L10aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q7L10shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q7L10shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q31L3aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q31L3aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q31L3shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q31L3shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q31L10aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q31L10aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q31L10shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q31L10shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q127L3aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q127L3aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q127L3shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q127L3shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q127L10aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q127L10aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_3q127L10shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_3q127L10shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q7L10aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q7L10aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q7L10shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q7L10shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q31L3aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q31L3aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q31L3shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q31L3shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q31L10aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q31L10aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q31L10shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q31L10shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q127L3aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q127L3aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q127L3shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q127L3shake" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q127L10aes_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q127L10aes" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_qruov_5q127L10shake_avx2 "" ON "OQS_ENABLE_SIG_qruov_5q127L10shake" OFF)
+endif()
 endif()
 
 
@@ -1573,25 +1862,118 @@ if(OQS_DIST_ARM64_V8_BUILD OR (OQS_USE_ARM_NEON_INSTRUCTIONS AND OQS_USE_ARM_NEO
 endif()
 endif()
 
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l1_gf2_short_avx2 "" ON "OQS_ENABLE_SIG_sdith_l1_gf2_short" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l1_gf2_short_cipherpow_avx2 "" ON "OQS_ENABLE_SIG_sdith_l1_gf2_short_cipherpow" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l1_gf2_fast_avx2 "" ON "OQS_ENABLE_SIG_sdith_l1_gf2_fast" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l1_gf2_fast_cipherpow_avx2 "" ON "OQS_ENABLE_SIG_sdith_l1_gf2_fast_cipherpow" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l3_gf2_short_avx2 "" ON "OQS_ENABLE_SIG_sdith_l3_gf2_short" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l3_gf2_short_cipherpow_avx2 "" ON "OQS_ENABLE_SIG_sdith_l3_gf2_short_cipherpow" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l3_gf2_fast_avx2 "" ON "OQS_ENABLE_SIG_sdith_l3_gf2_fast" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l3_gf2_fast_cipherpow_avx2 "" ON "OQS_ENABLE_SIG_sdith_l3_gf2_fast_cipherpow" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l5_gf2_short_avx2 "" ON "OQS_ENABLE_SIG_sdith_l5_gf2_short" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l5_gf2_short_cipherpow_avx2 "" ON "OQS_ENABLE_SIG_sdith_l5_gf2_short_cipherpow" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l5_gf2_fast_avx2 "" ON "OQS_ENABLE_SIG_sdith_l5_gf2_fast" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_AVX_INSTRUCTIONS AND OQS_USE_AES_INSTRUCTIONS AND OQS_USE_PCLMULQDQ_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sdith_l5_gf2_fast_cipherpow_avx2 "" ON "OQS_ENABLE_SIG_sdith_l5_gf2_fast_cipherpow" OFF)
+endif()
+endif()
+
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_ADX_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sqisign_p324_3_broadwell "" ON "OQS_ENABLE_SIG_sqisign_p324_3" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_ARM64_V8_BUILD OR (OQS_USE_ARM_NEON_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sqisign_p324_3_arm64 "" ON "OQS_ENABLE_SIG_sqisign_p324_3" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_ADX_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sqisign_p500_27_broadwell "" ON "OQS_ENABLE_SIG_sqisign_p500_27" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_ARM64_V8_BUILD OR (OQS_USE_ARM_NEON_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sqisign_p500_27_arm64 "" ON "OQS_ENABLE_SIG_sqisign_p500_27" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_ADX_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sqisign_p664_17_broadwell "" ON "OQS_ENABLE_SIG_sqisign_p664_17" OFF)
+endif()
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
+if(OQS_DIST_ARM64_V8_BUILD OR (OQS_USE_ARM_NEON_INSTRUCTIONS))
+    cmake_dependent_option(OQS_ENABLE_SIG_sqisign_p664_17_arm64 "" ON "OQS_ENABLE_SIG_sqisign_p664_17" OFF)
+endif()
+endif()
+
+
 ##### OQS_COPY_FROM_UPSTREAM_FRAGMENT_ADD_ENABLE_BY_ALG_CONDITIONAL_END
-
-##### OQS_COPY_FROM_LIBJADE_FRAGMENT_ADD_ENABLE_BY_ALG_CONDITIONAL_START
-if ((OQS_LIBJADE_BUILD STREQUAL "ON"))
-
-if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
-if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_POPCNT_INSTRUCTIONS))
-    cmake_dependent_option(OQS_ENABLE_LIBJADE_KEM_kyber_512_avx2 "" ON "OQS_ENABLE_LIBJADE_KEM_kyber_512" OFF)
-endif()
-endif()
-
-if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
-if(OQS_DIST_X86_64_BUILD OR (OQS_USE_AVX2_INSTRUCTIONS AND OQS_USE_BMI2_INSTRUCTIONS AND OQS_USE_POPCNT_INSTRUCTIONS))
-    cmake_dependent_option(OQS_ENABLE_LIBJADE_KEM_kyber_768_avx2 "" ON "OQS_ENABLE_LIBJADE_KEM_kyber_768" OFF)
-endif()
-endif()
-
-endif()
-##### OQS_COPY_FROM_LIBJADE_FRAGMENT_ADD_ENABLE_BY_ALG_CONDITIONAL_END
 
 option(OQS_ENABLE_SIG_STFL_XMSS "Enable XMSS algorithm family" OFF)
 cmake_dependent_option(OQS_ENABLE_SIG_STFL_xmss_sha256_h10 "" ON "OQS_ENABLE_SIG_STFL_XMSS" OFF)

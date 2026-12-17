@@ -7,14 +7,14 @@
 - **Authors' website**: https://pq-crystals.org/kyber/ and https://csrc.nist.gov/pubs/fips/203
 - **Specification version**: ML-KEM.
 - **Primary Source**<a name="primary-source"></a>:
-  - **Source**: https://github.com/pq-code-package/mlkem-native/commit/d1b2fe782888bdb761a50336012923180be7f502
+  - **Source**: https://github.com/pq-code-package/mlkem-native/commit/4d69d6b0358e678e3a694ea1bb8404a41770f68e
   - **Implementation license (SPDX-Identifier)**: MIT or Apache-2.0 or ISC
 - **Optimized Implementation sources**:
   - **x86_64**:<a name="x86_64"></a>
-      - **Source**: https://github.com/pq-code-package/mlkem-native/commit/d1b2fe782888bdb761a50336012923180be7f502
+      - **Source**: https://github.com/pq-code-package/mlkem-native/commit/4d69d6b0358e678e3a694ea1bb8404a41770f68e
       - **Implementation license (SPDX-Identifier)**: MIT or Apache-2.0 or ISC
   - **aarch64**:<a name="aarch64"></a>
-      - **Source**: https://github.com/pq-code-package/mlkem-native/commit/d1b2fe782888bdb761a50336012923180be7f502
+      - **Source**: https://github.com/pq-code-package/mlkem-native/commit/4d69d6b0358e678e3a694ea1bb8404a41770f68e
       - **Implementation license (SPDX-Identifier)**: MIT or Apache-2.0 or ISC
   - **cupqc-cuda**:<a name="cupqc-cuda"></a>
       - **Source**: https://github.com/open-quantum-safe/liboqs-cupqc-meta/commit/b026f4e5475cd9c20c2082c7d9bad80e5b0ba89e
@@ -28,6 +28,10 @@
 
 - **Upstream maintenance**: Actively maintained ([statement](https://github.com/pq-code-package/mlkem-native))
 - **OQS support tier**: Tier 1
+
+## Advisories
+
+- The liboqs KEM API does not take input lengths, so the FIPS 203 input type checks (Sections 7.2 and 7.3) are the caller's responsibility. Before calling ``OQS_KEM_encaps``, ``OQS_KEM_encaps_derand`` or ``OQS_KEM_decaps``, check that the encapsulation key, ciphertext and decapsulation key are exactly ``length_public_key``, ``length_ciphertext`` and ``length_secret_key`` bytes long. The mlkem-native implementations perform the other FIPS 203 input checks (the encapsulation key modulus check and the decapsulation key hash check) and return ``OQS_ERROR`` if they fail.
 
 ## Parameter set summary
 

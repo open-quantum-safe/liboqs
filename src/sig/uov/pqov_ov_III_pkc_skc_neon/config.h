@@ -23,6 +23,13 @@
 
 
 //
+// Force the volatile-global value barrier of gf16.h.
+// Default value : OFF
+//
+//#define PQOV_NO_ASM_VALUE_BARRIER
+
+
+//
 // memcpy for the unaligned accesses in the u32/u64 blas fallbacks.
 //
 #ifndef PQOV_MEMCPY
