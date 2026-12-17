@@ -155,7 +155,8 @@ def add_cbom_component(out, kem_yaml, parameter_set, alg_key):
         dic = {
             "all": "generic",
             "x86_64": "x86_64",
-            "ARM64_V8": "armv8-a"
+            "ARM64_V8": "armv8-a",
+            "ppc64le": "ppc64le"
         }
         dep = []
         up = upstream_ref(kem_yaml, alg_key, impl.get('upstream', 'primary-upstream'))

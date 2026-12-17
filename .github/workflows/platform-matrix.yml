@@ -44,6 +44,13 @@ jobs:
             pytest_args: --maxprocesses=10
             pr: build,correctness,distbuild
             main: build,correctness,distbuild,extensive
+          # Self-hosted POWER10 runner; jobs run directly in the runner's image (no container).
+          - name: ppc64le
+            runner: liboqs-ppc
+            cmake_args: -DOQS_ENABLE_SIG_SLH_DSA=OFF -DOQS_ENABLE_SIG_STFL_LMS=ON -DOQS_ENABLE_SIG_STFL_XMSS=ON -DOQS_HAZARDOUS_EXPERIMENTAL_ENABLE_SIG_STFL_KEY_SIG_GEN=ON
+            pytest_args: --maxprocesses=10
+            pr: build,correctness,distbuild
+            main: build,correctness,distbuild,extensive
           - name: noble-memopt
             runner: ubuntu-latest
             container: openquantumsafe/ci-ubuntu-latest:latest
