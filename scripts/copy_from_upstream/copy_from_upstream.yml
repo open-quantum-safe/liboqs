@@ -106,9 +106,9 @@ upstreams:
     sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
   -
     name: qruov
-    git_url: https://github.com/0rlych1kk4/round3.git
-    git_branch: integration/qruov-aes-wrapper-combined
-    git_commit: 3965b56ca41484f6359ee71f1c508b1da7b77711
+    git_url: https://github.com/qruov/round3-liboqs.git
+    git_branch: main
+    git_commit: 90a79c77a2e52813a0223a4718dd8644ce4fd6d7
     sig_scheme_path: '.'
     sig_meta_path: 'integration/liboqs/{pretty_name_full}_META.yml'
     common_meta_path: 'integration/liboqs/META_Common.yml'
