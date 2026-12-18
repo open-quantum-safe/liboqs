@@ -18,7 +18,7 @@ from the `patches` directory applied.
 
 Make any necessary changes in the `upstream-patched` directory,
 then run
-$ ./update-patches.sh
+$ ./update_patches.sh
 
 Your new patches will be included in the next run of ./package.sh.
 
