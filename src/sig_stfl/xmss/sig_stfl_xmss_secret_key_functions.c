@@ -144,31 +144,11 @@ void OQS_SECRET_KEY_XMSS_free(OQS_SIG_STFL_SECRET_KEY *sk) {
 }
 
 OQS_STATUS OQS_SECRET_KEY_XMSS_acquire_lock(const OQS_SIG_STFL_SECRET_KEY *sk) {
-	if (sk == NULL) {
-		return OQS_ERROR;
-	}
-
-	/* Lock the key if possible, otherwise return OQS_ERROR because the lock_key, unlock_key and mutex are not defined.*/
-	if ((sk->lock_key != NULL) && (sk->mutex != NULL) && (sk->unlock_key != NULL)) {
-		if (sk->lock_key(sk->mutex) != OQS_SUCCESS) {
-			return OQS_ERROR;
-		}
-	}
-
-	return OQS_SUCCESS;
+	/* Route through the generic helper so that a partly set lock_key, unlock_key
+	 * and mutex tuple fails closed instead of skipping the lock. */
+	return OQS_SIG_STFL_SECRET_KEY_lock(sk);
 }
 
 OQS_STATUS OQS_SECRET_KEY_XMSS_release_lock(const OQS_SIG_STFL_SECRET_KEY *sk) {
-	if (sk == NULL) {
-		return OQS_ERROR;
-	}
-
-	/* Unlock the key if possible, otherwise return OQS_ERROR because the lock_key, unlock_key and mutex are not defined. */
-	if ((sk->unlock_key != NULL) && (sk->mutex != NULL) && (sk->lock_key != NULL)) {
-		if (sk->unlock_key(sk->mutex) != OQS_SUCCESS) {
-			return OQS_ERROR;
-		}
-	}
-
-	return OQS_SUCCESS;
+	return OQS_SIG_STFL_SECRET_KEY_unlock(sk);
 }
