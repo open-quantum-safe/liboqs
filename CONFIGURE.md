@@ -11,6 +11,7 @@ The following options can be passed to CMake before the build file generation pr
 - [OQS_BUILD_ONLY_LIB](#OQS_BUILD_ONLY_LIB)
 - [OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG](#OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG)
 - [OQS_MINIMAL_BUILD](#OQS_MINIMAL_BUILD)
+- [OQS_ENABLE_SIG_ML_DSA_KEYPAIR/OQS_ENABLE_SIG_ML_DSA_SIGN/OQS_ENABLE_SIG_ML_DSA_VERIFY](#OQS_ENABLE_SIG_ML_DSA_OPS)
 - [OQS_DIST_BUILD](#OQS_DIST_BUILD)
 - [OQS_USE_CPUFEATURE_INSTRUCTIONS](#OQS_USE_CPUFEATURE_INSTRUCTIONS)
 - [OQS_USE_OPENSSL](#OQS_USE_OPENSSL)
@@ -122,6 +123,22 @@ If set, this defines a semicolon-delimited list of algorithms to be contained in
 The full list of identifiers that can be set is listed [here for KEM algorithms](https://github.com/open-quantum-safe/liboqs/blob/main/src/kem/kem.h#L34) and [here for Signature algorithms](https://github.com/open-quantum-safe/liboqs/blob/main/src/sig/sig.h#L34). The default setting is empty, thus including all [supported algorithms](https://github.com/open-quantum-safe/liboqs#supported-algorithms) in the build.
 
 **Default**: Unset.
+
+<a name="OQS_ENABLE_SIG_ML_DSA_OPS"></a>
+
+## OQS_ENABLE_SIG_ML_DSA_KEYPAIR/OQS_ENABLE_SIG_ML_DSA_SIGN/OQS_ENABLE_SIG_ML_DSA_VERIFY
+
+Each option can be `ON` or `OFF`, and is available only when `OQS_ENABLE_SIG_ML_DSA` is `ON`. When an option is `OFF`, the matching ML-DSA operation (key generation, signing or verification) is left out of the build. The options apply to all ML-DSA variants, including the `_extmu` variants, and they also work with `OQS_MINIMAL_BUILD`. For example, `cmake -DOQS_MINIMAL_BUILD="SIG_ml_dsa_65" -DOQS_ENABLE_SIG_ML_DSA_KEYPAIR=OFF -DOQS_ENABLE_SIG_ML_DSA_SIGN=OFF ..` builds a library that can only verify ML-DSA-65 signatures.
+
+When an operation is `OFF`:
+
+- Its `OQS_SIG_ml_dsa_*` functions are not declared or defined, and `oqsconfig.h` does not define the matching `OQS_ENABLE_SIG_ML_DSA_*` macro.
+- Its function pointers in the `OQS_SIG` object are `NULL`, and the `OQS_SIG_keypair`, `OQS_SIG_sign` and `OQS_SIG_verify` functions return `OQS_ERROR` for it.
+- The liboqs test programs that run every operation, such as `test_sig` and `kat_sig`, report failures for ML-DSA.
+
+At least one of the three options must be `ON`. If all three are `OFF`, CMake stops with an error.
+
+**Default**: `ON`.
 
 ## OQS_DIST_BUILD
 

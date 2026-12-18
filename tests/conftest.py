@@ -44,6 +44,7 @@ SUITES = {
     # build-system checks that configure CMake but run no liboqs code
     "build": [
         "test_cmake_options.py",
+        "test_ml_dsa_options.py",
     ],
     # assert correct behaviour of the built library on this configuration
     "correctness": [
