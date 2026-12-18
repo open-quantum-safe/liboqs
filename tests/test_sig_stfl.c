@@ -431,6 +431,23 @@ static OQS_STATUS discard_secret_key(uint8_t *key_buf, size_t buf_len, void *con
 	return OQS_SUCCESS;
 }
 #endif
+
+/* test_partial_lock_tuple: callbacks that only record that they ran, so the test can tell
+ * a wrapper that took the lock from one that skipped it. The mutex is opaque to liboqs. */
+static int tuple_lock_calls = 0;
+static int tuple_unlock_calls = 0;
+
+static OQS_STATUS tuple_lock_key(void *mutex) {
+	(void)mutex;
+	tuple_lock_calls++;
+	return OQS_SUCCESS;
+}
+
+static OQS_STATUS tuple_unlock_key(void *mutex) {
+	(void)mutex;
+	tuple_unlock_calls++;
+	return OQS_SUCCESS;
+}
 #endif
 
 #ifdef OQS_ENABLE_SIG_STFL_LMS
@@ -554,6 +571,86 @@ static OQS_STATUS test_invalid_sig(const char *method_name) {
 	OQS_MEM_insecure_free(full_sig);
 	OQS_SIG_STFL_free(sig);
 	return OQS_SUCCESS;
+#endif
+}
+
+/*
+ * The lock, unlock and mutex tuple is installed in full or not at all. A partly
+ * installed tuple has to fail closed: reporting success there would hand the caller
+ * an unsynchronised secret key while the application believes it is serialised.
+ * @param method_name: The name of the signature algorithm to test.
+ * @return OQS_SUCCESS if every partly installed tuple is rejected, OQS_ERROR otherwise.
+ */
+static OQS_STATUS test_partial_lock_tuple(const char *method_name) {
+	if (method_name == NULL) {
+		return OQS_ERROR;
+	}
+#ifndef OQS_ENABLE_SIG_STFL_XMSS
+	(void)method_name;
+	return OQS_SUCCESS;
+#else
+	int opaque_mutex = 0;
+	uint8_t *sk_buf = NULL;
+	size_t sk_buf_len = 0;
+	OQS_STATUS ret = OQS_ERROR;
+
+	OQS_SIG_STFL_SECRET_KEY *sk = OQS_SIG_STFL_SECRET_KEY_new(method_name);
+	if (sk == NULL) {
+		fprintf(stderr, "ERROR: OQS_SIG_STFL_SECRET_KEY_new failed\n");
+		return OQS_ERROR;
+	}
+	tuple_lock_calls = 0;
+	tuple_unlock_calls = 0;
+
+	/* No tuple installed: single-threaded callers serialize without locking. */
+	if (OQS_SIG_STFL_SECRET_KEY_serialize(&sk_buf, &sk_buf_len, sk) != OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: %s did not serialize with no lock tuple installed\n", method_name);
+		goto err;
+	}
+	OQS_MEM_secure_free(sk_buf, sk_buf_len);
+	sk_buf = NULL;
+	sk_buf_len = 0;
+
+	/* Both callbacks, no mutex. */
+	OQS_SIG_STFL_SECRET_KEY_SET_lock(sk, tuple_lock_key);
+	OQS_SIG_STFL_SECRET_KEY_SET_unlock(sk, tuple_unlock_key);
+	if (OQS_SIG_STFL_SECRET_KEY_serialize(&sk_buf, &sk_buf_len, sk) == OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: %s serialized with no mutex installed\n", method_name);
+		goto err;
+	}
+
+	/* A mutex, no callbacks. */
+	OQS_SIG_STFL_SECRET_KEY_SET_lock(sk, NULL);
+	OQS_SIG_STFL_SECRET_KEY_SET_unlock(sk, NULL);
+	OQS_SIG_STFL_SECRET_KEY_SET_mutex(sk, &opaque_mutex);
+	if (OQS_SIG_STFL_SECRET_KEY_serialize(&sk_buf, &sk_buf_len, sk) == OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: %s serialized with no lock callbacks installed\n", method_name);
+		goto err;
+	}
+
+	if (tuple_lock_calls != 0 || tuple_unlock_calls != 0) {
+		fprintf(stderr, "ERROR: %s called the lock callbacks for a partly installed tuple\n", method_name);
+		goto err;
+	}
+
+	/* The complete tuple locks and unlocks once. */
+	OQS_SIG_STFL_SECRET_KEY_SET_lock(sk, tuple_lock_key);
+	OQS_SIG_STFL_SECRET_KEY_SET_unlock(sk, tuple_unlock_key);
+	if (OQS_SIG_STFL_SECRET_KEY_serialize(&sk_buf, &sk_buf_len, sk) != OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: %s did not serialize with a complete lock tuple\n", method_name);
+		goto err;
+	}
+	if (tuple_lock_calls != 1 || tuple_unlock_calls != 1) {
+		fprintf(stderr, "ERROR: %s took the lock %d times and released it %d times, expected 1 and 1\n",
+		        method_name, tuple_lock_calls, tuple_unlock_calls);
+		goto err;
+	}
+
+	ret = OQS_SUCCESS;
+err:
+	OQS_MEM_secure_free(sk_buf, sk_buf_len);
+	OQS_SIG_STFL_SECRET_KEY_free(sk);
+	return ret;
 #endif
 }
 
@@ -1302,6 +1399,9 @@ void *test_correctness_wrapper(void *arg) {
 	td->rc = sig_stfl_test_correctness(td->alg_name, td->katfile, td->bitflips_all, td->bitflips);
 	if (strstr(td->alg_name, "XMSS") != NULL) {
 		td->rc2 = test_invalid_sig(td->alg_name);
+		if (td->rc2 == OQS_SUCCESS) {
+			td->rc2 = test_partial_lock_tuple(td->alg_name);
+		}
 	} else if (strstr(td->alg_name, "LMS") != NULL) {
 		td->rc2 = test_invalid_sig_lms(td->alg_name);
 	}
@@ -1576,6 +1676,9 @@ err:
 	rc1 = sig_stfl_test_secret_key(alg_name, katfile);
 	if (is_xmss) {
 		rc2 = test_invalid_sig(alg_name);
+		if (rc2 == OQS_SUCCESS) {
+			rc2 = test_partial_lock_tuple(alg_name);
+		}
 	} else if (strstr(alg_name, "LMS") != NULL) {
 		rc2 = test_invalid_sig_lms(alg_name);
 	}
