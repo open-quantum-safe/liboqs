@@ -6,14 +6,14 @@
 - **Authors' website**: https://info.isl.ntt.co.jp/crypt/eng/qr-uov/
 - **Specification version**: NIST Round 3.
 - **Primary Source**<a name="primary-source"></a>:
-  - **Source**: https://github.com/qruov/round3-liboqs/commit/fb4a574c8340a95e88923404143d9364a15b7501 with copy_from_upstream patches
+  - **Source**: https://github.com/qruov/round3-liboqs/commit/90a79c77a2e52813a0223a4718dd8644ce4fd6d7 with copy_from_upstream patches
   - **Implementation license (SPDX-Identifier)**: 0BSD
 - **Optimized Implementation sources**:
   - **opt**:<a name="opt"></a>
-      - **Source**: https://github.com/qruov/round3-liboqs/commit/fb4a574c8340a95e88923404143d9364a15b7501 with copy_from_upstream patches
+      - **Source**: https://github.com/qruov/round3-liboqs/commit/90a79c77a2e52813a0223a4718dd8644ce4fd6d7 with copy_from_upstream patches
       - **Implementation license (SPDX-Identifier)**: 0BSD
   - **avx2**:<a name="avx2"></a>
-      - **Source**: https://github.com/qruov/round3-liboqs/commit/fb4a574c8340a95e88923404143d9364a15b7501 with copy_from_upstream patches
+      - **Source**: https://github.com/qruov/round3-liboqs/commit/90a79c77a2e52813a0223a4718dd8644ce4fd6d7 with copy_from_upstream patches
       - **Implementation license (SPDX-Identifier)**: 0BSD
 
 

@@ -2,23 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:4016ec0e-b7f6-4f5f-822e-bf7922c92f46",
+  "serialNumber": "urn:uuid:0c8bc8a7-cc69-47a4-9c56-bc1c1908bc2c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-18T12:41:22.337929+00:00",
+    "timestamp": "2026-12-18T13:03:11.379179+00:00",
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@fd30223a2d37a8eb7fa396e4a61835ac73771c2b",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@017ef8aad36371bdf20d3031efc7c7e375f158b2",
       "name": "liboqs",
-      "version": "fd30223a2d37a8eb7fa396e4a61835ac73771c2b"
+      "version": "017ef8aad36371bdf20d3031efc7c7e375f158b2"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@fd30223a2d37a8eb7fa396e4a61835ac73771c2b",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@017ef8aad36371bdf20d3031efc7c7e375f158b2",
       "name": "liboqs",
-      "version": "fd30223a2d37a8eb7fa396e4a61835ac73771c2b"
+      "version": "017ef8aad36371bdf20d3031efc7c7e375f158b2"
     },
     {
       "type": "cryptographic-asset",
@@ -11386,8 +11386,8 @@
       "bom-ref": "upstream:qruov:primary-upstream",
       "name": "round3-liboqs",
       "group": "qruov",
-      "version": "fb4a574c8340a95e88923404143d9364a15b7501",
-      "purl": "pkg:github/qruov/round3-liboqs@fb4a574c8340a95e88923404143d9364a15b7501",
+      "version": "90a79c77a2e52813a0223a4718dd8644ce4fd6d7",
+      "purl": "pkg:github/qruov/round3-liboqs@90a79c77a2e52813a0223a4718dd8644ce4fd6d7",
       "licenses": [
         {
           "expression": "0BSD"
@@ -11400,7 +11400,7 @@
         },
         {
           "type": "source-distribution",
-          "url": "https://github.com/qruov/round3-liboqs/commit/fb4a574c8340a95e88923404143d9364a15b7501"
+          "url": "https://github.com/qruov/round3-liboqs/commit/90a79c77a2e52813a0223a4718dd8644ce4fd6d7"
         }
       ],
       "description": "Imported into liboqs with copy_from_upstream patches"
@@ -11530,7 +11530,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-quantum-safe/liboqs@fd30223a2d37a8eb7fa396e4a61835ac73771c2b",
+      "ref": "pkg:github/open-quantum-safe/liboqs@017ef8aad36371bdf20d3031efc7c7e375f158b2",
       "dependsOn": [
         "upstream:bike:primary-upstream",
         "upstream:classic_mceliece:primary-upstream",
