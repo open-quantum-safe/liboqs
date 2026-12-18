@@ -9,6 +9,12 @@
 .equ arg4,  %rcx
 .equ arg5,  %r8
 
+#if defined(__ELF__) && defined(__CET__)
+#include <cet.h>
+#else
+#define _CET_ENDBR
+#endif
+
 .text
 
 # Loads Keccak state from memory into registers
@@ -20,6 +26,7 @@
 .hidden keccak_1600_load_state_x4
 .balign 32
 keccak_1600_load_state_x4:
+    _CET_ENDBR
     vmovdqu64   (32*0)(arg1),  %ymm0
     vmovdqu64   (32*1)(arg1),  %ymm1
     vmovdqu64   (32*2)(arg1),  %ymm2
@@ -59,6 +66,7 @@ keccak_1600_load_state_x4:
 .hidden keccak_1600_save_state_x4
 .balign 32
 keccak_1600_save_state_x4:
+    _CET_ENDBR
     vmovdqu64   %ymm0,  (32*0)(arg1)
     vmovdqu64   %ymm1,  (32*1)(arg1)
     vmovdqu64   %ymm2,  (32*2)(arg1)
@@ -106,6 +114,7 @@ keccak_1600_save_state_x4:
 .hidden keccak_1600_partial_add_x4
 .balign 32
 keccak_1600_partial_add_x4:
+    _CET_ENDBR
     movq        (8*100)(%r10), %rax
     testl       $7, %eax
     jz          .start_aligned_to_4x8
@@ -250,6 +259,7 @@ keccak_1600_partial_add_x4:
 .hidden keccak_1600_extract_bytes_x4
 .balign 32
 keccak_1600_extract_bytes_x4:
+    _CET_ENDBR
     orq         %r12, %r12
     jz          .extract_zero_bytes
 

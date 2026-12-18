@@ -6,6 +6,12 @@
 .equ arg1, %rdi
 .equ arg2, %rsi
 
+#if defined(__ELF__) && defined(__CET__)
+#include <cet.h>
+#else
+#define _CET_ENDBR
+#endif
+
 .text
 
 # Initialized Keccak state in registers
@@ -17,6 +23,7 @@
 .hidden keccak_1600_init_state
 .balign 32
 keccak_1600_init_state:
+    _CET_ENDBR
     vpxorq      %xmm0, %xmm0, %xmm0
     vpxorq      %xmm1, %xmm1, %xmm1
     vpxorq      %xmm2, %xmm2, %xmm2
@@ -55,6 +62,7 @@ keccak_1600_init_state:
 .hidden keccak_1600_load_state
 .balign 32
 keccak_1600_load_state:
+    _CET_ENDBR
     vmovq   (8*0)(arg1),  %xmm0
     vmovq   (8*1)(arg1),  %xmm1
     vmovq   (8*2)(arg1),  %xmm2
@@ -94,6 +102,7 @@ keccak_1600_load_state:
 .hidden keccak_1600_save_state
 .balign 32
 keccak_1600_save_state:
+    _CET_ENDBR
     vmovq   %xmm0,  (8*0)(arg1)
     vmovq   %xmm1,  (8*1)(arg1)
     vmovq   %xmm2,  (8*2)(arg1)
@@ -138,6 +147,7 @@ keccak_1600_save_state:
 .hidden keccak_1600_partial_add
 .balign 32
 keccak_1600_partial_add:
+    _CET_ENDBR
 .partial_add_loop:
     cmpq        $32, %r12
     jb          .lt_32_bytes
@@ -181,6 +191,7 @@ keccak_1600_partial_add:
 .hidden keccak_1600_extract_bytes
 .balign 32
 keccak_1600_extract_bytes:
+    _CET_ENDBR
 .extract_32_byte_loop:
     cmpq        $32, %r12
     jb          .extract_lt_32_bytes
@@ -221,6 +232,7 @@ keccak_1600_extract_bytes:
 .hidden keccak_1600_copy_with_padding
 .balign 32
 keccak_1600_copy_with_padding:
+    _CET_ENDBR
     # Clear the temporary buffer
     vpxorq      %ymm31, %ymm31, %ymm31
     vmovdqu64   %ymm31, (32*0)(%r13)
@@ -263,6 +275,7 @@ keccak_1600_copy_with_padding:
 .hidden keccak_1600_copy_digest
 .balign 32
 keccak_1600_copy_digest:
+    _CET_ENDBR
  .copy32_digest_loop:
     cmp         $32, arg2                   # Check at least 32 remaining
     jb          .partial32                  # If no, then copy final bytes
@@ -303,6 +316,7 @@ keccak_1600_copy_digest:
 .hidden keccak_1600_permute
 .balign 32
 keccak_1600_permute:
+    _CET_ENDBR
     movl    $24, %r13d                          # 24 rounds
     leaq    sha3_rc(%rip), %r14                 # Load the address of the SHA3 round constants
 
