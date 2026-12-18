@@ -123,6 +123,10 @@ if(OQS_BUILD_FUZZ_TESTS AND CMAKE_C_COMPILER_ID MATCHES "Clang")
         COMPILE_FLAGS "${FUZZING_COMPILE_FLAGS}"
         LINK_FLAGS "${FUZZING_LINK_FLAGS}"
     )
+    # Deterministic seed-corpus generator for fuzz_test_sig_verify (see docs/FUZZING.md).
+    # A plain utility with its own main(), so it is built without the libFuzzer flags.
+    add_executable(gen_sig_verify_corpus gen_sig_verify_corpus.c)
+    target_link_libraries(gen_sig_verify_corpus PRIVATE ${TEST_DEPS})
     add_executable(fuzz_test_kem fuzz_test_kem.c)
     target_link_libraries(fuzz_test_kem PRIVATE ${TEST_DEPS})
     set_target_properties(fuzz_test_kem PROPERTIES
