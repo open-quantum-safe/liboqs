@@ -2,23 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:33f3227e-6e6b-4e26-8870-e5d18968d906",
+  "serialNumber": "urn:uuid:ab62e6b6-d03c-41e4-97c2-7e16b4d93dc5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-08T13:04:14.152269+00:00",
+    "timestamp": "2026-12-17T15:24:52.029483+00:00",
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@95d870906017c883c705fe32415731811e07dffb",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@17b19c31a8ead6ce3ef53e009a12ca04ff229887",
       "name": "liboqs",
-      "version": "95d870906017c883c705fe32415731811e07dffb"
+      "version": "17b19c31a8ead6ce3ef53e009a12ca04ff229887"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@95d870906017c883c705fe32415731811e07dffb",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@17b19c31a8ead6ce3ef53e009a12ca04ff229887",
       "name": "liboqs",
-      "version": "95d870906017c883c705fe32415731811e07dffb"
+      "version": "17b19c31a8ead6ce3ef53e009a12ca04ff229887"
     },
     {
       "type": "cryptographic-asset",
@@ -11246,8 +11246,8 @@
       "bom-ref": "upstream:ml_dsa:primary-upstream",
       "name": "mldsa-native",
       "group": "pq-code-package",
-      "version": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
-      "purl": "pkg:github/pq-code-package/mldsa-native@834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+      "version": "c9999d77599a9f0f0281ad745ad59a83f177b22c",
+      "purl": "pkg:github/pq-code-package/mldsa-native@c9999d77599a9f0f0281ad745ad59a83f177b22c",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0 OR ISC"
@@ -11260,7 +11260,7 @@
         },
         {
           "type": "source-distribution",
-          "url": "https://github.com/pq-code-package/mldsa-native/commit/834a90d5e846ffa1e1611bd24e160bb2e9b86d35"
+          "url": "https://github.com/pq-code-package/mldsa-native/commit/c9999d77599a9f0f0281ad745ad59a83f177b22c"
         }
       ]
     },
@@ -11292,8 +11292,8 @@
       "bom-ref": "upstream:ml_kem:primary-upstream",
       "name": "mlkem-native",
       "group": "pq-code-package",
-      "version": "d1b2fe782888bdb761a50336012923180be7f502",
-      "purl": "pkg:github/pq-code-package/mlkem-native@d1b2fe782888bdb761a50336012923180be7f502",
+      "version": "4d69d6b0358e678e3a694ea1bb8404a41770f68e",
+      "purl": "pkg:github/pq-code-package/mlkem-native@4d69d6b0358e678e3a694ea1bb8404a41770f68e",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0 OR ISC"
@@ -11306,7 +11306,7 @@
         },
         {
           "type": "source-distribution",
-          "url": "https://github.com/pq-code-package/mlkem-native/commit/d1b2fe782888bdb761a50336012923180be7f502"
+          "url": "https://github.com/pq-code-package/mlkem-native/commit/4d69d6b0358e678e3a694ea1bb8404a41770f68e"
         }
       ]
     },
@@ -11507,8 +11507,8 @@
       "bom-ref": "upstream:uov:primary-upstream",
       "name": "pqov",
       "group": "pqov",
-      "version": "fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4",
-      "purl": "pkg:github/pqov/pqov@fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4",
+      "version": "7409e038d2bee2e92fed54f2566a0feb93a2cb25",
+      "purl": "pkg:github/pqov/pqov@7409e038d2bee2e92fed54f2566a0feb93a2cb25",
       "licenses": [
         {
           "license": {
@@ -11523,14 +11523,14 @@
         },
         {
           "type": "source-distribution",
-          "url": "https://github.com/pqov/pqov/commit/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4"
+          "url": "https://github.com/pqov/pqov/commit/7409e038d2bee2e92fed54f2566a0feb93a2cb25"
         }
       ]
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-quantum-safe/liboqs@95d870906017c883c705fe32415731811e07dffb",
+      "ref": "pkg:github/open-quantum-safe/liboqs@17b19c31a8ead6ce3ef53e009a12ca04ff229887",
       "dependsOn": [
         "upstream:bike:primary-upstream",
         "upstream:classic_mceliece:primary-upstream",
