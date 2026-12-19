@@ -38,6 +38,7 @@ SUITES = {
         "test_cmake_option_coverage.py",
         "test_kats_json.py",
         "test_alg_support_generators.py",
+        "test_update_docs_from_yaml.py",
         "test_suites.py",
         "test_faest_integration.py",
     ],
