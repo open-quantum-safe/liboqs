@@ -87,8 +87,10 @@ test() {
         UPPER_TYPE="SIG"
     fi
 
-    # Skip SLH-DSA for SIG tests
-    if [[ "$ALGORITHM" == *SLH_DSA* ]]; then
+    # Skip SLH-DSA when testing "all" or "sigs" (it takes long); a variant named
+    # explicitly is tested. MemorySanitizer always skips it: slhdsa-c declassifies
+    # its public values with Valgrind client requests only.
+    if [[ "$ALGORITHM" == *SLH_DSA* ]] && [[ "$INPUT" == "all" || "$INPUT" == "sigs" || "$TOOL" == "memsan" ]]; then
         echo "Skipping ${UPPER_TYPE} ${ALGORITHM}"
         return 0
     fi
