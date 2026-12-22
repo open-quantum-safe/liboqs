@@ -95,3 +95,20 @@ def test_position_independent_code_kept_for_shared_builds(tmp_path):
     assert len(pic_entries(entries)) == len(entries)
     # CMake hard-wraps warning text, so compare against whitespace-collapsed output.
     assert "not supported together with BUILD_SHARED_LIBS=ON" in " ".join(output.split())
+
+
+def test_section_garbage_collection_reaches_the_linker(tmp_path):
+    """-ffunction-sections/-fdata-sections are paired with linker section GC.
+
+    The linker flag must be on the link line; passed as a compile option it
+    is ignored by the compiler driver and the sections are never collected.
+    """
+    build_dir = tmp_path / "build"
+    _, entries = configure(build_dir, "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON")
+    if not any("-ffunction-sections" in e["command"] for e in entries):
+        pytest.skip("this compiler configuration does not emit per-function sections")
+    gc_flags = ("-Wl,--gc-sections", "-Wl,-dead_strip")
+    assert not [e["file"] for e in entries if any(flag in e["command"] for flag in gc_flags)]
+    with open(os.path.join(str(build_dir), "build.ninja")) as f:
+        link_flags = [line for line in f if line.strip().startswith("LINK_FLAGS")]
+    assert any(flag in line for line in link_flags for flag in gc_flags)
