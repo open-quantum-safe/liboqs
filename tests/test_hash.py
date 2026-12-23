@@ -38,7 +38,7 @@ def test_hash_sha2_random(algname):
         if output.rstrip() != hasher.hexdigest():
             print(msg.hex())
             assert False, algname + " hashes don't match for the above " + str(i) + "-byte hex string; liboqs output = " + output.rstrip() + "; Python output = " + hasher.hexdigest()
-        if algname[0:4] == "sha3": continue
+        if algname.startswith("sha3_"): continue
         output = helpers.run_subprocess(
             [helpers.path_to_executable('test_hash'), algname + 'inc'],
             input = msg,
