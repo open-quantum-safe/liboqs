@@ -30,9 +30,13 @@ static const size_t NUM_TARGET_ALGS = 2;
 
 /*
  * Fuzz input layout:
- *   [0]              algorithm selector byte (index into TARGET_ALGS)
- *   [1..pk_len]      mutated public key
- *   [pk_len+1..end]  mutated signature + message (split at sig_len boundary)
+ *   [0]              algorithm selector byte (index into TARGET_ALGS); if
+ *                    bit 7 is set, the signature length passed to verify is
+ *                    also fuzzed
+ *   [1..2]           only if bit 7 of byte 0 is set: big-endian signature
+ *                    length, reduced modulo (signature length + 65)
+ *   [..pk_len]       mutated public key
+ *   [..end]          mutated signature + message (split at sig_len boundary)
  */
 
 typedef struct {
@@ -202,6 +206,23 @@ static OQS_STATUS fuzz_sig_stfl_xmss(const uint8_t *data, size_t data_len) {
 	size_t sig_len = kp->signature_len;
 	size_t msg_len = kp->message_len;
 
+	/*
+	 * Bit 7 of byte 0 selects the signature length passed to verify. If it is
+	 * clear, the exact signature length is used. If it is set, the next two
+	 * bytes select a length in [0, sig_len + 64], so that truncated and
+	 * oversized signatures are fuzzed as well.
+	 */
+	bool fuzz_sig_len = (data[0] & 0x80) != 0;
+	size_t verify_sig_len = sig_len;
+	if (fuzz_sig_len) {
+		if (fuzz_len < 2) {
+			return OQS_ERROR;
+		}
+		verify_sig_len = (((size_t)fuzz_data[0] << 8) | fuzz_data[1]) % (sig_len + 65);
+		fuzz_data += 2;
+		fuzz_len -= 2;
+	}
+
 	uint8_t *mutated_pk = OQS_MEM_malloc(pk_len);
 	uint8_t *mutated_sig = OQS_MEM_malloc(sig_len);
 	uint8_t *mutated_msg = OQS_MEM_malloc(msg_len);
@@ -239,8 +260,25 @@ static OQS_STATUS fuzz_sig_stfl_xmss(const uint8_t *data, size_t data_len) {
 	 * Call OQS_SIG_STFL_verify with mutated inputs.
 	 * We expect OQS_ERROR for invalid inputs — a crash here is a bug.
 	 */
-	OQS_SIG_STFL_verify(sig, mutated_msg, msg_len, mutated_sig, sig_len,
-	                    mutated_pk);
+	if (fuzz_sig_len) {
+		/*
+		 * Pass a buffer of exactly verify_sig_len bytes (zero-padded beyond
+		 * sig_len), so that a sanitizer detects reads past its end.
+		 */
+		size_t alloc_len = verify_sig_len > 0 ? verify_sig_len : 1;
+		uint8_t *resized_sig = OQS_MEM_malloc(alloc_len);
+		if (resized_sig != NULL) {
+			size_t copy = verify_sig_len < sig_len ? verify_sig_len : sig_len;
+			memset(resized_sig, 0, alloc_len);
+			memcpy(resized_sig, mutated_sig, copy);
+			OQS_SIG_STFL_verify(sig, mutated_msg, msg_len, resized_sig,
+			                    verify_sig_len, mutated_pk);
+			OQS_MEM_insecure_free(resized_sig);
+		}
+	} else {
+		OQS_SIG_STFL_verify(sig, mutated_msg, msg_len, mutated_sig, sig_len,
+		                    mutated_pk);
+	}
 
 	OQS_MEM_insecure_free(mutated_pk);
 	OQS_MEM_insecure_free(mutated_sig);
