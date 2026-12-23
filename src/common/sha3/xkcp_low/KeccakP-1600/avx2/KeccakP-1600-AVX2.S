@@ -44,6 +44,12 @@
 #define _KeccakP1600_12rounds_FastLoop_Absorb _KeccakP1600_12rounds_FastLoop_Absorb_avx2
 #endif
 
+#if defined(__ELF__) && defined(__CET__)
+#include <cet.h>
+#else
+#define _CET_ENDBR
+#endif
+
 .text
 
 # -----------------------------------------------------------------------------
@@ -57,6 +63,7 @@
 #endif
 KeccakP1600_Initialize:
 _KeccakP1600_Initialize:
+    _CET_ENDBR
 .balign 32
     vpxor       %ymm0,%ymm0,%ymm0
     vmovdqa     %ymm0,0*32(%rdi)
@@ -83,6 +90,7 @@ _KeccakP1600_Initialize:
 #endif
 KeccakP1600_AddByte:
 _KeccakP1600_AddByte:
+    _CET_ENDBR
 .balign 32
     mov         %rdx, %rax
     and         $7, %rax
@@ -109,6 +117,7 @@ _KeccakP1600_AddByte:
 #endif
 KeccakP1600_AddBytes:
 _KeccakP1600_AddBytes:
+    _CET_ENDBR
 .balign 32
     cmp         $0, %rcx
     jz          KeccakP1600_AddBytes_Exit
@@ -174,6 +183,7 @@ KeccakP1600_AddBytes_Exit:
 #endif
 KeccakP1600_OverwriteBytes:
 _KeccakP1600_OverwriteBytes:
+    _CET_ENDBR
 .balign 32
     cmp         $0, %rcx
     jz          KeccakP1600_OverwriteBytes_Exit
@@ -239,6 +249,7 @@ KeccakP1600_OverwriteBytes_Exit:
 #endif
 KeccakP1600_OverwriteWithZeroes:
 _KeccakP1600_OverwriteWithZeroes:
+    _CET_ENDBR
 .balign 32
     cmp         $0, %rsi
     jz          KeccakP1600_OverwriteWithZeroes_Exit
@@ -280,6 +291,7 @@ KeccakP1600_OverwriteWithZeroes_Exit:
 #endif
 KeccakP1600_ExtractBytes:
 _KeccakP1600_ExtractBytes:
+    _CET_ENDBR
 .balign 32
     push        %rbx
     cmp         $0, %rcx
@@ -348,6 +360,7 @@ KeccakP1600_ExtractBytes_Exit:
 #endif
 KeccakP1600_ExtractAndAddBytes:
 _KeccakP1600_ExtractAndAddBytes:
+    _CET_ENDBR
 .balign 32
     push        %rbx
     push        %r10
@@ -421,6 +434,7 @@ KeccakP1600_ExtractAndAddBytes_Exit:
 #endif
 .balign 32
 __KeccakF1600:
+    _CET_ENDBR
 .Loop_avx2:
     ######################################### Theta
     vpshufd     $0b01001110,%ymm2,%ymm13
@@ -574,6 +588,7 @@ __KeccakF1600:
 #endif
 KeccakP1600_Permute_24rounds:
 _KeccakP1600_Permute_24rounds:
+    _CET_ENDBR
 .balign 32
     lea             rhotates_left+96(%rip),%r8
     lea             rhotates_right+96(%rip),%r9
@@ -614,6 +629,7 @@ _KeccakP1600_Permute_24rounds:
 #endif
 KeccakP1600_Permute_12rounds:
 _KeccakP1600_Permute_12rounds:
+    _CET_ENDBR
 .balign 32
     lea             rhotates_left+96(%rip),%r8
     lea             rhotates_right+96(%rip),%r9
@@ -654,6 +670,7 @@ _KeccakP1600_Permute_12rounds:
 #endif
 KeccakP1600_Permute_Nrounds:
 _KeccakP1600_Permute_Nrounds:
+    _CET_ENDBR
 .balign 32
     lea             rhotates_left+96(%rip),%r8
     lea             rhotates_right+96(%rip),%r9
@@ -696,6 +713,7 @@ _KeccakP1600_Permute_Nrounds:
 #endif
 KeccakF1600_FastLoop_Absorb:
 _KeccakF1600_FastLoop_Absorb:
+    _CET_ENDBR
 .balign 32
     push            %rbx
     push            %r10
@@ -875,6 +893,7 @@ KeccakF1600_FastLoop_Absorb_LanesAddLoop:
 #endif
 KeccakP1600_12rounds_FastLoop_Absorb:
 _KeccakP1600_12rounds_FastLoop_Absorb:
+    _CET_ENDBR
 .balign 32
     push            %rbx
     push            %r10
@@ -1129,3 +1148,7 @@ mask6_17:
     .quad    ALLON, ALLON,     0,     0
 
 .asciz  "Keccak-1600 for AVX2, CRYPTOGAMS by <appro@openssl.org>"
+
+#ifdef __ELF__
+.section .note.GNU-stack,"",@progbits
+#endif

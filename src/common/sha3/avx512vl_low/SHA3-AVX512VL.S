@@ -821,6 +821,12 @@
 .endm
 
 
+#if defined(__ELF__) && defined(__CET__)
+#include <cet.h>
+#else
+#define _CET_ENDBR
+#endif
+
 .text
 
 #
@@ -836,6 +842,7 @@
 .hidden SHA3_sha3_256_avx512vl
 .balign 32
 SHA3_sha3_256_avx512vl:
+    _CET_ENDBR
     sha3_complete SHA3_256_RATE
     ret
 .size   SHA3_sha3_256_avx512vl,.-SHA3_sha3_256_avx512vl
@@ -849,6 +856,7 @@ SHA3_sha3_256_avx512vl:
 .hidden SHA3_sha3_384_avx512vl
 .balign 32
 SHA3_sha3_384_avx512vl:
+    _CET_ENDBR
     sha3_complete SHA3_384_RATE
     ret
 .size   SHA3_sha3_384_avx512vl,.-SHA3_sha3_384_avx512vl
@@ -863,6 +871,7 @@ SHA3_sha3_384_avx512vl:
 .hidden SHA3_sha3_512_avx512vl
 .balign 32
 SHA3_sha3_512_avx512vl:
+    _CET_ENDBR
     sha3_complete SHA3_512_RATE
     ret
 .size   SHA3_sha3_512_avx512vl,.-SHA3_sha3_512_avx512vl
@@ -877,6 +886,7 @@ SHA3_sha3_512_avx512vl:
 .hidden SHA3_shake128_avx512vl
 .balign 32
 SHA3_shake128_avx512vl:
+    _CET_ENDBR
     shake_complete SHAKE128_RATE
     ret
 .size   SHA3_shake128_avx512vl,.-SHA3_shake128_avx512vl
@@ -891,6 +901,7 @@ SHA3_shake128_avx512vl:
 .hidden SHA3_shake256_avx512vl
 .balign 32
 SHA3_shake256_avx512vl:
+    _CET_ENDBR
     shake_complete SHAKE256_RATE
     ret
 .size   SHA3_shake256_avx512vl,.-SHA3_shake256_avx512vl
@@ -950,6 +961,7 @@ SHA3_sha3_384_inc_ctx_reset_avx512vl:
 SHA3_sha3_512_inc_ctx_reset_avx512vl:
 SHA3_shake128_inc_ctx_reset_avx512vl:
 SHA3_shake256_inc_ctx_reset_avx512vl:
+    _CET_ENDBR
     movq        (arg1), arg1            # load arg1.ctx
     vpxorq      %xmm0, %xmm0, %xmm0
     vmovdqu64   %ymm0,   0(arg1)        # clear 200 bytes of arg1s
@@ -980,6 +992,7 @@ SHA3_shake256_inc_ctx_reset_avx512vl:
 .hidden SHA3_sha3_256_inc_absorb_avx512vl
 .balign 32
 SHA3_sha3_256_inc_absorb_avx512vl:
+    _CET_ENDBR
     sha3_absorb SHA3_256_RATE
     ret
 .size   SHA3_sha3_256_inc_absorb_avx512vl,.-SHA3_sha3_256_inc_absorb_avx512vl
@@ -994,6 +1007,7 @@ SHA3_sha3_256_inc_absorb_avx512vl:
 .hidden SHA3_sha3_384_inc_absorb_avx512vl
 .balign 32
 SHA3_sha3_384_inc_absorb_avx512vl:
+    _CET_ENDBR
     sha3_absorb SHA3_384_RATE
     ret
 .size   SHA3_sha3_384_inc_absorb_avx512vl,.-SHA3_sha3_384_inc_absorb_avx512vl
@@ -1008,6 +1022,7 @@ SHA3_sha3_384_inc_absorb_avx512vl:
 .hidden SHA3_sha3_512_inc_absorb_avx512vl
 .balign 32
 SHA3_sha3_512_inc_absorb_avx512vl:
+    _CET_ENDBR
     sha3_absorb SHA3_512_RATE
     ret
 .size   SHA3_sha3_512_inc_absorb_avx512vl,.-SHA3_sha3_512_inc_absorb_avx512vl
@@ -1022,6 +1037,7 @@ SHA3_sha3_512_inc_absorb_avx512vl:
 .hidden SHA3_shake128_inc_absorb_avx512vl
 .balign 32
 SHA3_shake128_inc_absorb_avx512vl:
+    _CET_ENDBR
     shake_absorb SHAKE128_RATE
     ret
 .size   SHA3_shake128_inc_absorb_avx512vl,.-SHA3_shake128_inc_absorb_avx512vl
@@ -1036,6 +1052,7 @@ SHA3_shake128_inc_absorb_avx512vl:
 .hidden SHA3_shake256_inc_absorb_avx512vl
 .balign 32
 SHA3_shake256_inc_absorb_avx512vl:
+    _CET_ENDBR
     shake_absorb SHAKE256_RATE
     ret
 .size   SHA3_shake256_inc_absorb_avx512vl,.-SHA3_shake256_inc_absorb_avx512vl
@@ -1054,6 +1071,7 @@ SHA3_shake256_inc_absorb_avx512vl:
 .hidden SHA3_sha3_256_inc_finalize_avx512vl
 .balign 32
 SHA3_sha3_256_inc_finalize_avx512vl:
+    _CET_ENDBR
     sha3_finalize SHA3_256_RATE, SHA3_256_EOM
     ret
 .size   SHA3_sha3_256_inc_finalize_avx512vl,.-SHA3_sha3_256_inc_finalize_avx512vl
@@ -1068,6 +1086,7 @@ SHA3_sha3_256_inc_finalize_avx512vl:
 .hidden SHA3_sha3_384_inc_finalize_avx512vl
 .balign 32
 SHA3_sha3_384_inc_finalize_avx512vl:
+    _CET_ENDBR
     sha3_finalize SHA3_384_RATE, SHA3_384_EOM
     ret
 .size   SHA3_sha3_384_inc_finalize_avx512vl,.-SHA3_sha3_384_inc_finalize_avx512vl
@@ -1082,6 +1101,7 @@ SHA3_sha3_384_inc_finalize_avx512vl:
 .hidden SHA3_sha3_512_inc_finalize_avx512vl
 .balign 32
 SHA3_sha3_512_inc_finalize_avx512vl:
+    _CET_ENDBR
     sha3_finalize SHA3_512_RATE, SHA3_512_EOM
     ret
 .size   SHA3_sha3_512_inc_finalize_avx512vl,.-SHA3_sha3_512_inc_finalize_avx512vl
@@ -1096,6 +1116,7 @@ SHA3_sha3_512_inc_finalize_avx512vl:
 .hidden SHA3_shake128_inc_finalize_avx512vl
 .balign 32
 SHA3_shake128_inc_finalize_avx512vl:
+    _CET_ENDBR
     movq    (arg1), arg1                    # state.ctx into %rdi
     movq    (8*25)(arg1), %r11              # load state offset from s[25]
     xorb    $SHAKE128_EOM, (arg1, %r11)     # add EOM 
@@ -1114,6 +1135,7 @@ SHA3_shake128_inc_finalize_avx512vl:
 .hidden SHA3_shake256_inc_finalize_avx512vl
 .balign 32
 SHA3_shake256_inc_finalize_avx512vl:
+    _CET_ENDBR
     movq    (arg1), arg1                    # state.ctx into %rdi
     movq    (8*25)(arg1), %r11              # load state offset from s[25]
     xorb    $SHAKE256_EOM, (arg1, %r11)     # add EOM 
@@ -1136,6 +1158,7 @@ SHA3_shake256_inc_finalize_avx512vl:
 .hidden SHA3_shake128_inc_squeeze_avx512vl
 .balign 32
 SHA3_shake128_inc_squeeze_avx512vl:
+    _CET_ENDBR
     shake_squeeze SHAKE128_RATE
     ret
 .size   SHA3_shake128_inc_squeeze_avx512vl,.-SHA3_shake128_inc_squeeze_avx512vl
@@ -1150,6 +1173,7 @@ SHA3_shake128_inc_squeeze_avx512vl:
 .hidden SHA3_shake256_inc_squeeze_avx512vl
 .balign 32
 SHA3_shake256_inc_squeeze_avx512vl:
+    _CET_ENDBR
     shake_squeeze SHAKE256_RATE
     ret
 .size   SHA3_shake256_inc_squeeze_avx512vl,.-SHA3_shake256_inc_squeeze_avx512vl

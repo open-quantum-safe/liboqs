@@ -752,6 +752,13 @@ void mld_polyeta_unpack(mld_poly *r, const uint8_t a[MLDSA_POLYETA_PACKEDBYTES])
 MLD_INTERNAL_API
 void mld_polyz_pack(uint8_t r[MLDSA_POLYZ_PACKEDBYTES], const mld_poly *a)
 {
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_dsa_pack_z(r, a->coeffs);
+    return;
+  }
+#endif
   unsigned int i;
   uint32_t t[4];
 

@@ -12,6 +12,7 @@ The following options can be passed to CMake before the build file generation pr
 - [OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG](#OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG)
 - [OQS_MINIMAL_BUILD](#OQS_MINIMAL_BUILD)
 - [OQS_DIST_BUILD](#OQS_DIST_BUILD)
+- [OQS_PQC_AVX512](#OQS_PQC_AVX512)
 - [OQS_USE_CPUFEATURE_INSTRUCTIONS](#OQS_USE_CPUFEATURE_INSTRUCTIONS)
 - [OQS_USE_OPENSSL](#OQS_USE_OPENSSL)
 - [OQS_USE_CUPQC](#OQS_USE_CUPQC)
@@ -134,6 +135,15 @@ When built for distribution, the library will run on any CPU of the target archi
 When built for use on a single machine, the library will only include the best available code for the target micro-architecture (see [OQS_OPT_TARGET](#OQS_OPT_TARGET)).
 
 **Default**: `ON`.
+
+## OQS_PQC_AVX512
+
+Enable the AVX-512 kernels for ML-KEM-768, ML-KEM-1024 and ML-DSA-65 on Linux x86-64.
+All three x86-64 backends must be enabled. The build requires Python 3.8 or newer and a compiler with CET support.
+Use OQS_DIST_BUILD=ON for distribution. The kernels require AVX-512F, BW, VL, VBMI, VBMI2, BITALG and OS support for ZMM state.
+Other CPUs use the existing implementations. OQS_MEMOPT_BUILD is unsupported.
+
+**Default**: `OFF`.
 
 ## OQS_USE_CPUFEATURE_INSTRUCTIONS
 

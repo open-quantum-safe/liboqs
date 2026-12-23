@@ -276,6 +276,13 @@ static uint32_t mlk_load32_littleendian(const uint8_t x[4])
 MLK_INTERNAL_API
 void mlk_poly_cbd2(mlk_poly *r, const uint8_t buf[2 * MLKEM_N / 4])
 {
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_kem_cbd2(r->coeffs, buf);
+    return;
+  }
+#endif
   unsigned i;
   for (i = 0; i < MLKEM_N / 8; i++)
   __loop__(

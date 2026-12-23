@@ -44,6 +44,12 @@ jobs:
             pytest_args: --maxprocesses=10
             pr: build,correctness,distbuild
             main: build,correctness,distbuild,extensive
+          - name: noble-pqc-avx512
+            runner: ubuntu-latest
+            container: openquantumsafe/ci-ubuntu-latest:latest
+            cmake_args: -DOQS_STRICT_WARNINGS=ON -DOQS_DIST_BUILD=ON -DOQS_PQC_AVX512=ON -DOQS_USE_OPENSSL=OFF -DBUILD_SHARED_LIBS=ON -DOQS_ALGS_ENABLED=STD
+            pr: build,correctness,distbuild
+            main: build,correctness,distbuild,extensive
           - name: noble-memopt
             runner: ubuntu-latest
             container: openquantumsafe/ci-ubuntu-latest:latest

@@ -339,6 +339,12 @@
 .endif
 .endm
 
+#if defined(__ELF__) && defined(__CET__)
+#include <cet.h>
+#else
+#define _CET_ENDBR
+#endif
+
 .text
 
 #
@@ -366,6 +372,7 @@
 .balign 32
 SHA3_shake128_x4_inc_ctx_reset_avx512vl:
 SHA3_shake256_x4_inc_ctx_reset_avx512vl:
+    _CET_ENDBR
     movq        (arg1), arg1            # load arg1.ctx
     vpxorq      %xmm31, %xmm31, %xmm31
     vmovdqu64   %ymm31, (32*0)(arg1)    # clear 800 bytes of state
@@ -413,6 +420,7 @@ SHA3_shake256_x4_inc_ctx_reset_avx512vl:
 .hidden SHA3_shake128_x4_avx512vl
 .balign 32
 SHA3_shake128_x4_avx512vl:
+    _CET_ENDBR
     pushq   %rbp
     movq    %rsp, %rbp
     pushq   %rbx
@@ -509,6 +517,7 @@ SHA3_shake128_x4_avx512vl:
 .hidden SHA3_shake128_x4_inc_absorb_avx512vl
 .balign 32
 SHA3_shake128_x4_inc_absorb_avx512vl:
+    _CET_ENDBR
     pushq   %rbp
     movq    %rsp, %rbp
     pushq   %rbx
@@ -645,6 +654,7 @@ SHA3_shake128_x4_inc_absorb_avx512vl:
 .hidden SHA3_shake128_x4_inc_finalize_avx512vl
 .balign 32
 SHA3_shake128_x4_inc_finalize_avx512vl:
+    _CET_ENDBR
     mov         (arg1), arg1                            # state.ctx into arg1
     movq        (8*100)(arg1), %r11                     # load state offset from s[100]
     movq        %r11, %r10
@@ -686,6 +696,7 @@ SHA3_shake128_x4_inc_finalize_avx512vl:
 .hidden SHA3_shake128_x4_inc_squeeze_avx512vl
 .balign 32
 SHA3_shake128_x4_inc_squeeze_avx512vl:
+    _CET_ENDBR
     pushq       %rbp
     movq        %rsp, %rbp
     pushq       %rbx
@@ -840,6 +851,7 @@ SHA3_shake128_x4_inc_squeeze_avx512vl:
 .hidden SHA3_shake256_x4_avx512vl
 .balign 32
 SHA3_shake256_x4_avx512vl:
+    _CET_ENDBR
     pushq   %rbp
     movq    %rsp, %rbp
     pushq   %rbx
@@ -938,6 +950,7 @@ SHA3_shake256_x4_avx512vl:
 .hidden SHA3_shake256_x4_inc_absorb_avx512vl
 .balign 32
 SHA3_shake256_x4_inc_absorb_avx512vl:
+    _CET_ENDBR
     pushq   %rbp
     movq    %rsp, %rbp
     pushq   %rbx
@@ -1075,6 +1088,7 @@ SHA3_shake256_x4_inc_absorb_avx512vl:
 .hidden SHA3_shake256_x4_inc_finalize_avx512vl
 .balign 32
 SHA3_shake256_x4_inc_finalize_avx512vl:
+    _CET_ENDBR
     mov         (arg1), arg1                            # state.ctx into arg1
     movq        (8*100)(arg1), %r11                     # load state offset from s[100]
     movq        %r11, %r10
@@ -1116,6 +1130,7 @@ SHA3_shake256_x4_inc_finalize_avx512vl:
 .hidden SHA3_shake256_x4_inc_squeeze_avx512vl
 .balign 32
 SHA3_shake256_x4_inc_squeeze_avx512vl:
+    _CET_ENDBR
     pushq       %rbp
     movq        %rsp, %rbp
     pushq       %rbx
