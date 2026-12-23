@@ -49,11 +49,14 @@ typedef struct shake128 {
 } shake128;
 
 typedef struct aes128 {
-#if defined(QRUOV_PRIM_OQS)
+#if defined(PRIM_AES_BACKEND_X86AESNI) && !defined(QRUOV_PRIM_OQS)
+    // AES-128 round keys (11 x 16 bytes), 16-byte aligned for AES-NI loads.
+    uint8_t round_keys[11 * 16] __attribute__((aligned(16)));
+#elif defined(QRUOV_PRIM_OQS)
     void *schedule;
 #else
     EVP_CIPHER_CTX *cipher_ctx;
-#endif // QRUOV_PRIM_OQS
+#endif // PRIM_AES_BACKEND_X86AESNI
 } aes128;
 
 // Requires:
