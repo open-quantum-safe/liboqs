@@ -427,6 +427,20 @@ int PQCLEAN_FALCONPADDED512_CLEAN_verify_recover(uint16_t *h,
  *   fpr fpr_mtwo63m1          -(2^63-1)
  *   fpr fpr_ptwo63            2^63
  */
+#include <oqs/common.h>
+
+static inline uint32_t
+falcon_opt_blocker_u32(uint32_t x) {
+    OQS_MEM_BLACK_BOX(x);
+    return x;
+}
+
+static inline uint64_t
+falcon_opt_blocker_u64(uint64_t x) {
+    OQS_MEM_BLACK_BOX(x);
+    return x;
+}
+
 #include "fpr.h"
 
 /* ==================================================================== */
