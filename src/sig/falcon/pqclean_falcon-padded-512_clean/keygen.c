@@ -632,7 +632,7 @@ modp_set(int32_t x, uint32_t p) {
     uint32_t w;
 
     w = (uint32_t)x;
-    w += p & -(w >> 31);
+    w += p & falcon_opt_blocker_u32(-(w >> 31));
     return w;
 }
 
@@ -680,7 +680,7 @@ modp_add(uint32_t a, uint32_t b, uint32_t p) {
     uint32_t d;
 
     d = a + b - p;
-    d += p & -(d >> 31);
+    d += p & falcon_opt_blocker_u32(-(d >> 31));
     return d;
 }
 
@@ -692,7 +692,7 @@ modp_sub(uint32_t a, uint32_t b, uint32_t p) {
     uint32_t d;
 
     d = a - b;
-    d += p & -(d >> 31);
+    d += p & falcon_opt_blocker_u32(-(d >> 31));
     return d;
 }
 
@@ -720,7 +720,7 @@ modp_montymul(uint32_t a, uint32_t b, uint32_t p, uint32_t p0i) {
     z = (uint64_t)a * (uint64_t)b;
     w = ((z * p0i) & (uint64_t)0x7FFFFFFF) * p;
     d = (uint32_t)((z + w) >> 31) - p;
-    d += p & -(d >> 31);
+    d += p & falcon_opt_blocker_u32(-(d >> 31));
     return d;
 }
 
@@ -1135,7 +1135,7 @@ zint_sub(uint32_t *a, const uint32_t *b, size_t len,
     uint32_t cc, m;
 
     cc = 0;
-    m = -ctl;
+    m = falcon_opt_blocker_u32(-ctl);
     for (u = 0; u < len; u ++) {
         uint32_t aw, w;
 
@@ -1196,7 +1196,7 @@ zint_mod_small_unsigned(const uint32_t *d, size_t dlen,
 
         x = modp_montymul(x, R2, p, p0i);
         w = d[u] - p;
-        w += p & -(w >> 31);
+        w += p & falcon_opt_blocker_u32(-(w >> 31));
         x = modp_add(x, w, p);
     }
     return x;
@@ -1278,7 +1278,7 @@ zint_norm_zero(uint32_t *x, const uint32_t *p, size_t len) {
          * lower than, equal to, or greater than wx.
          */
         cc = wp - wx;
-        cc = ((-cc) >> 31) | -(cc >> 31);
+        cc = falcon_opt_blocker_u32(((-cc) >> 31) | -(cc >> 31));
 
         /*
          * If r != 0 then it is either 1 or -1, and we keep its
@@ -1832,7 +1832,7 @@ zint_bezout(uint32_t *u, uint32_t *v,
             a_lo += a_lo & (cA - 1);
             pa += pa & ((int64_t)cA - 1);
             pb += pb & ((int64_t)cA - 1);
-            a_hi ^= (a_hi ^ (a_hi >> 1)) & -(uint64_t)cA;
+            a_hi ^= (a_hi ^ (a_hi >> 1)) & falcon_opt_blocker_u64(-(uint64_t)cA);
             b_lo += b_lo & -cA;
             qa += qa & -(int64_t)cA;
             qb += qb & -(int64_t)cA;
@@ -2025,7 +2025,7 @@ poly_big_to_fp(fpr *d, const uint32_t *f, size_t flen, size_t fstride,
          * will load its absolute value instead, and negate the
          * result.
          */
-        neg = -(f[flen - 1] >> 30);
+        neg = falcon_opt_blocker_u32(-(f[flen - 1] >> 30));
         xm = neg >> 1;
         cc = neg & 1;
         x = fpr_zero;
