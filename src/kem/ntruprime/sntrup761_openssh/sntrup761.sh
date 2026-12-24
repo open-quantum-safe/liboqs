@@ -15,3 +15,9 @@ sed -i \
   -e 's|uint32_t bottomt\[len / 2\];|uint32_t *bottomt = (uint32_t *)alloca(sizeof(uint32_t) * (len / 2));|' \
   -e 's|unsigned char x\[inlen + 1\], h\[64\];|unsigned char *x = (unsigned char *)alloca(inlen + 1), h[64];|' \
   sntrup761.c
+
+# crypto_declassify is defined in includes.h (forwarded to Valgrind/MemSan in
+# constant-time test builds), so drop upstream's no-op definition
+sed -i \
+  -e '/^#define crypto_declassify(x, y) do {} while (0)$/d' \
+  sntrup761.c
