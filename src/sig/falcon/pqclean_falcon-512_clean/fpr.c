@@ -48,7 +48,7 @@
         \
         nt = (uint32_t)((m) >> 32); \
         nt = (nt | -nt) >> 31; \
-        (m) ^= ((m) ^ ((m) << 32)) & ((uint64_t)nt - 1); \
+        (m) ^= ((m) ^ ((m) << 32)) & falcon_opt_blocker_u64((uint64_t)nt - 1); \
         (e) += (int)(nt << 5); \
         \
         nt = (uint32_t)((m) >> 48); \
@@ -153,7 +153,7 @@ fpr_add(fpr x, fpr y) {
     za = (x & m) - (y & m);
     cs = (uint32_t)(za >> 63)
          | ((1U - (uint32_t)(-za >> 63)) & (uint32_t)(x >> 63));
-    m = (x ^ y) & -(uint64_t)cs;
+    m = (x ^ y) & falcon_opt_blocker_u64(-(uint64_t)cs);
     x ^= m;
     y ^= m;
 
@@ -293,7 +293,7 @@ fpr_mul(fpr x, fpr y) {
      */
     zv = (zu >> 1) | (zu & 1);
     w = zu >> 55;
-    zu ^= (zu ^ zv) & -w;
+    zu ^= (zu ^ zv) & falcon_opt_blocker_u64(-w);
 
     /*
      * Get the aggregate scaling factor:
@@ -379,7 +379,7 @@ fpr_div(fpr x, fpr y) {
      */
     q2 = (q >> 1) | (q & 1);
     w = q >> 55;
-    q ^= (q ^ q2) & -w;
+    q ^= (q ^ q2) & falcon_opt_blocker_u64(-w);
 
     /*
      * Extract exponents to compute the scaling factor:
