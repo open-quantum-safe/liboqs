@@ -17,6 +17,9 @@
 #include "system_info.c"
 
 #include <oqs/aes.h>
+#include <oqs/sha2.h>
+#include <oqs/sha3.h>
+#include <oqs/sha3x4.h>
 
 /* Displays hexadecimal strings */
 static void OQS_print_hex_string(const char *label, const uint8_t *str, size_t len) {
@@ -36,6 +39,35 @@ static const uint8_t test_aes128_ciphertext[] = { 0x69, 0xc4, 0xe0, 0xd8, 0x6a, 
 static const uint8_t test_aes256_plaintext[] = { 0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
 static const uint8_t test_aes256_key[] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f };
 static const uint8_t test_aes256_ciphertext[] = { 0x8e, 0xa2, 0xb7, 0xca, 0x51, 0x67, 0x45, 0xbf, 0xea, 0xfc, 0x49, 0x90, 0x4b, 0x49, 0x60, 0x89 };
+
+/* NULL arguments to common-code APIs must fail closed, not crash, and
+ * NULL callback/algorithm setters must leave the previous setting intact. */
+static int test_null_arguments(void) {
+	uint8_t buf[32] = {0};
+	char *dup;
+	if (OQS_randombytes_switch_algorithm(NULL) != OQS_ERROR) {
+		return EXIT_FAILURE;
+	}
+	OQS_randombytes_custom_algorithm(NULL);
+	OQS_randombytes(buf, sizeof(buf));
+	OQS_AES_set_callbacks(NULL);
+	OQS_SHA2_set_callbacks(NULL);
+	OQS_SHA3_set_callbacks(NULL);
+	OQS_SHA3_x4_set_callbacks(NULL);
+	OQS_SHA2_sha256(buf, buf, sizeof(buf));
+	OQS_SHA3_sha3_256(buf, buf, sizeof(buf));
+	OQS_SHA3_shake128_x4(buf, buf, buf, buf, 16, buf, buf, buf, buf, 16);
+	if (OQS_MEM_secure_bcmp(NULL, "x", 1) != 1 || OQS_MEM_secure_bcmp("x", NULL, 1) != 1 || OQS_MEM_secure_bcmp(NULL, NULL, 0) != 0) {
+		return EXIT_FAILURE;
+	}
+	dup = OQS_MEM_strdup(NULL);
+	if (dup != NULL) {
+		OQS_MEM_insecure_free(dup);
+		return EXIT_FAILURE;
+	}
+	printf("NULL-argument handling passed\n");
+	return EXIT_SUCCESS;
+}
 
 static int test_aes128_correctness(void) {
 	uint8_t derived_ciphertext[16];
@@ -485,6 +517,10 @@ int main(int argc, char **argv) {
 	print_system_info();
 
 	printf("=== test_aes correctness ===\n");
+	if (test_null_arguments() != EXIT_SUCCESS) {
+		OQS_destroy();
+		return EXIT_FAILURE;
+	}
 	if (test_aes128_correctness() != EXIT_SUCCESS) {
 		OQS_destroy();
 		return EXIT_FAILURE;

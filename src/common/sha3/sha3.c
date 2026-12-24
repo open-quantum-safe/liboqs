@@ -9,7 +9,9 @@ extern struct OQS_SHA3_callbacks sha3_default_callbacks;
 static struct OQS_SHA3_callbacks *callbacks = &sha3_default_callbacks;
 
 OQS_API void OQS_SHA3_set_callbacks(struct OQS_SHA3_callbacks *new_callbacks) {
-	callbacks = new_callbacks;
+	if (new_callbacks != NULL) {
+		callbacks = new_callbacks;
+	}
 }
 
 void OQS_SHA3_sha3_256(uint8_t *output, const uint8_t *input, size_t inplen) {
