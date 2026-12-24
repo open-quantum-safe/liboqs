@@ -124,7 +124,7 @@ typedef uint64_t fpr;
  */
 static inline uint64_t
 fpr_ursh(uint64_t x, int n) {
-    x ^= (x ^ (x >> 32)) & -(uint64_t)(n >> 5);
+    x ^= (x ^ (x >> 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
     return x >> (n & 31);
 }
 
@@ -136,7 +136,7 @@ fpr_ursh(uint64_t x, int n) {
  */
 static inline int64_t
 fpr_irsh(int64_t x, int n) {
-    x ^= (x ^ (x >> 32)) & -(int64_t)(n >> 5);
+    x ^= (x ^ (x >> 32)) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)(n >> 5)));
     return x >> (n & 31);
 }
 
@@ -148,7 +148,7 @@ fpr_irsh(int64_t x, int n) {
  */
 static inline uint64_t
 fpr_ulsh(uint64_t x, int n) {
-    x ^= (x ^ (x << 32)) & -(uint64_t)(n >> 5);
+    x ^= (x ^ (x << 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
     return x << (n & 31);
 }
 
@@ -349,7 +349,7 @@ fpr_floor(fpr x) {
      * a top implicit bit of value 1, not 0), but this does not matter
      * since this operation will clamp it down.
      */
-    xi ^= (xi ^ -(int64_t)t) & -(int64_t)((uint32_t)(63 - cc) >> 31);
+    xi ^= (xi ^ -(int64_t)t) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)((uint32_t)(63 - cc) >> 31)));
     return xi;
 }
 
