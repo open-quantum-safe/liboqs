@@ -38,7 +38,7 @@ upstreams:
     sig_meta_path: 'crypto_sign/{pqclean_scheme}/META.yml'
     kem_scheme_path: 'crypto_kem/{pqclean_scheme}'
     sig_scheme_path: 'crypto_sign/{pqclean_scheme}'
-    patches: [classic_mceliece_memset.patch]
+    patches: [classic_mceliece_memset.patch, pqclean-falcon-clean-value-barrier.patch]
     ignore: pqclean_kyber512_aarch64, pqclean_kyber1024_aarch64, pqclean_kyber768_aarch64
   -
     name: pqcrystals-kyber

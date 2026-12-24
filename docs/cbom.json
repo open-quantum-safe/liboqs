@@ -2,23 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:ab62e6b6-d03c-41e4-97c2-7e16b4d93dc5",
+  "serialNumber": "urn:uuid:f7c8e480-0d91-4e0b-8f49-9dee7bfdf580",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-17T15:24:52.029483+00:00",
+    "timestamp": "2026-12-24T05:27:47.820544+00:00",
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@17b19c31a8ead6ce3ef53e009a12ca04ff229887",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7",
       "name": "liboqs",
-      "version": "17b19c31a8ead6ce3ef53e009a12ca04ff229887"
+      "version": "3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@17b19c31a8ead6ce3ef53e009a12ca04ff229887",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7",
       "name": "liboqs",
-      "version": "17b19c31a8ead6ce3ef53e009a12ca04ff229887"
+      "version": "3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7"
     },
     {
       "type": "cryptographic-asset",
@@ -11119,7 +11119,8 @@
           "type": "source-distribution",
           "url": "https://github.com/PQClean/PQClean/commit/1eacfdafc15ddc5d5759d0b85b4cef26627df181"
         }
-      ]
+      ],
+      "description": "Imported into liboqs with copy_from_upstream patches"
     },
     {
       "type": "library",
@@ -11530,7 +11531,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-quantum-safe/liboqs@17b19c31a8ead6ce3ef53e009a12ca04ff229887",
+      "ref": "pkg:github/open-quantum-safe/liboqs@3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7",
       "dependsOn": [
         "upstream:bike:primary-upstream",
         "upstream:classic_mceliece:primary-upstream",

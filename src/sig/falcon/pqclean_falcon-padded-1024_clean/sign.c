@@ -1040,7 +1040,7 @@ BerExp(prng *p, fpr x, fpr ccs) {
      * 2^(-64), so we can simply saturate s at 63.
      */
     sw = (uint32_t)s;
-    sw ^= (sw ^ 63) & -((63 - sw) >> 31);
+    sw ^= (sw ^ 63) & falcon_opt_blocker_u32(-((63 - sw) >> 31));
     s = (int)sw;
 
     /*
