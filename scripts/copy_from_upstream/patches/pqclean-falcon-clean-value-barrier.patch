@@ -1,0 +1,812 @@
+diff --git a/crypto_sign/falcon-1024/clean/fpr.c b/crypto_sign/falcon-1024/clean/fpr.c
+index 82ff1df..da9a85a 100644
+--- a/crypto_sign/falcon-1024/clean/fpr.c
++++ b/crypto_sign/falcon-1024/clean/fpr.c
+@@ -48,7 +48,7 @@
+         \
+         nt = (uint32_t)((m) >> 32); \
+         nt = (nt | -nt) >> 31; \
+-        (m) ^= ((m) ^ ((m) << 32)) & ((uint64_t)nt - 1); \
++        (m) ^= ((m) ^ ((m) << 32)) & falcon_opt_blocker_u64((uint64_t)nt - 1); \
+         (e) += (int)(nt << 5); \
+         \
+         nt = (uint32_t)((m) >> 48); \
+@@ -153,7 +153,7 @@ fpr_add(fpr x, fpr y) {
+     za = (x & m) - (y & m);
+     cs = (uint32_t)(za >> 63)
+          | ((1U - (uint32_t)(-za >> 63)) & (uint32_t)(x >> 63));
+-    m = (x ^ y) & -(uint64_t)cs;
++    m = (x ^ y) & falcon_opt_blocker_u64(-(uint64_t)cs);
+     x ^= m;
+     y ^= m;
+ 
+@@ -293,7 +293,7 @@ fpr_mul(fpr x, fpr y) {
+      */
+     zv = (zu >> 1) | (zu & 1);
+     w = zu >> 55;
+-    zu ^= (zu ^ zv) & -w;
++    zu ^= (zu ^ zv) & falcon_opt_blocker_u64(-w);
+ 
+     /*
+      * Get the aggregate scaling factor:
+@@ -379,7 +379,7 @@ fpr_div(fpr x, fpr y) {
+      */
+     q2 = (q >> 1) | (q & 1);
+     w = q >> 55;
+-    q ^= (q ^ q2) & -w;
++    q ^= (q ^ q2) & falcon_opt_blocker_u64(-w);
+ 
+     /*
+      * Extract exponents to compute the scaling factor:
+diff --git a/crypto_sign/falcon-1024/clean/fpr.h b/crypto_sign/falcon-1024/clean/fpr.h
+index 1bb39b3..db3cb5d 100644
+--- a/crypto_sign/falcon-1024/clean/fpr.h
++++ b/crypto_sign/falcon-1024/clean/fpr.h
+@@ -124,7 +124,7 @@ typedef uint64_t fpr;
+  */
+ static inline uint64_t
+ fpr_ursh(uint64_t x, int n) {
+-    x ^= (x ^ (x >> 32)) & -(uint64_t)(n >> 5);
++    x ^= (x ^ (x >> 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
+     return x >> (n & 31);
+ }
+ 
+@@ -136,7 +136,7 @@ fpr_ursh(uint64_t x, int n) {
+  */
+ static inline int64_t
+ fpr_irsh(int64_t x, int n) {
+-    x ^= (x ^ (x >> 32)) & -(int64_t)(n >> 5);
++    x ^= (x ^ (x >> 32)) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)(n >> 5)));
+     return x >> (n & 31);
+ }
+ 
+@@ -148,7 +148,7 @@ fpr_irsh(int64_t x, int n) {
+  */
+ static inline uint64_t
+ fpr_ulsh(uint64_t x, int n) {
+-    x ^= (x ^ (x << 32)) & -(uint64_t)(n >> 5);
++    x ^= (x ^ (x << 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
+     return x << (n & 31);
+ }
+ 
+@@ -349,7 +349,7 @@ fpr_floor(fpr x) {
+      * a top implicit bit of value 1, not 0), but this does not matter
+      * since this operation will clamp it down.
+      */
+-    xi ^= (xi ^ -(int64_t)t) & -(int64_t)((uint32_t)(63 - cc) >> 31);
++    xi ^= (xi ^ -(int64_t)t) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)((uint32_t)(63 - cc) >> 31)));
+     return xi;
+ }
+ 
+diff --git a/crypto_sign/falcon-1024/clean/inner.h b/crypto_sign/falcon-1024/clean/inner.h
+index df35506..fc1fa9c 100644
+--- a/crypto_sign/falcon-1024/clean/inner.h
++++ b/crypto_sign/falcon-1024/clean/inner.h
+@@ -427,6 +427,20 @@ int PQCLEAN_FALCON1024_CLEAN_verify_recover(uint16_t *h,
+  *   fpr fpr_mtwo63m1          -(2^63-1)
+  *   fpr fpr_ptwo63            2^63
+  */
++#include <oqs/common.h>
++
++static inline uint32_t
++falcon_opt_blocker_u32(uint32_t x) {
++    OQS_MEM_BLACK_BOX(x);
++    return x;
++}
++
++static inline uint64_t
++falcon_opt_blocker_u64(uint64_t x) {
++    OQS_MEM_BLACK_BOX(x);
++    return x;
++}
++
+ #include "fpr.h"
+ 
+ /* ==================================================================== */
+diff --git a/crypto_sign/falcon-1024/clean/keygen.c b/crypto_sign/falcon-1024/clean/keygen.c
+index 8b7740c..c153906 100644
+--- a/crypto_sign/falcon-1024/clean/keygen.c
++++ b/crypto_sign/falcon-1024/clean/keygen.c
+@@ -632,7 +632,7 @@ modp_set(int32_t x, uint32_t p) {
+     uint32_t w;
+ 
+     w = (uint32_t)x;
+-    w += p & -(w >> 31);
++    w += p & falcon_opt_blocker_u32(-(w >> 31));
+     return w;
+ }
+ 
+@@ -680,7 +680,7 @@ modp_add(uint32_t a, uint32_t b, uint32_t p) {
+     uint32_t d;
+ 
+     d = a + b - p;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -692,7 +692,7 @@ modp_sub(uint32_t a, uint32_t b, uint32_t p) {
+     uint32_t d;
+ 
+     d = a - b;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -720,7 +720,7 @@ modp_montymul(uint32_t a, uint32_t b, uint32_t p, uint32_t p0i) {
+     z = (uint64_t)a * (uint64_t)b;
+     w = ((z * p0i) & (uint64_t)0x7FFFFFFF) * p;
+     d = (uint32_t)((z + w) >> 31) - p;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -1135,7 +1135,7 @@ zint_sub(uint32_t *a, const uint32_t *b, size_t len,
+     uint32_t cc, m;
+ 
+     cc = 0;
+-    m = -ctl;
++    m = falcon_opt_blocker_u32(-ctl);
+     for (u = 0; u < len; u ++) {
+         uint32_t aw, w;
+ 
+@@ -1196,7 +1196,7 @@ zint_mod_small_unsigned(const uint32_t *d, size_t dlen,
+ 
+         x = modp_montymul(x, R2, p, p0i);
+         w = d[u] - p;
+-        w += p & -(w >> 31);
++        w += p & falcon_opt_blocker_u32(-(w >> 31));
+         x = modp_add(x, w, p);
+     }
+     return x;
+@@ -1278,7 +1278,7 @@ zint_norm_zero(uint32_t *x, const uint32_t *p, size_t len) {
+          * lower than, equal to, or greater than wx.
+          */
+         cc = wp - wx;
+-        cc = ((-cc) >> 31) | -(cc >> 31);
++        cc = falcon_opt_blocker_u32(((-cc) >> 31) | -(cc >> 31));
+ 
+         /*
+          * If r != 0 then it is either 1 or -1, and we keep its
+@@ -1832,7 +1832,7 @@ zint_bezout(uint32_t *u, uint32_t *v,
+             a_lo += a_lo & (cA - 1);
+             pa += pa & ((int64_t)cA - 1);
+             pb += pb & ((int64_t)cA - 1);
+-            a_hi ^= (a_hi ^ (a_hi >> 1)) & -(uint64_t)cA;
++            a_hi ^= (a_hi ^ (a_hi >> 1)) & falcon_opt_blocker_u64(-(uint64_t)cA);
+             b_lo += b_lo & -cA;
+             qa += qa & -(int64_t)cA;
+             qb += qb & -(int64_t)cA;
+@@ -2025,7 +2025,7 @@ poly_big_to_fp(fpr *d, const uint32_t *f, size_t flen, size_t fstride,
+          * will load its absolute value instead, and negate the
+          * result.
+          */
+-        neg = -(f[flen - 1] >> 30);
++        neg = falcon_opt_blocker_u32(-(f[flen - 1] >> 30));
+         xm = neg >> 1;
+         cc = neg & 1;
+         x = fpr_zero;
+diff --git a/crypto_sign/falcon-1024/clean/sign.c b/crypto_sign/falcon-1024/clean/sign.c
+index b547d0f..727ca5f 100644
+--- a/crypto_sign/falcon-1024/clean/sign.c
++++ b/crypto_sign/falcon-1024/clean/sign.c
+@@ -1040,7 +1040,7 @@ BerExp(prng *p, fpr x, fpr ccs) {
+      * 2^(-64), so we can simply saturate s at 63.
+      */
+     sw = (uint32_t)s;
+-    sw ^= (sw ^ 63) & -((63 - sw) >> 31);
++    sw ^= (sw ^ 63) & falcon_opt_blocker_u32(-((63 - sw) >> 31));
+     s = (int)sw;
+ 
+     /*
+diff --git a/crypto_sign/falcon-512/clean/fpr.c b/crypto_sign/falcon-512/clean/fpr.c
+index 82ff1df..da9a85a 100644
+--- a/crypto_sign/falcon-512/clean/fpr.c
++++ b/crypto_sign/falcon-512/clean/fpr.c
+@@ -48,7 +48,7 @@
+         \
+         nt = (uint32_t)((m) >> 32); \
+         nt = (nt | -nt) >> 31; \
+-        (m) ^= ((m) ^ ((m) << 32)) & ((uint64_t)nt - 1); \
++        (m) ^= ((m) ^ ((m) << 32)) & falcon_opt_blocker_u64((uint64_t)nt - 1); \
+         (e) += (int)(nt << 5); \
+         \
+         nt = (uint32_t)((m) >> 48); \
+@@ -153,7 +153,7 @@ fpr_add(fpr x, fpr y) {
+     za = (x & m) - (y & m);
+     cs = (uint32_t)(za >> 63)
+          | ((1U - (uint32_t)(-za >> 63)) & (uint32_t)(x >> 63));
+-    m = (x ^ y) & -(uint64_t)cs;
++    m = (x ^ y) & falcon_opt_blocker_u64(-(uint64_t)cs);
+     x ^= m;
+     y ^= m;
+ 
+@@ -293,7 +293,7 @@ fpr_mul(fpr x, fpr y) {
+      */
+     zv = (zu >> 1) | (zu & 1);
+     w = zu >> 55;
+-    zu ^= (zu ^ zv) & -w;
++    zu ^= (zu ^ zv) & falcon_opt_blocker_u64(-w);
+ 
+     /*
+      * Get the aggregate scaling factor:
+@@ -379,7 +379,7 @@ fpr_div(fpr x, fpr y) {
+      */
+     q2 = (q >> 1) | (q & 1);
+     w = q >> 55;
+-    q ^= (q ^ q2) & -w;
++    q ^= (q ^ q2) & falcon_opt_blocker_u64(-w);
+ 
+     /*
+      * Extract exponents to compute the scaling factor:
+diff --git a/crypto_sign/falcon-512/clean/fpr.h b/crypto_sign/falcon-512/clean/fpr.h
+index 1de3ffb..18bcbba 100644
+--- a/crypto_sign/falcon-512/clean/fpr.h
++++ b/crypto_sign/falcon-512/clean/fpr.h
+@@ -124,7 +124,7 @@ typedef uint64_t fpr;
+  */
+ static inline uint64_t
+ fpr_ursh(uint64_t x, int n) {
+-    x ^= (x ^ (x >> 32)) & -(uint64_t)(n >> 5);
++    x ^= (x ^ (x >> 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
+     return x >> (n & 31);
+ }
+ 
+@@ -136,7 +136,7 @@ fpr_ursh(uint64_t x, int n) {
+  */
+ static inline int64_t
+ fpr_irsh(int64_t x, int n) {
+-    x ^= (x ^ (x >> 32)) & -(int64_t)(n >> 5);
++    x ^= (x ^ (x >> 32)) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)(n >> 5)));
+     return x >> (n & 31);
+ }
+ 
+@@ -148,7 +148,7 @@ fpr_irsh(int64_t x, int n) {
+  */
+ static inline uint64_t
+ fpr_ulsh(uint64_t x, int n) {
+-    x ^= (x ^ (x << 32)) & -(uint64_t)(n >> 5);
++    x ^= (x ^ (x << 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
+     return x << (n & 31);
+ }
+ 
+@@ -349,7 +349,7 @@ fpr_floor(fpr x) {
+      * a top implicit bit of value 1, not 0), but this does not matter
+      * since this operation will clamp it down.
+      */
+-    xi ^= (xi ^ -(int64_t)t) & -(int64_t)((uint32_t)(63 - cc) >> 31);
++    xi ^= (xi ^ -(int64_t)t) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)((uint32_t)(63 - cc) >> 31)));
+     return xi;
+ }
+ 
+diff --git a/crypto_sign/falcon-512/clean/inner.h b/crypto_sign/falcon-512/clean/inner.h
+index 58a2f7e..06816c7 100644
+--- a/crypto_sign/falcon-512/clean/inner.h
++++ b/crypto_sign/falcon-512/clean/inner.h
+@@ -427,6 +427,20 @@ int PQCLEAN_FALCON512_CLEAN_verify_recover(uint16_t *h,
+  *   fpr fpr_mtwo63m1          -(2^63-1)
+  *   fpr fpr_ptwo63            2^63
+  */
++#include <oqs/common.h>
++
++static inline uint32_t
++falcon_opt_blocker_u32(uint32_t x) {
++    OQS_MEM_BLACK_BOX(x);
++    return x;
++}
++
++static inline uint64_t
++falcon_opt_blocker_u64(uint64_t x) {
++    OQS_MEM_BLACK_BOX(x);
++    return x;
++}
++
+ #include "fpr.h"
+ 
+ /* ==================================================================== */
+diff --git a/crypto_sign/falcon-512/clean/keygen.c b/crypto_sign/falcon-512/clean/keygen.c
+index 6a44078..71e552b 100644
+--- a/crypto_sign/falcon-512/clean/keygen.c
++++ b/crypto_sign/falcon-512/clean/keygen.c
+@@ -632,7 +632,7 @@ modp_set(int32_t x, uint32_t p) {
+     uint32_t w;
+ 
+     w = (uint32_t)x;
+-    w += p & -(w >> 31);
++    w += p & falcon_opt_blocker_u32(-(w >> 31));
+     return w;
+ }
+ 
+@@ -680,7 +680,7 @@ modp_add(uint32_t a, uint32_t b, uint32_t p) {
+     uint32_t d;
+ 
+     d = a + b - p;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -692,7 +692,7 @@ modp_sub(uint32_t a, uint32_t b, uint32_t p) {
+     uint32_t d;
+ 
+     d = a - b;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -720,7 +720,7 @@ modp_montymul(uint32_t a, uint32_t b, uint32_t p, uint32_t p0i) {
+     z = (uint64_t)a * (uint64_t)b;
+     w = ((z * p0i) & (uint64_t)0x7FFFFFFF) * p;
+     d = (uint32_t)((z + w) >> 31) - p;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -1135,7 +1135,7 @@ zint_sub(uint32_t *a, const uint32_t *b, size_t len,
+     uint32_t cc, m;
+ 
+     cc = 0;
+-    m = -ctl;
++    m = falcon_opt_blocker_u32(-ctl);
+     for (u = 0; u < len; u ++) {
+         uint32_t aw, w;
+ 
+@@ -1196,7 +1196,7 @@ zint_mod_small_unsigned(const uint32_t *d, size_t dlen,
+ 
+         x = modp_montymul(x, R2, p, p0i);
+         w = d[u] - p;
+-        w += p & -(w >> 31);
++        w += p & falcon_opt_blocker_u32(-(w >> 31));
+         x = modp_add(x, w, p);
+     }
+     return x;
+@@ -1278,7 +1278,7 @@ zint_norm_zero(uint32_t *x, const uint32_t *p, size_t len) {
+          * lower than, equal to, or greater than wx.
+          */
+         cc = wp - wx;
+-        cc = ((-cc) >> 31) | -(cc >> 31);
++        cc = falcon_opt_blocker_u32(((-cc) >> 31) | -(cc >> 31));
+ 
+         /*
+          * If r != 0 then it is either 1 or -1, and we keep its
+@@ -1832,7 +1832,7 @@ zint_bezout(uint32_t *u, uint32_t *v,
+             a_lo += a_lo & (cA - 1);
+             pa += pa & ((int64_t)cA - 1);
+             pb += pb & ((int64_t)cA - 1);
+-            a_hi ^= (a_hi ^ (a_hi >> 1)) & -(uint64_t)cA;
++            a_hi ^= (a_hi ^ (a_hi >> 1)) & falcon_opt_blocker_u64(-(uint64_t)cA);
+             b_lo += b_lo & -cA;
+             qa += qa & -(int64_t)cA;
+             qb += qb & -(int64_t)cA;
+@@ -2025,7 +2025,7 @@ poly_big_to_fp(fpr *d, const uint32_t *f, size_t flen, size_t fstride,
+          * will load its absolute value instead, and negate the
+          * result.
+          */
+-        neg = -(f[flen - 1] >> 30);
++        neg = falcon_opt_blocker_u32(-(f[flen - 1] >> 30));
+         xm = neg >> 1;
+         cc = neg & 1;
+         x = fpr_zero;
+diff --git a/crypto_sign/falcon-512/clean/sign.c b/crypto_sign/falcon-512/clean/sign.c
+index c547487..243fc70 100644
+--- a/crypto_sign/falcon-512/clean/sign.c
++++ b/crypto_sign/falcon-512/clean/sign.c
+@@ -1040,7 +1040,7 @@ BerExp(prng *p, fpr x, fpr ccs) {
+      * 2^(-64), so we can simply saturate s at 63.
+      */
+     sw = (uint32_t)s;
+-    sw ^= (sw ^ 63) & -((63 - sw) >> 31);
++    sw ^= (sw ^ 63) & falcon_opt_blocker_u32(-((63 - sw) >> 31));
+     s = (int)sw;
+ 
+     /*
+diff --git a/crypto_sign/falcon-padded-1024/clean/fpr.c b/crypto_sign/falcon-padded-1024/clean/fpr.c
+index 82ff1df..da9a85a 100644
+--- a/crypto_sign/falcon-padded-1024/clean/fpr.c
++++ b/crypto_sign/falcon-padded-1024/clean/fpr.c
+@@ -48,7 +48,7 @@
+         \
+         nt = (uint32_t)((m) >> 32); \
+         nt = (nt | -nt) >> 31; \
+-        (m) ^= ((m) ^ ((m) << 32)) & ((uint64_t)nt - 1); \
++        (m) ^= ((m) ^ ((m) << 32)) & falcon_opt_blocker_u64((uint64_t)nt - 1); \
+         (e) += (int)(nt << 5); \
+         \
+         nt = (uint32_t)((m) >> 48); \
+@@ -153,7 +153,7 @@ fpr_add(fpr x, fpr y) {
+     za = (x & m) - (y & m);
+     cs = (uint32_t)(za >> 63)
+          | ((1U - (uint32_t)(-za >> 63)) & (uint32_t)(x >> 63));
+-    m = (x ^ y) & -(uint64_t)cs;
++    m = (x ^ y) & falcon_opt_blocker_u64(-(uint64_t)cs);
+     x ^= m;
+     y ^= m;
+ 
+@@ -293,7 +293,7 @@ fpr_mul(fpr x, fpr y) {
+      */
+     zv = (zu >> 1) | (zu & 1);
+     w = zu >> 55;
+-    zu ^= (zu ^ zv) & -w;
++    zu ^= (zu ^ zv) & falcon_opt_blocker_u64(-w);
+ 
+     /*
+      * Get the aggregate scaling factor:
+@@ -379,7 +379,7 @@ fpr_div(fpr x, fpr y) {
+      */
+     q2 = (q >> 1) | (q & 1);
+     w = q >> 55;
+-    q ^= (q ^ q2) & -w;
++    q ^= (q ^ q2) & falcon_opt_blocker_u64(-w);
+ 
+     /*
+      * Extract exponents to compute the scaling factor:
+diff --git a/crypto_sign/falcon-padded-1024/clean/fpr.h b/crypto_sign/falcon-padded-1024/clean/fpr.h
+index 3e80b50..4002268 100644
+--- a/crypto_sign/falcon-padded-1024/clean/fpr.h
++++ b/crypto_sign/falcon-padded-1024/clean/fpr.h
+@@ -124,7 +124,7 @@ typedef uint64_t fpr;
+  */
+ static inline uint64_t
+ fpr_ursh(uint64_t x, int n) {
+-    x ^= (x ^ (x >> 32)) & -(uint64_t)(n >> 5);
++    x ^= (x ^ (x >> 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
+     return x >> (n & 31);
+ }
+ 
+@@ -136,7 +136,7 @@ fpr_ursh(uint64_t x, int n) {
+  */
+ static inline int64_t
+ fpr_irsh(int64_t x, int n) {
+-    x ^= (x ^ (x >> 32)) & -(int64_t)(n >> 5);
++    x ^= (x ^ (x >> 32)) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)(n >> 5)));
+     return x >> (n & 31);
+ }
+ 
+@@ -148,7 +148,7 @@ fpr_irsh(int64_t x, int n) {
+  */
+ static inline uint64_t
+ fpr_ulsh(uint64_t x, int n) {
+-    x ^= (x ^ (x << 32)) & -(uint64_t)(n >> 5);
++    x ^= (x ^ (x << 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
+     return x << (n & 31);
+ }
+ 
+@@ -349,7 +349,7 @@ fpr_floor(fpr x) {
+      * a top implicit bit of value 1, not 0), but this does not matter
+      * since this operation will clamp it down.
+      */
+-    xi ^= (xi ^ -(int64_t)t) & -(int64_t)((uint32_t)(63 - cc) >> 31);
++    xi ^= (xi ^ -(int64_t)t) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)((uint32_t)(63 - cc) >> 31)));
+     return xi;
+ }
+ 
+diff --git a/crypto_sign/falcon-padded-1024/clean/inner.h b/crypto_sign/falcon-padded-1024/clean/inner.h
+index c63ee1d..a904848 100644
+--- a/crypto_sign/falcon-padded-1024/clean/inner.h
++++ b/crypto_sign/falcon-padded-1024/clean/inner.h
+@@ -427,6 +427,20 @@ int PQCLEAN_FALCONPADDED1024_CLEAN_verify_recover(uint16_t *h,
+  *   fpr fpr_mtwo63m1          -(2^63-1)
+  *   fpr fpr_ptwo63            2^63
+  */
++#include <oqs/common.h>
++
++static inline uint32_t
++falcon_opt_blocker_u32(uint32_t x) {
++    OQS_MEM_BLACK_BOX(x);
++    return x;
++}
++
++static inline uint64_t
++falcon_opt_blocker_u64(uint64_t x) {
++    OQS_MEM_BLACK_BOX(x);
++    return x;
++}
++
+ #include "fpr.h"
+ 
+ /* ==================================================================== */
+diff --git a/crypto_sign/falcon-padded-1024/clean/keygen.c b/crypto_sign/falcon-padded-1024/clean/keygen.c
+index 411c374..7db7f5b 100644
+--- a/crypto_sign/falcon-padded-1024/clean/keygen.c
++++ b/crypto_sign/falcon-padded-1024/clean/keygen.c
+@@ -632,7 +632,7 @@ modp_set(int32_t x, uint32_t p) {
+     uint32_t w;
+ 
+     w = (uint32_t)x;
+-    w += p & -(w >> 31);
++    w += p & falcon_opt_blocker_u32(-(w >> 31));
+     return w;
+ }
+ 
+@@ -680,7 +680,7 @@ modp_add(uint32_t a, uint32_t b, uint32_t p) {
+     uint32_t d;
+ 
+     d = a + b - p;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -692,7 +692,7 @@ modp_sub(uint32_t a, uint32_t b, uint32_t p) {
+     uint32_t d;
+ 
+     d = a - b;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -720,7 +720,7 @@ modp_montymul(uint32_t a, uint32_t b, uint32_t p, uint32_t p0i) {
+     z = (uint64_t)a * (uint64_t)b;
+     w = ((z * p0i) & (uint64_t)0x7FFFFFFF) * p;
+     d = (uint32_t)((z + w) >> 31) - p;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -1135,7 +1135,7 @@ zint_sub(uint32_t *a, const uint32_t *b, size_t len,
+     uint32_t cc, m;
+ 
+     cc = 0;
+-    m = -ctl;
++    m = falcon_opt_blocker_u32(-ctl);
+     for (u = 0; u < len; u ++) {
+         uint32_t aw, w;
+ 
+@@ -1196,7 +1196,7 @@ zint_mod_small_unsigned(const uint32_t *d, size_t dlen,
+ 
+         x = modp_montymul(x, R2, p, p0i);
+         w = d[u] - p;
+-        w += p & -(w >> 31);
++        w += p & falcon_opt_blocker_u32(-(w >> 31));
+         x = modp_add(x, w, p);
+     }
+     return x;
+@@ -1278,7 +1278,7 @@ zint_norm_zero(uint32_t *x, const uint32_t *p, size_t len) {
+          * lower than, equal to, or greater than wx.
+          */
+         cc = wp - wx;
+-        cc = ((-cc) >> 31) | -(cc >> 31);
++        cc = falcon_opt_blocker_u32(((-cc) >> 31) | -(cc >> 31));
+ 
+         /*
+          * If r != 0 then it is either 1 or -1, and we keep its
+@@ -1832,7 +1832,7 @@ zint_bezout(uint32_t *u, uint32_t *v,
+             a_lo += a_lo & (cA - 1);
+             pa += pa & ((int64_t)cA - 1);
+             pb += pb & ((int64_t)cA - 1);
+-            a_hi ^= (a_hi ^ (a_hi >> 1)) & -(uint64_t)cA;
++            a_hi ^= (a_hi ^ (a_hi >> 1)) & falcon_opt_blocker_u64(-(uint64_t)cA);
+             b_lo += b_lo & -cA;
+             qa += qa & -(int64_t)cA;
+             qb += qb & -(int64_t)cA;
+@@ -2025,7 +2025,7 @@ poly_big_to_fp(fpr *d, const uint32_t *f, size_t flen, size_t fstride,
+          * will load its absolute value instead, and negate the
+          * result.
+          */
+-        neg = -(f[flen - 1] >> 30);
++        neg = falcon_opt_blocker_u32(-(f[flen - 1] >> 30));
+         xm = neg >> 1;
+         cc = neg & 1;
+         x = fpr_zero;
+diff --git a/crypto_sign/falcon-padded-1024/clean/sign.c b/crypto_sign/falcon-padded-1024/clean/sign.c
+index a7dbbfc..224c1f5 100644
+--- a/crypto_sign/falcon-padded-1024/clean/sign.c
++++ b/crypto_sign/falcon-padded-1024/clean/sign.c
+@@ -1040,7 +1040,7 @@ BerExp(prng *p, fpr x, fpr ccs) {
+      * 2^(-64), so we can simply saturate s at 63.
+      */
+     sw = (uint32_t)s;
+-    sw ^= (sw ^ 63) & -((63 - sw) >> 31);
++    sw ^= (sw ^ 63) & falcon_opt_blocker_u32(-((63 - sw) >> 31));
+     s = (int)sw;
+ 
+     /*
+diff --git a/crypto_sign/falcon-padded-512/clean/fpr.c b/crypto_sign/falcon-padded-512/clean/fpr.c
+index 82ff1df..da9a85a 100644
+--- a/crypto_sign/falcon-padded-512/clean/fpr.c
++++ b/crypto_sign/falcon-padded-512/clean/fpr.c
+@@ -48,7 +48,7 @@
+         \
+         nt = (uint32_t)((m) >> 32); \
+         nt = (nt | -nt) >> 31; \
+-        (m) ^= ((m) ^ ((m) << 32)) & ((uint64_t)nt - 1); \
++        (m) ^= ((m) ^ ((m) << 32)) & falcon_opt_blocker_u64((uint64_t)nt - 1); \
+         (e) += (int)(nt << 5); \
+         \
+         nt = (uint32_t)((m) >> 48); \
+@@ -153,7 +153,7 @@ fpr_add(fpr x, fpr y) {
+     za = (x & m) - (y & m);
+     cs = (uint32_t)(za >> 63)
+          | ((1U - (uint32_t)(-za >> 63)) & (uint32_t)(x >> 63));
+-    m = (x ^ y) & -(uint64_t)cs;
++    m = (x ^ y) & falcon_opt_blocker_u64(-(uint64_t)cs);
+     x ^= m;
+     y ^= m;
+ 
+@@ -293,7 +293,7 @@ fpr_mul(fpr x, fpr y) {
+      */
+     zv = (zu >> 1) | (zu & 1);
+     w = zu >> 55;
+-    zu ^= (zu ^ zv) & -w;
++    zu ^= (zu ^ zv) & falcon_opt_blocker_u64(-w);
+ 
+     /*
+      * Get the aggregate scaling factor:
+@@ -379,7 +379,7 @@ fpr_div(fpr x, fpr y) {
+      */
+     q2 = (q >> 1) | (q & 1);
+     w = q >> 55;
+-    q ^= (q ^ q2) & -w;
++    q ^= (q ^ q2) & falcon_opt_blocker_u64(-w);
+ 
+     /*
+      * Extract exponents to compute the scaling factor:
+diff --git a/crypto_sign/falcon-padded-512/clean/fpr.h b/crypto_sign/falcon-padded-512/clean/fpr.h
+index beab1ab..7cad6ba 100644
+--- a/crypto_sign/falcon-padded-512/clean/fpr.h
++++ b/crypto_sign/falcon-padded-512/clean/fpr.h
+@@ -124,7 +124,7 @@ typedef uint64_t fpr;
+  */
+ static inline uint64_t
+ fpr_ursh(uint64_t x, int n) {
+-    x ^= (x ^ (x >> 32)) & -(uint64_t)(n >> 5);
++    x ^= (x ^ (x >> 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
+     return x >> (n & 31);
+ }
+ 
+@@ -136,7 +136,7 @@ fpr_ursh(uint64_t x, int n) {
+  */
+ static inline int64_t
+ fpr_irsh(int64_t x, int n) {
+-    x ^= (x ^ (x >> 32)) & -(int64_t)(n >> 5);
++    x ^= (x ^ (x >> 32)) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)(n >> 5)));
+     return x >> (n & 31);
+ }
+ 
+@@ -148,7 +148,7 @@ fpr_irsh(int64_t x, int n) {
+  */
+ static inline uint64_t
+ fpr_ulsh(uint64_t x, int n) {
+-    x ^= (x ^ (x << 32)) & -(uint64_t)(n >> 5);
++    x ^= (x ^ (x << 32)) & falcon_opt_blocker_u64(-(uint64_t)(n >> 5));
+     return x << (n & 31);
+ }
+ 
+@@ -349,7 +349,7 @@ fpr_floor(fpr x) {
+      * a top implicit bit of value 1, not 0), but this does not matter
+      * since this operation will clamp it down.
+      */
+-    xi ^= (xi ^ -(int64_t)t) & -(int64_t)((uint32_t)(63 - cc) >> 31);
++    xi ^= (xi ^ -(int64_t)t) & (int64_t)falcon_opt_blocker_u64((uint64_t)(-(int64_t)((uint32_t)(63 - cc) >> 31)));
+     return xi;
+ }
+ 
+diff --git a/crypto_sign/falcon-padded-512/clean/inner.h b/crypto_sign/falcon-padded-512/clean/inner.h
+index 361f062..cdc9dce 100644
+--- a/crypto_sign/falcon-padded-512/clean/inner.h
++++ b/crypto_sign/falcon-padded-512/clean/inner.h
+@@ -427,6 +427,20 @@ int PQCLEAN_FALCONPADDED512_CLEAN_verify_recover(uint16_t *h,
+  *   fpr fpr_mtwo63m1          -(2^63-1)
+  *   fpr fpr_ptwo63            2^63
+  */
++#include <oqs/common.h>
++
++static inline uint32_t
++falcon_opt_blocker_u32(uint32_t x) {
++    OQS_MEM_BLACK_BOX(x);
++    return x;
++}
++
++static inline uint64_t
++falcon_opt_blocker_u64(uint64_t x) {
++    OQS_MEM_BLACK_BOX(x);
++    return x;
++}
++
+ #include "fpr.h"
+ 
+ /* ==================================================================== */
+diff --git a/crypto_sign/falcon-padded-512/clean/keygen.c b/crypto_sign/falcon-padded-512/clean/keygen.c
+index f556877..076d672 100644
+--- a/crypto_sign/falcon-padded-512/clean/keygen.c
++++ b/crypto_sign/falcon-padded-512/clean/keygen.c
+@@ -632,7 +632,7 @@ modp_set(int32_t x, uint32_t p) {
+     uint32_t w;
+ 
+     w = (uint32_t)x;
+-    w += p & -(w >> 31);
++    w += p & falcon_opt_blocker_u32(-(w >> 31));
+     return w;
+ }
+ 
+@@ -680,7 +680,7 @@ modp_add(uint32_t a, uint32_t b, uint32_t p) {
+     uint32_t d;
+ 
+     d = a + b - p;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -692,7 +692,7 @@ modp_sub(uint32_t a, uint32_t b, uint32_t p) {
+     uint32_t d;
+ 
+     d = a - b;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -720,7 +720,7 @@ modp_montymul(uint32_t a, uint32_t b, uint32_t p, uint32_t p0i) {
+     z = (uint64_t)a * (uint64_t)b;
+     w = ((z * p0i) & (uint64_t)0x7FFFFFFF) * p;
+     d = (uint32_t)((z + w) >> 31) - p;
+-    d += p & -(d >> 31);
++    d += p & falcon_opt_blocker_u32(-(d >> 31));
+     return d;
+ }
+ 
+@@ -1135,7 +1135,7 @@ zint_sub(uint32_t *a, const uint32_t *b, size_t len,
+     uint32_t cc, m;
+ 
+     cc = 0;
+-    m = -ctl;
++    m = falcon_opt_blocker_u32(-ctl);
+     for (u = 0; u < len; u ++) {
+         uint32_t aw, w;
+ 
+@@ -1196,7 +1196,7 @@ zint_mod_small_unsigned(const uint32_t *d, size_t dlen,
+ 
+         x = modp_montymul(x, R2, p, p0i);
+         w = d[u] - p;
+-        w += p & -(w >> 31);
++        w += p & falcon_opt_blocker_u32(-(w >> 31));
+         x = modp_add(x, w, p);
+     }
+     return x;
+@@ -1278,7 +1278,7 @@ zint_norm_zero(uint32_t *x, const uint32_t *p, size_t len) {
+          * lower than, equal to, or greater than wx.
+          */
+         cc = wp - wx;
+-        cc = ((-cc) >> 31) | -(cc >> 31);
++        cc = falcon_opt_blocker_u32(((-cc) >> 31) | -(cc >> 31));
+ 
+         /*
+          * If r != 0 then it is either 1 or -1, and we keep its
+@@ -1832,7 +1832,7 @@ zint_bezout(uint32_t *u, uint32_t *v,
+             a_lo += a_lo & (cA - 1);
+             pa += pa & ((int64_t)cA - 1);
+             pb += pb & ((int64_t)cA - 1);
+-            a_hi ^= (a_hi ^ (a_hi >> 1)) & -(uint64_t)cA;
++            a_hi ^= (a_hi ^ (a_hi >> 1)) & falcon_opt_blocker_u64(-(uint64_t)cA);
+             b_lo += b_lo & -cA;
+             qa += qa & -(int64_t)cA;
+             qb += qb & -(int64_t)cA;
+@@ -2025,7 +2025,7 @@ poly_big_to_fp(fpr *d, const uint32_t *f, size_t flen, size_t fstride,
+          * will load its absolute value instead, and negate the
+          * result.
+          */
+-        neg = -(f[flen - 1] >> 30);
++        neg = falcon_opt_blocker_u32(-(f[flen - 1] >> 30));
+         xm = neg >> 1;
+         cc = neg & 1;
+         x = fpr_zero;
+diff --git a/crypto_sign/falcon-padded-512/clean/sign.c b/crypto_sign/falcon-padded-512/clean/sign.c
+index 5e37a46..25fbf5c 100644
+--- a/crypto_sign/falcon-padded-512/clean/sign.c
++++ b/crypto_sign/falcon-padded-512/clean/sign.c
+@@ -1040,7 +1040,7 @@ BerExp(prng *p, fpr x, fpr ccs) {
+      * 2^(-64), so we can simply saturate s at 63.
+      */
+     sw = (uint32_t)s;
+-    sw ^= (sw ^ 63) & -((63 - sw) >> 31);
++    sw ^= (sw ^ 63) & falcon_opt_blocker_u32(-((63 - sw) >> 31));
+     s = (int)sw;
+ 
+     /*
