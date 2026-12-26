@@ -27,6 +27,8 @@ The following options can be passed to CMake before the build file generation pr
 - [OQS_MEMOPT_BUILD](#OQS_MEMOPT_BUILD)
 - [OQS_BUILD_FUZZ_TESTS](#OQS_BUILD_FUZZ_TESTS)
 
+For a cross-compilation example, see [Building for WebAssembly with Emscripten](#building-with-emscripten).
+
 ## BUILD_SHARED_LIBS
 
 Can be set to `ON` or `OFF`. When `ON`, liboqs is built as a shared library.
@@ -301,3 +303,22 @@ Can be `ON` or `OFF`. When `ON` liboqs the fuzz test-suite will be enabled. This
 Note: It is strongly recommended that this configuration be enabled with `CFLAGS=-fsanitize=address,fuzzer-no-link LDFLAGS=-fsanitize=address`. While fuzzing will run without these flags, enabling this instrumentation will make fuzzing performance much faster and catch [potential memory related bugs](https://clang.llvm.org/docs/AddressSanitizer.html). 
 
 **Default** `OFF`.
+
+## Building with Emscripten
+
+This example builds liboqs with only ML-KEM-768 and ML-DSA-44. Setting `OQS_USE_OPENSSL=OFF` avoids the need to cross-compile OpenSSL.
+
+Install CMake and Make, then [set up the Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html) so that `emcmake` and `emcc` are on your `PATH`.
+Run the following commands from the liboqs source root using a fresh build directory.
+
+```bash
+emcmake cmake -S . -B build-wasm \
+  -DCMAKE_BUILD_TYPE=Release -DOQS_BUILD_ONLY_LIB=ON \
+  -DOQS_USE_OPENSSL=OFF -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic \
+  '-DOQS_MINIMAL_BUILD=KEM_ml_kem_768;SIG_ml_dsa_44'
+cmake --build build-wasm --target oqs --parallel 3
+```
+
+The build produces the static library `build-wasm/lib/liboqs.a` and places the public headers in `build-wasm/include/oqs/`.
+To use `<oqs/oqs.h>` in your application, compile with `emcc -Ibuild-wasm/include`.
+To generate the application's `.wasm` module, link with `emcc`, placing `build-wasm/lib/liboqs.a` after your object files.
