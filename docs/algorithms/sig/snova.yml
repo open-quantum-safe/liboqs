@@ -22,7 +22,7 @@ upstream-maintenance: Best effort
 upstream-statement-url: null
 oqs-support-tier: 3
 primary-upstream:
-  source: https://github.com/PQCLAB-SNOVA/S/commit/bd27346ce882a256f2b88684cdd282457639836d
+  source: https://github.com/PQCLAB-SNOVA/S/commit/fcdd1d1899ade9f0fb643e096559e04f5b1257dd
   spdx-license-identifier: MIT
 parameter-sets:
 - name: SNOVA_I_K

@@ -117,7 +117,7 @@ upstreams:
     name: snova
     git_url: https://github.com/PQCLAB-SNOVA/SNOVA
     git_branch: main
-    git_commit: bd27346ce882a256f2b88684cdd282457639836d
+    git_commit: fcdd1d1899ade9f0fb643e096559e04f5b1257dd
     sig_scheme_path: '.'
     sig_meta_path: 'liboqs/META/{pretty_name_full}_META.yml'
     common_meta_path: 'liboqs/META/snova_common_META.yml'

@@ -350,7 +350,7 @@ static inline uint64_t get_planes(const uint64_t *planes, const int width, int p
 
 	for (int k = 0; k < 4; k++) {
 		uint64_t bits = planes[k * width + pos / 64] >> shift;
-		if (shift + num > 64) {
+		if (shift + num > 64 && pos / 64 + 1 < width) {
 			bits |= planes[k * width + pos / 64 + 1] << (64 - shift);
 		}
 		pl |= (bits & ((1ull << num) - 1)) << (16 * k);
