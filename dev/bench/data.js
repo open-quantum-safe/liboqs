@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798334220501,
+  "lastUpdate": 1798334289278,
   "repoUrl": "https://github.com/open-quantum-safe/liboqs",
   "entries": {
     "Dilithium2": [
@@ -161278,6 +161278,46 @@ window.BENCHMARK_DATA = {
             "value": 2407997,
             "unit": "cycles",
             "extra": "Target platform: x86_64-Linux-7.0.0-1024-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.18.0-dev (major: 0, minor: 18, patch: 0, pre-release: -dev) | Git commit: 1208bb3cd8303f6da76630adb0d6533828f49a5a | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX512VL | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 AVX512 BMI1 BMI2 PCLMULQDQ VPCLMULQDQ POPCNT SSE SSE2 SSE3 | "
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Garume",
+            "username": "Garume",
+            "email": "80187947+Garume@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7",
+          "message": "scripts: map upstream Arm AES CPU flags (#2565)\n\n- normalize upstream AArch64 `aes` requirements to `arm_aes`\n- generate valid Arm architecture options for AES-only and AES+SHA3 implementations\n- cover both signature/KEM implementations and common dependencies with regression tests\n\nSigned-off-by: Garume <80187947+Garume@users.noreply.github.com>",
+          "timestamp": "2026-12-23T18:23:16Z",
+          "url": "https://github.com/open-quantum-safe/liboqs/commit/3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7"
+        },
+        "date": 1798334287593,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "FrodoKEM-976-SHAKE keygen",
+            "value": 2809473,
+            "unit": "cycles",
+            "extra": "Target platform: x86_64-Linux-7.0.0-1024-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.18.0-dev (major: 0, minor: 18, patch: 0, pre-release: -dev) | Git commit: 3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7 | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX512VL | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 AVX512 BMI1 BMI2 PCLMULQDQ VPCLMULQDQ POPCNT SSE SSE2 SSE3 | "
+          },
+          {
+            "name": "FrodoKEM-976-SHAKE encaps",
+            "value": 3164871,
+            "unit": "cycles",
+            "extra": "Target platform: x86_64-Linux-7.0.0-1024-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.18.0-dev (major: 0, minor: 18, patch: 0, pre-release: -dev) | Git commit: 3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7 | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX512VL | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 AVX512 BMI1 BMI2 PCLMULQDQ VPCLMULQDQ POPCNT SSE SSE2 SSE3 | "
+          },
+          {
+            "name": "FrodoKEM-976-SHAKE decaps",
+            "value": 3073309,
+            "unit": "cycles",
+            "extra": "Target platform: x86_64-Linux-7.0.0-1024-azure | Compiler: gcc (15.2.0) | Compile options: [-Wa,--noexecstack;-fomit-frame-pointer;-fdata-sections;-ffunction-sections;-Wl,--gc-sections;-Wbad-function-cast] | OQS version: 0.18.0-dev (major: 0, minor: 18, patch: 0, pre-release: -dev) | Git commit: 3868cd056eb4735cdf7ba5ecaf7176f8a56eb9b7 | OpenSSL enabled: Yes (OpenSSL 3.5.5 27 Jan 2026) | AES: NI | SHA-2: OpenSSL | SHA-3: AVX512VL | OQS build flags: OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release | CPU exts active: ADX AES AVX AVX2 AVX512 BMI1 BMI2 PCLMULQDQ VPCLMULQDQ POPCNT SSE SSE2 SSE3 | "
           }
         ]
       }
