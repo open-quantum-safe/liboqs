@@ -9,6 +9,7 @@
 #include "sha3_api.h"
 #include "slh_adrs.h"
 #include "slh_var.h"
+#include "slh_sys.h"
 
 /* === 10.1.   SLH-DSA Using SHAKE */
 
@@ -39,6 +40,10 @@ static void shake_h_msg(slh_var_t *var, uint8_t *h, const uint8_t *r,
   shake_update(&sha3, m, m_sz);
 
   shake_out(&sha3, h, var->prm->m);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&sha3, sizeof(sha3));
+  slh_zeroize(buf, sizeof(buf));
 }
 
 /* F(PK.seed, ADRS, M1 ) = SHAKE256(PK.seed || ADRS || M1, 8n) */
@@ -54,6 +59,9 @@ static void shake_f(slh_var_t *var, uint8_t *h, const uint8_t *m1)
   shake_update(&sha3, m1, n);
 
   shake_out(&sha3, h, n);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&sha3, sizeof(sha3));
 }
 
 /* PRF(PK.seed, SK.seed, ADRS) = SHAKE256(PK.seed || ADRS || SK.seed, 8n) */
@@ -89,6 +97,10 @@ static void shake_prf_msg(slh_var_t *var, uint8_t *h, const uint8_t *opt_rand,
   shake_update(&sha3, m, m_sz);
 
   shake_out(&sha3, h, n);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&sha3, sizeof(sha3));
+  slh_zeroize(buf, sizeof(buf));
 }
 
 /* T_l(PK.seed, ADRS, M ) = SHAKE256(PK.seed || ADRS || Ml, 8n) */
@@ -104,6 +116,9 @@ static void shake_t(slh_var_t *var, uint8_t *h, const uint8_t *m, size_t m_sz)
   shake_update(&sha3, m, m_sz);
 
   shake_out(&sha3, h, n);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&sha3, sizeof(sha3));
 }
 
 /* H(PK.seed, ADRS, M2 ) = SHAKE256(PK.seed || ADRS || M2, 8n) */
@@ -121,6 +136,9 @@ static void shake_h(slh_var_t *var, uint8_t *h, const uint8_t *m1,
   shake_update(&sha3, m2, n);
 
   shake_out(&sha3, h, n);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&sha3, sizeof(sha3));
 }
 
 /* create a context */
@@ -204,6 +222,9 @@ static void shake_chain(slh_var_t *var, uint8_t *tmp, const uint8_t *x,
     keccak_f1600(ks); /* permutation */
   }
   keccak_f1600_extract_bytes(ks, tmp, 0, n);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(ks, sizeof(ks));
 }
 
 /* Combination WOTS PRF + Chain */

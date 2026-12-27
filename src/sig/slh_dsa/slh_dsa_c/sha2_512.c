@@ -319,6 +319,9 @@ void sha2_512_final_len(sha2_512_t *sha, uint8_t *h, size_t h_sz)
   sha2_512_final_pad(sha);
   sha2_512_compress(sha->s);
   memcpy(h, sha->s, h_sz);
+
+  /* clear the state */
+  slh_zeroize(sha, sizeof(*sha));
 }
 
 /* public single-call interfaces */

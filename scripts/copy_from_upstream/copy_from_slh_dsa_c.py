@@ -12,7 +12,7 @@ import copy
 import subprocess
 
 SLH_DSA_REPO = 'https://github.com/pq-code-package/slhdsa-c'
-SLH_DSA_COMMIT = '47451432bb04faf8217ffe8a961a75b542bf88e8'
+SLH_DSA_COMMIT = '4d41884ab277ad7511fdc54123744a565b79b9a1'
 
 #get contents of a file
 def file_get_contents(filename, encoding=None):

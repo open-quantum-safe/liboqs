@@ -81,4 +81,45 @@
   } while (0)
 #endif /* !SLH_CONFIG_CT_TESTING_ENABLED */
 
+#if defined(_WIN64) || defined(_WIN32)
+#define SLH_SYS_WINDOWS
+#endif
+
+#if !defined(SLH_HAVE_INLINE_ASM) && (defined(__GNUC__) || defined(__clang__))
+#define SLH_HAVE_INLINE_ASM
+#endif
+
+/*
+ * Force-zeroize a buffer.
+ *
+ * FIPS 205, Section 3.1: Destruction of sensitive data.
+ *
+ * Define SLH_CONFIG_CUSTOM_ZEROIZE to provide a custom implementation of
+ *   void slh_zeroize(void *ptr, size_t len);
+ */
+#include <stddef.h>
+#if defined(SLH_CONFIG_CUSTOM_ZEROIZE)
+void slh_zeroize(void *ptr, size_t len);
+#else /* SLH_CONFIG_CUSTOM_ZEROIZE */
+#if defined(SLH_SYS_WINDOWS)
+#include <windows.h>
+#elif defined(SLH_HAVE_INLINE_ASM)
+#include <string.h>
+#else
+#error No plausibly-secure implementation of slh_zeroize available. Please provide your own using SLH_CONFIG_CUSTOM_ZEROIZE.
+#endif
+
+static SLH_INLINE void slh_zeroize(void *ptr, size_t len)
+{
+#if defined(SLH_SYS_WINDOWS)
+  SecureZeroMemory(ptr, len);
+#else
+  memset(ptr, 0, len);
+  /* This follows OpenSSL and seems sufficient to prevent the compiler
+   * from optimizing away the memset. */
+  __asm__ __volatile__("" : : "r"(ptr) : "memory");
+#endif
+}
+#endif /* !SLH_CONFIG_CUSTOM_ZEROIZE */
+
 #endif /* SLH_SYS_H */
