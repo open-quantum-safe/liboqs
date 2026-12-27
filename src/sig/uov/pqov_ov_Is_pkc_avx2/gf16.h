@@ -7,7 +7,52 @@
 #define _GF16_H_
 
 #include <stdint.h>
+#include "config.h"
 
+
+// Functionally a no-op, but the compiler must treat it as an arbitrary
+// modification of x, so it cannot prove a mask is 0 or all-ones and turn the
+// masked arithmetic into a secret-dependent branch.  The fallback XORs with a
+// volatile global, not a local volatile, which a compiler can prove dead.
+// Same as the opt-blocker of mlkem-native and libmceliece.
+#if (defined(__GNUC__) || defined(__clang__)) && !defined(PQOV_NO_ASM_VALUE_BARRIER)
+#define PQOV_USE_ASM_VALUE_BARRIER
+#endif
+
+#if defined(PQOV_USE_ASM_VALUE_BARRIER)
+
+static inline uint32_t gf_value_barrier_u32(uint32_t x) {
+    __asm__ volatile("" : "+r"(x));
+    return x;
+}
+
+static inline uint64_t gf_value_barrier_u64(uint64_t x) {
+    __asm__ volatile("" : "+r"(x));
+    return x;
+}
+
+#else
+
+#include "params.h"
+
+#define pqov_ct_opt_blocker_u64 PQOV_NAMESPACE(ct_opt_blocker_u64)
+extern volatile uint64_t pqov_ct_opt_blocker_u64;
+
+static inline uint32_t gf_value_barrier_u32(uint32_t x) {
+    return x ^ (uint32_t)pqov_ct_opt_blocker_u64;
+}
+
+static inline uint64_t gf_value_barrier_u64(uint64_t x) {
+    return x ^ pqov_ct_opt_blocker_u64;
+}
+
+#endif
+
+
+// all-ones if bit i of b is set, else 0
+static inline uint32_t gf_bit_mask_u32(uint32_t b, unsigned i) {
+    return gf_value_barrier_u32(((uint32_t)0) - ((b >> i) & 1));
+}
 
 
 
@@ -32,22 +77,23 @@ static inline uint8_t gf16_is_nonzero(uint8_t a) {
 
 // gf16 := gf2[x]/(x^4+x+1)
 static inline uint8_t gf16_mul(uint8_t a, uint8_t b) {
-    uint8_t r8 = (a & 1) * b;
-    r8 ^= (a & 2) * b;
-    r8 ^= (a & 4) * b;
-    r8 ^= (a & 8) * b;
+    uint32_t r8 = b & gf_bit_mask_u32(a, 0);
+    r8 ^= (b << 1) & gf_bit_mask_u32(a, 1);
+    r8 ^= (b << 2) & gf_bit_mask_u32(a, 2);
+    r8 ^= (b << 3) & gf_bit_mask_u32(a, 3);
 
     // reduction
-    uint8_t r4 = r8 ^ (((r8 >> 4) & 5) * 3); // x^4 = x+1  , x^6 = x^3 + x^2
-    r4 ^= (((r8 >> 5) & 1) * 6);       // x^5 = x^2 + x
+    uint32_t r4 = r8 ^ (3 & gf_bit_mask_u32(r8, 4)); // x^4 = x+1
+    r4 ^= 6 & gf_bit_mask_u32(r8, 5);   // x^5 = x^2 + x
+    r4 ^= 12 & gf_bit_mask_u32(r8, 6);  // x^6 = x^3 + x^2
     return (r4 & 0xf);
 }
 
 static inline uint8_t gf16_squ(uint8_t a) {
-    uint8_t r4 = a & 1;  // constant term
+    uint32_t r4 = a & 1;  // constant term
     r4 ^= (a << 1) & 4;  // x -> x^2
-    r4 ^= ((a >> 2) & 1) * 3; // x^2 -> x^4 -> x+1
-    r4 ^= ((a >> 3) & 1) * 12; // x^3 -> x^6 -> x^3+x^2
+    r4 ^= 3 & gf_bit_mask_u32(a, 2);  // x^2 -> x^4 -> x+1
+    r4 ^= 12 & gf_bit_mask_u32(a, 3); // x^3 -> x^6 -> x^3+x^2
     return r4;
 }
 
@@ -78,36 +124,26 @@ static inline uint8_t gf256_is_nonzero(uint8_t a) {
 
 // gf256 := gf2[X]/ (x^8+x^4+x^3+x+1)   // 0x11b , AES field
 static inline uint8_t gf256_mul(uint8_t a, uint8_t b) {
-    uint8_t r = a * (b & 1);
-
-    a = (a << 1) ^ ((a >> 7) * 0x1b);
-    r ^= a * ((b >> 1) & 1);
-    a = (a << 1) ^ ((a >> 7) * 0x1b);
-    r ^= a * ((b >> 2) & 1);
-    a = (a << 1) ^ ((a >> 7) * 0x1b);
-    r ^= a * ((b >> 3) & 1);
-    a = (a << 1) ^ ((a >> 7) * 0x1b);
-    r ^= a * ((b >> 4) & 1);
-    a = (a << 1) ^ ((a >> 7) * 0x1b);
-    r ^= a * ((b >> 5) & 1);
-    a = (a << 1) ^ ((a >> 7) * 0x1b);
-    r ^= a * ((b >> 6) & 1);
-    a = (a << 1) ^ ((a >> 7) * 0x1b);
-    r ^= a * ((b >> 7) & 1);
+    uint32_t a32 = a;
+    uint32_t r = a32 & gf_bit_mask_u32(b, 0);
+    for (unsigned i = 1; i < 8; i++) {
+        a32 = ((a32 << 1) ^ (0x1b & gf_bit_mask_u32(a32, 7))) & 0xff;
+        r ^= a32 & gf_bit_mask_u32(b, i);
+    }
     return r;
 }
 
 
 static inline uint8_t gf256_squ(uint8_t a) {
-    uint8_t r8 = a & 1;
+    uint32_t r8 = a & 1;
     r8 ^= (a << 1) & 4;    // x^1 -> x^2
     r8 ^= (a << 2) & (1 << 4); // x^2 -> x^4
     r8 ^= (a << 3) & (1 << 6); // x^3 -> x^6
 
-    r8 ^= ((a >> 4) & 1) * 0x1b; // x^4 -> x^8  --> 0x1b
-    r8 ^= ((a >> 5) & 1) * (0x1b << 2); // x^5 -> x^10  --> (0x1b<<2)
-    r8 ^= ((a >> 6) & 1) * (0xab); // x^6 -> x^12  --> (0xab)
-    r8 ^= ((a >> 7) & 1) * (0x9a); // x^7 -> x^14  --> (0x9a)
+    r8 ^= 0x1b & gf_bit_mask_u32(a, 4); // x^4 -> x^8  --> 0x1b
+    r8 ^= (0x1b << 2) & gf_bit_mask_u32(a, 5); // x^5 -> x^10  --> (0x1b<<2)
+    r8 ^= 0xab & gf_bit_mask_u32(a, 6); // x^6 -> x^12  --> (0xab)
+    r8 ^= 0x9a & gf_bit_mask_u32(a, 7); // x^7 -> x^14  --> (0x9a)
 
     return r8;
 }
@@ -126,22 +162,22 @@ static inline uint8_t gf256_inv(uint8_t a) {
     uint16_t v = 0;
 
     for (int i = 0; i < 15; i++) {
-        uint16_t g0 = (g >> 8) & 1;
+        uint16_t g0 = gf_bit_mask_u32(g, 8);
         uint16_t minus_delta = -delta;
-        uint16_t swap = (minus_delta >> 15) & g0; // >>15 -> get sign bit
+        uint16_t swap = gf_bit_mask_u32(minus_delta, 15) & g0; // sign bit
         //uint16_t f0g0 = g0;  // f0 is always 1
 
         // update delta
-        delta = swap * (minus_delta << 1) + delta + 1;
+        delta = (uint16_t)(swap & (minus_delta << 1)) + delta + 1;
 
         // update f, g, v, r
         uint16_t f_g = (f ^ g);
-        g ^= (f * g0);
-        f ^= (f_g) * swap;
+        g ^= f & g0;
+        f ^= f_g & swap;
 
         uint16_t v_r = (v ^ r);
-        r ^= (v * g0);
-        v ^= (v_r) * swap;
+        r ^= v & g0;
+        v ^= v_r & swap;
 
         g <<= 1;
         v >>= 1;
@@ -180,29 +216,40 @@ static inline uint8_t gf256_inv(uint8_t a) {
 
 // gf16 := gf2[x]/(x^4+x+1)
 
-static inline uint32_t gf16v_mul_u32(uint32_t a, uint8_t b) {
+// bit masks of b, for callers that multiply many words by the same b
+static inline void gf16_bmask_u32(uint32_t bm[4], uint8_t b) {
+    for (unsigned i = 0; i < 4; i++) {
+        bm[i] = gf_bit_mask_u32(b, i);
+    }
+}
+
+static inline uint32_t gf16v_mul_bmask_u32(uint32_t a, const uint32_t bm[4]) {
     uint32_t a_msb;
     uint32_t a32 = a;
-    uint32_t b32 = b;
-    uint32_t r32 = a32 * (b32 & 1);
+    uint32_t r32 = a32 & bm[0];
 
     a_msb = a32 & 0x88888888; // MSB, 3rd bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 3) * 3);
-    r32 ^= (a32) * ((b32 >> 1) & 1);
+    r32 ^= a32 & bm[1];
 
     a_msb = a32 & 0x88888888; // MSB, 3rd bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 3) * 3);
-    r32 ^= (a32) * ((b32 >> 2) & 1);
+    r32 ^= a32 & bm[2];
 
     a_msb = a32 & 0x88888888; // MSB, 3rd bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 3) * 3);
-    r32 ^= (a32) * ((b32 >> 3) & 1);
+    r32 ^= a32 & bm[3];
 
     return r32;
+}
 
+static inline uint32_t gf16v_mul_u32(uint32_t a, uint8_t b) {
+    uint32_t bm[4];
+    gf16_bmask_u32(bm, b);
+    return gf16v_mul_bmask_u32(a, bm);
 }
 
 
@@ -248,48 +295,59 @@ static inline uint32_t gf16v_mul_u32_u32(uint32_t a, uint32_t b) {
 // gf256 := gf2[X]/ (x^8+x^4+x^3+x+1)   // 0x11b , AES field
 
 
-static inline uint32_t gf256v_mul_u32(uint32_t a, uint8_t b) {
+static inline void gf256_bmask_u32(uint32_t bm[8], uint8_t b) {
+    for (unsigned i = 0; i < 8; i++) {
+        bm[i] = gf_bit_mask_u32(b, i);
+    }
+}
+
+static inline uint32_t gf256v_mul_bmask_u32(uint32_t a, const uint32_t bm[8]) {
     uint32_t a_msb;
     uint32_t a32 = a;
-    uint32_t b32 = b;
-    uint32_t r32 = a32 * (b32 & 1);
+    uint32_t r32 = a32 & bm[0];
 
     a_msb = a32 & 0x80808080; // MSB, 7th bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 7) * 0x1b);
-    r32 ^= (a32) * ((b32 >> 1) & 1);
+    r32 ^= a32 & bm[1];
 
     a_msb = a32 & 0x80808080; // MSB, 7th bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 7) * 0x1b);
-    r32 ^= (a32) * ((b32 >> 2) & 1);
+    r32 ^= a32 & bm[2];
 
     a_msb = a32 & 0x80808080; // MSB, 7th bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 7) * 0x1b);
-    r32 ^= (a32) * ((b32 >> 3) & 1);
+    r32 ^= a32 & bm[3];
 
     a_msb = a32 & 0x80808080; // MSB, 7th bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 7) * 0x1b);
-    r32 ^= (a32) * ((b32 >> 4) & 1);
+    r32 ^= a32 & bm[4];
 
     a_msb = a32 & 0x80808080; // MSB, 7th bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 7) * 0x1b);
-    r32 ^= (a32) * ((b32 >> 5) & 1);
+    r32 ^= a32 & bm[5];
 
     a_msb = a32 & 0x80808080; // MSB, 7th bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 7) * 0x1b);
-    r32 ^= (a32) * ((b32 >> 6) & 1);
+    r32 ^= a32 & bm[6];
 
     a_msb = a32 & 0x80808080; // MSB, 7th bits
     a32 ^= a_msb;   // clear MSB
     a32 = (a32 << 1) ^ ((a_msb >> 7) * 0x1b);
-    r32 ^= (a32) * ((b32 >> 7) & 1);
+    r32 ^= a32 & bm[7];
 
     return r32;
+}
+
+static inline uint32_t gf256v_mul_u32(uint32_t a, uint8_t b) {
+    uint32_t bm[8];
+    gf256_bmask_u32(bm, b);
+    return gf256v_mul_bmask_u32(a, bm);
 }
 
 static inline uint32_t gf256v_squ_u32(uint32_t a) {

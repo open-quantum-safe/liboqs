@@ -531,8 +531,7 @@ unsigned gf16mat_gauss_elim_row_echolen( uint8_t *mat, unsigned h, unsigned w_by
 #else
         for (unsigned j = i + 1; j < h; j++) {
 #endif
-            uint8_t m8 = !gf16_is_nonzero( pivots[i] );
-            m8 = -m8;
+            uint8_t m8 = gf_value_barrier_u32(((uint32_t)0) - !gf16_is_nonzero( pivots[i] ));
             uint8x16_t m128 = vdupq_n_u8( m8 );
 
             pivots[i] ^= pivots[j] & m8;
@@ -1106,8 +1105,7 @@ unsigned gf256mat_gauss_elim_row_echolen( uint8_t *mat, unsigned h, unsigned w, 
 #else
         for (unsigned j = i + 1; j < h; j++) {
 #endif
-            uint8_t m8 = !gf256_is_nonzero( pivots[i] );
-            m8 = -m8;
+            uint8_t m8 = gf_value_barrier_u32(((uint32_t)0) - !gf256_is_nonzero( pivots[i] ));
             pivots[i] ^= m8 & pivots[j];
             uint8x16_t m128 = vdupq_n_u8( m8 );
             uint8_t *aj = mat + w * j;

@@ -317,22 +317,33 @@ export OQS_BUILD_DIR="$BUILD_DIR"
 KEMS=$(get_all_known_algs kem "$LIBOQS_DIR")
 SIGS=$(get_all_known_algs sig "$LIBOQS_DIR")
 
-# Convert user-facing algorithm name to CMake OQS_MINIMAL_BUILD key
-# Some OQS API names don't match the CMake variable suffix directly (e.g. sntrup761 maps to OQS_ENABLE_KEM_ntruprime_sntrup761, OV-Is to OQS_ENABLE_SIG_uov_ov_Is)
-# Detect the type (KEM/SIG), then look up the correct suffix from alg_support.cmake
+# Convert the user-facing algorithm name to its CMake OQS_MINIMAL_BUILD key.
+# kem.h / sig.h define  OQS_<TYPE>_alg_<suffix> "<name>"  and <suffix> is exactly the
+# OQS_ENABLE_<TYPE>_<suffix> option (the same rule tests/helpers.py uses), so read the key
+# from there instead of guessing it from the name (e.g. "SDitH3-L1-gf2-fast" -> SIG_sdith_l1_gf2_fast,
+# "Kyber512" -> KEM_kyber_512, "sntrup761" -> KEM_ntruprime_sntrup761, "OV-Is" -> SIG_uov_ov_Is).
+alg_to_cmake_key() {
+    local name="$1" type lower suffix
+    for type in KEM SIG; do
+        lower="${type,,}"
+        suffix=$(awk -v want="\"$name\"" -v prefix="OQS_${type}_alg_" \
+            '$1 == "#define" && index($2, prefix) == 1 && $3 == want { print substr($2, length(prefix) + 1); exit }' \
+            "$LIBOQS_DIR/src/$lower/$lower.h")
+        if [[ -n "$suffix" ]]; then echo "${type}_${suffix}"; return 0; fi
+    done
+    return 1
+}
 BUILD_INPUT="$INPUT"
-ALG_TYPE=""
-echo "$KEMS" | grep -Fxq "$INPUT" && ALG_TYPE="KEM"
-echo "$SIGS" | grep -Fxq "$INPUT" && ALG_TYPE="SIG"
-
-if [[ -n "$ALG_TYPE" ]]; then
-    NORMALIZED_INPUT="$(printf '%s' "$INPUT" | tr '[:upper:]-' '[:lower:]_')"
-    CMAKE_SUFFIX=$(grep -oE "OQS_ENABLE_${ALG_TYPE}_[a-zA-Z0-9_]+" "$LIBOQS_DIR/.CMake/alg_support.cmake" \
-        | sed "s/OQS_ENABLE_${ALG_TYPE}_//" \
-        | grep -vE "(_avx2|_avx|_aesni|_x86_64|_aarch64|_icicle_cuda|_cuda)$" \
-        | grep -iE "_${NORMALIZED_INPUT}$|^${NORMALIZED_INPUT}$" | head -1)
-    BUILD_INPUT="${ALG_TYPE}_${CMAKE_SUFFIX:-$NORMALIZED_INPUT}"
-fi
+case "$INPUT" in
+    all|kems|sigs) ;;
+    *)
+        if ! BUILD_INPUT=$(alg_to_cmake_key "$INPUT"); then
+            echo "Unknown algorithm '$INPUT': it is not defined in src/kem/kem.h or src/sig/sig.h" >&2
+            echo "Enter a valid input: all/kems/sigs/<specific_variant>" >&2
+            exit 1
+        fi
+        ;;
+esac
 
 # Build liboqs with the specified compilation parameters
 notify "Preparing liboqs build (compiler=${COMPILER}, target=${TARGET}, flags=${OPT_FLAG})"

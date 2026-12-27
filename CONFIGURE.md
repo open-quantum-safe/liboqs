@@ -25,8 +25,6 @@ The following options can be passed to CMake before the build file generation pr
 - [OQS_STRICT_WARNINGS](#OQS_STRICT_WARNINGS)
 - [OQS_EMBEDDED_BUILD](#OQS_EMBEDDED_BUILD)
 - [OQS_MEMOPT_BUILD](#OQS_MEMOPT_BUILD)
-- [OQS_LIBJADE_BUILD](#OQS_LIBJADE_BUILD)
-- [OQS_ENABLE_LIBJADE_KEM_ALG/OQS_ENABLE_LIBJADE_SIG_ALG](#OQS_ENABLE_LIBJADE_KEM_ALG/OQS_ENABLE_LIBJADE_SIG_ALG)
 - [OQS_BUILD_FUZZ_TESTS](#OQS_BUILD_FUZZ_TESTS)
 
 ## BUILD_SHARED_LIBS
@@ -94,15 +92,26 @@ For a full list of such options and their default values, consult [.CMake/alg_su
 
 ## OQS_ALGS_ENABLED
 
-A selected algorithm set is enabled. Possible values are "STD" selecting all algorithms standardized by NIST; "NIST_R4" selecting all algorithms evaluated in round 4 of the NIST PQC competition; "NIST_SIG_ONRAMP" selecting algorithms evaluated in the NIST PQC "onramp" standardization for additional signature schemes; "All" (or any other value) leaving each algorithm at its `OQS_ENABLE_*` setting, so algorithms that are disabled by default, such as Classic McEliece, must be enabled explicitly. Parameter setting "STD" minimizes library size but may require re-running code generator scripts in projects integrating `liboqs`; e.g., [oqs-provider](https://github.com/open-quantum-safe/oqs-provider) and [oqs-boringssl](https://github.com/open-quantum-safe/boringssl).
+Restricts the build to a predefined set of algorithms. Possible values are:
 
-**Attention**: If you use any predefined value (`STD` or `NIST_R4` or `NIST_SIG_ONRAMP` as of now) for this variable, the values added via [OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG](#OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG) variables will be ignored.
+- `STD`: algorithms standardized by NIST (ML-KEM, ML-DSA, Falcon and pure SLH-DSA).
+- `NIST_R4`: KEMs from round 4 of the NIST PQC competition (BIKE, Classic McEliece and HQC).
+- `NIST_SIG_ONRAMP`: schemes from the NIST PQC "onramp" for additional signatures that liboqs implements (CROSS, FAEST, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign and UOV).
+- `All` (or any other value): leaves each algorithm at its `OQS_ENABLE_*` setting.
+
+`NIST_R4` and `NIST_SIG_ONRAMP` include every parameter set and platform-specific implementation of the schemes they name. `STD` includes only the standardized parameter sets. The sets are defined in [.CMake/alg_support.cmake](https://github.com/open-quantum-safe/liboqs/blob/main/.CMake/alg_support.cmake).
+
+Parameter setting `STD` minimizes library size but may require re-running code generator scripts in projects integrating `liboqs`; e.g., [oqs-provider](https://github.com/open-quantum-safe/oqs-provider) and [oqs-boringssl](https://github.com/open-quantum-safe/boringssl).
+
+**Attention** The `OQS_ENABLE_<KEM|SIG|SIG_STFL>_ALG` options take precedence over `OQS_ALGS_ENABLED`.
+In particular, Classic McEliece will remain disabled at compile time with `OQS_ALGS_ENABLED="NIST_R4"` alone. 
+Use `OQS_ENABLE_KEM_CLASSIC_MCELIECE=ON` or `OQS_MINIMAL_BUILD` to enable Classic McEliece.
 
 **Default**: `All`.
 
 ## OQS_BUILD_ONLY_LIB
 
-Can be `ON` or `OFF`. When `ON`, only liboqs is built, and all the targets: `run_tests`, `gen_docs`, and `prettyprint` are excluded from the build system.
+Can be `ON` or `OFF`. When `ON`, only liboqs is built, and all the targets: `run_tests`, `gen_docs`, and `format_code` are excluded from the build system.
 
 **Default**: `OFF`.
 
@@ -285,21 +294,6 @@ Can be `ON` or `OFF`. When `ON`, selects memory-optimized implementations of alg
 Upstream projects can provide memory-optimized implementations by adding a separate implementation entry in their META.yml file with `memory_optimized: true`.
 
 **Default**: `OFF`.
-
-## OQS_LIBJADE_BUILD
-Can be `ON` or `OFF`. When `ON` liboqs is built to use high assurance implementations of cryptographic algorithms from [Libjade](https://github.com/formosa-crypto/libjade). The cryptographic primitives in Libjade are written using [Jasmin](https://github.com/jasmin-lang/jasmin) and built using the Jasmin compiler. The Jasmin compiler is proven (in Coq) to preserve semantic correctness of a program, maintain secret-independence of control flow, and maintain secret independence of locations of memory access through compilation. Additionally, the Jasmin compiler guarantees thread safety because Jasmin doesn't support global variables. 
-
-At the moment, Libjade only provides Kyber512 and Kyber768 KEMs. 
-
-At the moment, libjade only supports Linux and Darwin based operating systems on x86_64 platforms.
-
-**Default** `OFF`.
-
-## OQS_ENABLE_LIBJADE_KEM_ALG/OQS_ENABLE_LIBJADE_SIG_ALG
-
-Note: `ALG` in `OQS_ENABLE_LIBJADE_KEM_ALG/OQS_ENABLE_LIBJADE_SIG_ALG` should be replaced with the specific algorithm name as demonstrated in OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG.
-
-**Default**: `OFF` if OQS_LIBJADE_BUILD is `OFF` else unset.
 
 ## OQS_BUILD_FUZZ_TESTS
 Can be `ON` or `OFF`. When `ON` liboqs the fuzz test-suite will be enabled. This option is only available if the c compiler is set to clang i.e. `-DCMAKE_C_COMPILER=clang`.

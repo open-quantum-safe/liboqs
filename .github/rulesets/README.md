@@ -13,30 +13,66 @@ Settings exported from the UI carry extra fields (`id`, `source`,
 `source_type`, timestamps). They are not needed for import and are left out
 here.
 
-## Current state (classic branch protection, read 2026-11-01)
+## Release branch and tag rulesets
 
-Three files reproduce the two classic rules exactly as they stand. Classic
-protection splits its settings into two groups: the review, status check and
-linear history settings are bypassable by admins when "Do not allow bypassing
-the above settings" is unchecked, which it is; the force push and deletion
-blocks apply to everyone including admins. A ruleset has a single bypass list
-for all of its rules, so the `main` rule needs two rulesets to say the same
-thing.
+Release branch and tag rulesets were activated on Nov 30, 2026.
 
-| File | Classic rule | Rules | Bypass |
-| --- | --- | --- | --- |
-| `main-classic-pr-and-history.json` | 925128 (`main`) | pull request with 2 approvals, dismiss stale approvals, linear history | repository admins, always |
-| `main-classic-no-force-push-no-delete.json` | 925128 (`main`) | block force pushes, block deletion | none |
-| `gh-pages-classic.json` | 63918842 (`gh-pages`) | block force pushes, block deletion | none |
+Release references include release branches (`release/major.minor`) and release
+tags (`major.minor.patch[-rcN]`). The branch rulesets cover all branches under
+`release/`. The tag rulesets cover all tags. These rulesets are defined across
+four files.
 
-The classic `main` rule has no required status checks, no code owner review,
-no signed commit requirement and no push restrictions, so none appear here.
-Importing these three files changes nothing about who can do what; they
-exist as a baseline to diff the proposal against.
+| File                           | Rule | Bypass |
+|--------------------------------|---|---|
+| `release-branch-lifecycles.json` | Restrict branch creation and deletion | `oqs-release-managers` |
+| `release-branch-protection.json` | Block force pushes (non-fast-forward) and require a pull request | No bypass |
+| `release-tag-creation.json`      | Restrict tag creation | `oqs-release-managers` |
+| `release-tag-immutability.json`  | No tag can be updated or deleted | No bypass |
 
-## Proposal for #2662
+The release lifecycle begins when a release manager creates a new `release/x.y`
+branch. All subsequent changes to the release branch, such as updating the version
+string and release notes, must go through a pull request. The pull request has
+the same requirements as merging into main: one approval, no bypass, automatic
+dismissal of stale approvals, etc. Only release managers can create tags to
+finalize a release. Tags must be immutable. Release managers can delete release
+branches for versions that reach end of life. Tags cannot be deleted.
 
-`main-proposed.json` is the ruleset discussed in issue #2662. It follows the
+Note that `release-branch-protection.json` does not require linear commit history.
+This is because liboqs `main` currently contains a merge commit, so enforcing
+linear history on release branch will block release branches from being created.
+
+## Main branch and GitHub pages branch
+
+### Current state (read 2026-12-04)
+
+Six rulesets are live in total and each file here matches one of them: the four
+release rulesets above, and the two below that cover the default branch and
+`gh-pages`. There is no classic branch protection any more.
+
+| File | Ruleset | Branch | Rules | Bypass |
+| --- | --- | --- | --- | --- |
+| `main.json` | [26409422](https://github.com/open-quantum-safe/liboqs/rules/26409422) | default branch | pull request with 1 approval, dismiss stale approvals, linear history, block force pushes, block deletion | none |
+| `gh-pages-classic.json` | [26409549](https://github.com/open-quantum-safe/liboqs/rules/26409549) | `gh-pages` | block force pushes, block deletion | none |
+
+How it got here:
+
+- Until 2026-11-02 `main` and `gh-pages` were protected by classic rules
+  925128 and 63918842. The `main` rule asked for two approvals but let
+  repository admins bypass it.
+- On 2026-11-02 the classic rules were replaced by equivalent rulesets, and
+  the #2662 ruleset was imported in `evaluate` mode alongside them.
+- On 2026-11-24 the #2662 ruleset was made `active`. The two rulesets that
+  carried the old `main` rule were deleted along with their files: 26409518
+  (two approvals, admin-bypassable, `main-classic-pr-and-history.json`) and
+  26409496 (block force pushes and deletion,
+  `main-classic-no-force-push-no-delete.json`), whose rules `main.json`
+  already includes. `main-proposed.json` was renamed to `main.json`.
+
+### The #2662 ruleset
+
+`main.json` is the ruleset discussed in issue #2662, active since
+2026-11-24. The live ruleset is still named "proposed in #2662", and the
+file keeps that name so that it matches. It follows the
 agreement in that thread between dstebila and baentsch: one required
 approval instead of two, and no admin bypass.
 
@@ -57,7 +93,11 @@ Settings deliberately left at their current values, each a one-line change if
 wanted later: code owner review off, last-push approval off, conversation
 resolution not required, no required status checks.
 
-## What changes in practice
+### What changes in practice
+
+This section and the two after it were written before the change and are
+kept as the record of what was decided and why. "Now" means the classic rule
+as it stood until 2026-11-02; "proposed" is what is in force today.
 
 The configured rule today says two approvals, but the effective rule depends
 on who is merging. The table compares the effective behaviour now with the
@@ -82,7 +122,7 @@ author. Because stale approvals are dismissed on push, the approval must be
 on the final commit. The minimum to land a change becomes two people: an
 author and one approver, with nobody able to go around it.
 
-### Measured against the last year
+#### Measured against the last year
 
 Of the 146 PRs merged into `main` between 2025-11-01 and 2026-11-01:
 
@@ -103,7 +143,7 @@ In other words, about one PR in six would have needed one more action, a
 second maintainer clicking approve, and nothing else about the year's
 history would have changed.
 
-## Risks and how to handle them
+### Risks and how to handle them
 
 - **Dependabot PRs need a human approver.** Thirteen of last year's
   zero-approval merges were Dependabot. Under the proposal the maintainer who
@@ -127,13 +167,6 @@ history would have changed.
   as a `repository_ruleset` event, so turning it off is a reviewable act
   rather than a silent bypass.
 
-- **Overlap with the classic rule.** While both the classic rule and the
-  ruleset exist, GitHub applies both and the stricter one wins. Non-admins
-  keep needing two approvals until the classic rule is deleted; admins drop
-  to one with no bypass immediately. Nothing locks anyone out during the
-  overlap, but the classic rule should be deleted promptly so the written
-  rule matches the effective one.
-
 - **Approver who pushes to the PR.** With last-push approval off, a reviewer
   can push a commit to someone else's PR and approve it themselves. That
   still involves two accounts (author and reviewer) and matches today's
@@ -150,19 +183,13 @@ history would have changed.
   from "admins can" to "nobody can". Nine merges last year were of this
   kind, all small maintainer PRs. This is the behaviour the issue asks for.
 
-## Rollout
+### Rollout
 
-The org is on the Enterprise plan, so rulesets support `evaluate` mode and
-rule insights.
-
-1. Import `main-proposed.json` with `enforcement` set to `evaluate` and
-   leave it for a week or two. Settings > Rules > Insights then lists every
-   push and merge the ruleset would have blocked, without blocking anything.
-2. Review the insights. If the only entries are the expected ones (merges
-   with no approval, direct pushes), switch the ruleset to `active`.
-3. Delete classic rule 925128 so there is one source of truth.
-4. `gh-pages` can keep its classic rule or move to `gh-pages-classic.json`;
-   the two are equivalent.
+Done. The ruleset ran in `evaluate` mode from 2026-11-02 to 2026-11-24. Rule
+insights for that period show 28 merges into `main`, of which the ruleset
+would have blocked one: #2642, whose approvals had been dismissed by a later
+push and which was merged with none. It was switched to `active` on
+2026-11-24 with the agreement of the maintainers in #2662.
 
 To re-run the approval count above for a later period, list merged PRs with
 their reviews through GraphQL and count, per PR, the reviewers other than

@@ -4,7 +4,9 @@
   "enforcement": "active",
   "conditions": {
     "ref_name": {
-      "include": ["refs/heads/gh-pages"],
+      "include": [
+        "refs/heads/gh-pages"
+      ],
       "exclude": []
     }
   },
