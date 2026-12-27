@@ -75,7 +75,7 @@ extern "C"
   void sha2_512_update(sha2_512_t *sha, const uint8_t *m, size_t m_sz);
 #define sha2_384_update(sha, m, m_sz) sha2_512_update(sha, m, m_sz)
 
-  /* shaNNN_final(var, h): Finalize hash to "h", and clear the state. */
+  /* shaNNN_final(var, h): Finalize hash to "h", and zeroize the state. */
   void sha2_256_final_len(sha2_256_t *sha, uint8_t *h, size_t hlen);
 #define sha2_256_final(sha, h) sha2_256_final_len(sha, h, 32)
 #define sha2_224_final(sha, h) sha2_256_final_len(sha, h, 28)

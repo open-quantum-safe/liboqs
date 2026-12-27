@@ -9,6 +9,7 @@
 #include "sha3_api.h"
 #include "slh_dsa.h"
 #include "slh_var.h"
+#include "slh_sys.h"
 
 #include <stdio.h>
 
@@ -161,15 +162,21 @@ size_t hash_slh_sign(uint8_t *sig, const uint8_t *m, size_t m_sz,
                      const slh_param_t *prm)
 {
   uint8_t mp[SLH_PREHASH_MAX_MP];
-  size_t mp_sz;
+  size_t mp_sz, sig_sz;
 
   mp_sz = hash_slh_dsa_pad(mp, m, m_sz, ctx, ctx_sz, ph);
   if (mp_sz == 0)
   {
+    /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+    slh_zeroize(mp, sizeof(mp));
     return 0;
   }
 
-  return slh_sign_internal(sig, mp, mp_sz, sk, addrnd, prm);
+  sig_sz = slh_sign_internal(sig, mp, mp_sz, sk, addrnd, prm);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(mp, sizeof(mp));
+  return sig_sz;
 }
 
 /* === Verifies a pre-hash SLH-DSA signature. */
@@ -181,12 +188,19 @@ int hash_slh_verify(const uint8_t *m, size_t m_sz, const uint8_t *sig,
 {
   uint8_t mp[SLH_PREHASH_MAX_MP];
   size_t mp_sz;
+  int ret;
 
   mp_sz = hash_slh_dsa_pad(mp, m, m_sz, ctx, ctx_sz, ph);
   if (mp_sz == 0)
   {
+    /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+    slh_zeroize(mp, sizeof(mp));
     return 0; /* false */
   }
 
-  return slh_verify_internal(mp, mp_sz, sig, sig_sz, pk, prm);
+  ret = slh_verify_internal(mp, mp_sz, sig, sig_sz, pk, prm);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(mp, sizeof(mp));
+  return ret;
 }

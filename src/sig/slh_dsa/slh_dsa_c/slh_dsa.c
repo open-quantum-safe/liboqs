@@ -116,6 +116,9 @@ static void wots_csum(uint32_t *vm, const uint8_t *m, const slh_param_t *prm)
   slh_tobyte(buf, csum, t);
 
   base_2b(&vm[len1], buf, prm->lg_w, len2);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(buf, sizeof(buf));
 }
 
 static size_t wots_sign(slh_var_t *var, uint8_t *sig, const uint8_t *m)
@@ -134,6 +137,9 @@ static size_t wots_sign(slh_var_t *var, uint8_t *sig, const uint8_t *m)
     prm->wots_chain(var, sig, vm[i]);
     sig += n;
   }
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(vm, sizeof(vm));
   return n * len;
 }
 
@@ -164,6 +170,10 @@ static void wots_pk_from_sig(slh_var_t *var, uint8_t *pk, const uint8_t *sig,
 
   adrs_set_type_and_clear_not_kp(var, ADRS_WOTS_PK);
   prm->h_t(var, pk, tmp, tmp_sz);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(vm, sizeof(vm));
+  slh_zeroize(tmp, sizeof(tmp));
 }
 
 /* === Compute the root of a Merkle subtree of WOTS+ public keys. */
@@ -213,6 +223,10 @@ static void xmss_node(slh_var_t *var, uint8_t *node, uint32_t i, uint32_t z)
     }
     i++; /* advance index */
   }
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(h, sizeof(h));
+  slh_zeroize(tmp, sizeof(tmp));
 }
 
 /* === Generate an XMSS signature. */
@@ -330,6 +344,7 @@ static int ht_verify(slh_var_t *var, const uint8_t *m, const uint8_t *sig_ht,
   uint32_t j;
   uint8_t node[SLH_MAX_N] = {0};
   size_t st_sz;
+  int ret;
 
   adrs_zero(var);
   adrs_set_tree_address(var, i_tree);
@@ -348,7 +363,11 @@ static int ht_verify(slh_var_t *var, const uint8_t *m, const uint8_t *sig_ht,
     xmss_pk_from_sig(var, node, i_leaf, sig_ht, node);
   }
 
-  return memcmp(node, var->pk_root, prm->n) == 0;
+  ret = memcmp(node, var->pk_root, prm->n) == 0;
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(node, sizeof(node));
+  return ret;
 }
 
 /* === Generate a FORS private-key value. */
@@ -387,6 +406,9 @@ static void fors_node(slh_var_t *var, uint8_t *node, uint32_t i, uint32_t z)
     }
     i++; /* advance index */
   }
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(h, sizeof(h));
 }
 
 /* === Generates a FORS signature. */
@@ -415,6 +437,9 @@ static size_t fors_sign(slh_var_t *var, uint8_t *sf, const uint8_t *md)
       sf += n;
     }
   }
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(vi, sizeof(vi));
   return n * prm->k * (1 + prm->a);
 }
 
@@ -464,6 +489,10 @@ static void fors_pk_from_sig(slh_var_t *var, uint8_t *pk, const uint8_t *sf,
 
   adrs_set_type_and_clear_not_kp(var, ADRS_FORS_ROOTS);
   prm->h_t(var, pk, root, prm->k * n);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(vi, sizeof(vi));
+  slh_zeroize(root, sizeof(root));
 }
 
 /* === Public API */
@@ -503,6 +532,8 @@ int slh_keygen_internal(uint8_t *sk, uint8_t *pk, const uint8_t *sk_seed,
 
   memcpy(sk + 3 * n, pk + n, n); /* PK.root in sk */
 
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&var, sizeof(var));
   return 0;
 }
 
@@ -520,7 +551,7 @@ int slh_keygen(uint8_t *sk, uint8_t *pk, int (*rbg)(uint8_t *x, size_t xlen),
   if (rbg(sk, 3 * n) != 0)
   {
     /* Zeroize sk */
-    memset(sk, 0x00, 4 * n);
+    slh_zeroize(sk, 4 * n);
     return -1;
   }
   memcpy(pk, sk + 2 * n, n);        /* PK.seed */
@@ -537,6 +568,10 @@ int slh_keygen(uint8_t *sk, uint8_t *pk, int (*rbg)(uint8_t *x, size_t xlen),
   /* fill pk_root */
   memcpy(sk + 3 * n, pk_root, n);
   memcpy(pk + n, pk_root, n);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&var, sizeof(var));
+  slh_zeroize(pk_root, sizeof(pk_root));
   return 0;
 }
 
@@ -598,6 +633,8 @@ static size_t slh_sign_digest(slh_var_t *var, uint8_t *sig,
   sig += sig_sz;
   sig_sz += ht_sign(var, sig, pk_fors, i_tree, i_leaf);
 
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(pk_fors, sizeof(pk_fors));
   return sig_sz;
 }
 
@@ -642,6 +679,9 @@ OQS_API size_t slh_sign_internal(uint8_t *sig, const uint8_t *m, size_t m_sz,
   /* create FORS and HT signature parts */
   sig_sz += slh_sign_digest(&var, sig + sig_sz, digest);
 
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&var, sizeof(var));
+  slh_zeroize(digest, sizeof(digest));
   return sig_sz;
 }
 
@@ -691,6 +731,9 @@ size_t slh_sign(uint8_t *sig, const uint8_t *m, size_t m_sz, const uint8_t *ctx,
   /* create FORS and HT signature parts */
   sig_sz += slh_sign_digest(&var, sig + sig_sz, digest);
 
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&var, sizeof(var));
+  slh_zeroize(digest, sizeof(digest));
   return sig_sz;
 }
 
@@ -708,6 +751,7 @@ static int slh_verify_digest(slh_var_t *var, const uint8_t *digest,
   const uint8_t *md = digest;
   uint64_t i_tree = 0;
   uint32_t i_leaf = 0;
+  int ret;
 
   sig_fors = sig + prm->n;
   sig_ht = sig + ((1 + prm->k * (1 + prm->a)) * prm->n);
@@ -727,7 +771,11 @@ static int slh_verify_digest(slh_var_t *var, const uint8_t *digest,
 
   fors_pk_from_sig(var, pk_fors, sig_fors, md);
 
-  return ht_verify(var, pk_fors, sig_ht, i_tree, i_leaf);
+  ret = ht_verify(var, pk_fors, sig_ht, i_tree, i_leaf);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(pk_fors, sizeof(pk_fors));
+  return ret;
 }
 
 /* Algorithm 20: slh_verify_internal(M, SIG, PK) */
@@ -738,6 +786,7 @@ OQS_API int slh_verify_internal(const uint8_t *m, size_t m_sz, const uint8_t *si
 {
   slh_var_t var;
   uint8_t digest[SLH_MAX_M];
+  int ret;
 
   if (sig_sz != slh_sig_sz(prm))
   {
@@ -747,7 +796,12 @@ OQS_API int slh_verify_internal(const uint8_t *m, size_t m_sz, const uint8_t *si
   prm->mk_var(&var, pk, NULL, prm);
   prm->h_msg(&var, digest, sig, m, m_sz, NULL, SLH_CTX_SZ_NO_CONTEXT);
 
-  return slh_verify_digest(&var, digest, sig, sig_sz, prm);
+  ret = slh_verify_digest(&var, digest, sig, sig_sz, prm);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&var, sizeof(var));
+  slh_zeroize(digest, sizeof(digest));
+  return ret;
 }
 
 /* === Verifies a pure SLH-DSA signature. */
@@ -759,6 +813,7 @@ int slh_verify(const uint8_t *m, size_t m_sz, const uint8_t *sig, size_t sig_sz,
 {
   slh_var_t var;
   uint8_t digest[SLH_MAX_M];
+  int ret;
 
   if (ctx_sz > 255)
   {
@@ -774,5 +829,10 @@ int slh_verify(const uint8_t *m, size_t m_sz, const uint8_t *sig, size_t sig_sz,
   prm->mk_var(&var, pk, NULL, prm);
   prm->h_msg(&var, digest, sig, m, m_sz, ctx, ctx_sz);
 
-  return slh_verify_digest(&var, digest, sig, sig_sz, prm);
+  ret = slh_verify_digest(&var, digest, sig, sig_sz, prm);
+
+  /* FIPS 205, Section 3.1: Destruction of sensitive data. */
+  slh_zeroize(&var, sizeof(var));
+  slh_zeroize(digest, sizeof(digest));
+  return ret;
 }

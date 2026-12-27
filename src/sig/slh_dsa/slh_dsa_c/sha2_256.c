@@ -258,6 +258,9 @@ void sha2_256_final_len(sha2_256_t *sha, uint8_t *h, size_t h_sz)
   sha2_256_compress(sha->s);
 
   memcpy(h, sha->s, h_sz);
+
+  /* clear the state */
+  slh_zeroize(sha, sizeof(*sha));
 }
 
 /* SHA-224/256 public single-call interfaces */

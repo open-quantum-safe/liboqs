@@ -8,6 +8,7 @@
 #include <string.h>
 #include "sha3_api.h"
 #include "cbmc.h"
+#include "slh_sys.h"
 
 /* These functions have not been optimized for performance. */
 /* initialize the context for SHA3 */
@@ -58,6 +59,9 @@ void sha3_final(sha3_var_t *c, uint8_t *md)
   keccak_f1600(c->st.d);
 
   keccak_f1600_extract_bytes(c->st.d, md, 0, c->md_sz);
+
+  /* clear the state */
+  slh_zeroize(c, sizeof(*c));
 }
 
 /* compute a SHA-3 hash "md" of "md_sz" bytes from data in "in" */
@@ -117,4 +121,7 @@ void shake(uint8_t *md, size_t md_sz, const void *in, size_t in_sz, size_t r_sz)
   sha3_init(&sha3, r_sz);
   sha3_update(&sha3, in, in_sz);
   shake_out(&sha3, md, md_sz);
+
+  /* clear the state */
+  slh_zeroize(&sha3, sizeof(sha3));
 }
