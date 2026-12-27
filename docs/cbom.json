@@ -2,23 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:ab62e6b6-d03c-41e4-97c2-7e16b4d93dc5",
+  "serialNumber": "urn:uuid:60cab0ba-f817-4b4d-a436-4e94c8ebd2bf",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-17T15:24:52.029483+00:00",
+    "timestamp": "2026-12-27T11:10:36.748766+00:00",
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@17b19c31a8ead6ce3ef53e009a12ca04ff229887",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@dc932d82af6e314c5562eeb101be27668ab0d89e",
       "name": "liboqs",
-      "version": "17b19c31a8ead6ce3ef53e009a12ca04ff229887"
+      "version": "dc932d82af6e314c5562eeb101be27668ab0d89e"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/open-quantum-safe/liboqs@17b19c31a8ead6ce3ef53e009a12ca04ff229887",
+      "bom-ref": "pkg:github/open-quantum-safe/liboqs@dc932d82af6e314c5562eeb101be27668ab0d89e",
       "name": "liboqs",
-      "version": "17b19c31a8ead6ce3ef53e009a12ca04ff229887"
+      "version": "dc932d82af6e314c5562eeb101be27668ab0d89e"
     },
     {
       "type": "cryptographic-asset",
@@ -11459,8 +11459,8 @@
       "bom-ref": "upstream:snova:primary-upstream",
       "name": "S",
       "group": "PQCLAB-SNOVA",
-      "version": "9b29c1e332cbd85757c8d6362a57b9a8c8298a38",
-      "purl": "pkg:github/PQCLAB-SNOVA/S@9b29c1e332cbd85757c8d6362a57b9a8c8298a38",
+      "version": "bd27346ce882a256f2b88684cdd282457639836d",
+      "purl": "pkg:github/PQCLAB-SNOVA/S@bd27346ce882a256f2b88684cdd282457639836d",
       "licenses": [
         {
           "expression": "MIT"
@@ -11473,10 +11473,9 @@
         },
         {
           "type": "source-distribution",
-          "url": "https://github.com/PQCLAB-SNOVA/S/commit/9b29c1e332cbd85757c8d6362a57b9a8c8298a38"
+          "url": "https://github.com/PQCLAB-SNOVA/S/commit/bd27346ce882a256f2b88684cdd282457639836d"
         }
-      ],
-      "description": "Imported into liboqs with copy_from_upstream patches"
+      ]
     },
     {
       "type": "library",
@@ -11530,7 +11529,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-quantum-safe/liboqs@17b19c31a8ead6ce3ef53e009a12ca04ff229887",
+      "ref": "pkg:github/open-quantum-safe/liboqs@dc932d82af6e314c5562eeb101be27668ab0d89e",
       "dependsOn": [
         "upstream:bike:primary-upstream",
         "upstream:classic_mceliece:primary-upstream",

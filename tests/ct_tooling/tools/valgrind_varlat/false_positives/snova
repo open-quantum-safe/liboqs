@@ -1,93 +1,87 @@
 # Valgrind suppression file for SNOVA
+#
+# Usage: make clean ct_valgrind OPT=AVX2
+
+# The * is needed for clang, which stores the source file names with a path
 
 # q=16
 
 {
-   Rejection sampling when no valid solution was found, no GFNI
+   Rejection sampling of vinegar variables
    Memcheck:Cond
-   src:snova_opt_16.c:1290
-}
-
-{
-   Rejection sampling when no valid solution was found, no GFNI
-   Memcheck:Cond
-   src:snova_opt_16.c:1322
-}
-
-# q=16, l=2
-
-{
-   Rejection sampling when no valid solution was found
-   Memcheck:Cond
-   src:snova_opt_16_2.c:1373
-}
-
-{
-   Rejection sampling when no valid solution was found
-   Memcheck:Cond
-   src:snova_opt_16_2.c:1405
+   src:*snova_opt.c:1223
 }
 
 # q=16, AVX2
 
 {
-   Rejection sampling when no valid solution was found, no GFNI
+   Rejection sampling of vinegar variables
    Memcheck:Cond
-   src:snova_avx2_16.c:6731
+   src:*snova_avx2.c:1912
 }
 
+# q=16, NEON
+
 {
-   Rejection sampling when no valid solution was found, no GFNI
+   Rejection sampling of vinegar variables
    Memcheck:Cond
-   src:snova_avx2_16.c:6787
+   src:*snova_neon.c:1870
 }
 
+# q=16, GFNI
+# GFNI is not (yet) supported by Valgrind
+
 {
-   Obscure error message on a fixed for loop
+   Rejection sampling of vinegar variables
    Memcheck:Cond
-   src:snova_avx2_16.c:4099
-}
-
-{
-   Lookup depending on public data
-   Memcheck:Value8
-   src:snova_avx2_16.c:3947
-}
-
-{
-   Lookup depending on public data
-   Memcheck:Value8
-   src:snova_avx2_16.c:3963
-}
-
-{
-   Lookup, always only depending on public data
-   Memcheck:Value8
-   fun:rct_vtl128
-}
-
-{
-   Lookup depending on public data
-   Memcheck:Value8
-   src:snova_avx2_16.c:4899
-}
-
-{
-   Lookup, always only depending on public data
-   Memcheck:Value8
-   fun:rct_sj_bc128_pub
-}
-
-{
-   Lookup, always only depending on public data
-   Memcheck:Value8
-   fun:rct_sj_bc256_pub
+   src:*snova_gfni.c:1707
 }
 
 # q=16, memopt
 
 {
-   Rejection sampling when no valid solution was found
+   Rejection sampling of vinegar variables
    Memcheck:Cond
-   src:snova_memopt_16.c:840
+   src:*snova_memopt.c:1210
+}
+
+# Lookups with an index from the public matrix. The liboqs tests mark all random bytes as secret, including the public seed.
+# These only suppress the use of an address, so branches in these functions are still reported.
+
+# opt
+
+{
+   Lookup only depending on public data
+   Memcheck:Value8
+   fun:lookup_row
+}
+
+# memopt
+
+{
+   Lookup only depending on public data
+   Memcheck:Value8
+   fun:mul_right
+}
+
+{
+   Lookup only depending on public data
+   Memcheck:Value8
+   fun:mul_left_block
+}
+
+# add_product is also used with secrets, but these are not used for lookups
+{
+   Lookup only depending on public data
+   Memcheck:Value8
+   fun:add_product
+   fun:mul_left_block
+}
+
+# Wrapper
+
+{
+   Condition depends on the sign return value
+   Memcheck:Cond
+   src:*snova_oqs.c:65
 }
