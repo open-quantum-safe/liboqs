@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: MIT
 
+#include "../avx512vl_namespace.h"
+
 # Define arg registers
 .equ arg1, %rdi
 .equ arg2, %rsi
