@@ -34,6 +34,7 @@ TESTS_DIR = Path(__file__).resolve().parent
 SUITES = {
     # source-code and repository-consistency checks. No build required
     "basic": [
+        "test_copy_from_upstream.py",
         "test_code_conventions.py",
         "test_cmake_option_coverage.py",
         "test_kats_json.py",
