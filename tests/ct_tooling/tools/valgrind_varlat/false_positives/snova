@@ -9,7 +9,7 @@
 {
    Rejection sampling of vinegar variables
    Memcheck:Cond
-   src:*snova_opt.c:1223
+   src:*snova_opt.c:1211
 }
 
 # q=16, AVX2

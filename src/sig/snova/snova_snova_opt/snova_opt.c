@@ -59,19 +59,7 @@ static uint8_t fixedq12[SNOVA_o * SNOVA_alpha * SNOVA_l2];
  */
 
 static inline void convert_bytes_to_GF(uint8_t *gf_array, const uint8_t *byte_array, size_t num) {
-	const size_t num_words = num / 8;
-
-	// Eight elements at a time. Little-endian only
-	for (size_t idx = 0; idx < num_words; idx++) {
-		uint32_t bytes;
-		memcpy(&bytes, &byte_array[4 * idx], sizeof(bytes));
-		uint64_t val = bytes;
-		val = (val | (val << 16)) & 0x0000ffff0000ffffull;
-		val = (val | (val << 8)) & 0x00ff00ff00ff00ffull;
-		val = (val | (val << 4)) & 0x0f0f0f0f0f0f0f0full;
-		memcpy(&gf_array[8 * idx], &val, sizeof(val));
-	}
-	for (size_t idx = 4 * num_words; idx < 4 * num_words + (num % 8) / 2; idx++) {
+	for (size_t idx = 0; idx < num / 2; idx++) {
 		gf_array[2 * idx] = byte_array[idx] & 0xf;
 		gf_array[2 * idx + 1] = byte_array[idx] >> 4;
 	}
