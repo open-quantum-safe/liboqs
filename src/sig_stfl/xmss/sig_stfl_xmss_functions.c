@@ -30,6 +30,7 @@ OQS_API OQS_STATUS OQS_SIG_STFL_alg_xmss_sign(uint8_t *signature, size_t *signat
 	if (signature == NULL || signature_len == NULL || message == NULL || secret_key == NULL || secret_key->secret_key_data == NULL) {
 		return OQS_ERROR;
 	}
+	*signature_len = 0;
 
 	/* Don't even attempt signing without a way to safe the updated private key */
 	if (secret_key->secure_store_scrt_key == NULL) {
@@ -45,7 +46,6 @@ OQS_API OQS_STATUS OQS_SIG_STFL_alg_xmss_sign(uint8_t *signature, size_t *signat
 		status = OQS_ERROR;
 		goto err;
 	}
-	*signature_len = (size_t)sig_length;
 	/*
 	 * serialize and securely store the updated private key
 	 * regardless, delete signature and the serialized key other wise
@@ -63,7 +63,14 @@ OQS_API OQS_STATUS OQS_SIG_STFL_alg_xmss_sign(uint8_t *signature, size_t *signat
 err:
 	/* Unlock the key if possible */
 	if (OQS_SECRET_KEY_XMSS_release_lock(secret_key) != OQS_SUCCESS) {
-		return OQS_ERROR;
+		status = OQS_ERROR;
+	}
+
+	if (status == OQS_SUCCESS) {
+		*signature_len = (size_t)sig_length;
+	} else {
+		/* The updated key may not have been stored, so don't release the signature */
+		OQS_MEM_cleanse(signature, (size_t)sig_length);
 	}
 
 	return status;

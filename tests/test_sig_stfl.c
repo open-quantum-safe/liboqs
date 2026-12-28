@@ -152,6 +152,11 @@ static OQS_STATUS save_secret_key(uint8_t *key_buf, size_t buf_len, void *contex
 	return OQS_ERROR;
 }
 
+/* Store callback that always reports an error. */
+static OQS_STATUS fail_to_store_secret_key(UNUSED uint8_t *key_buf, UNUSED size_t buf_len, UNUSED void *context) {
+	return OQS_ERROR;
+}
+
 #if OQS_USE_PTHREADS
 
 static OQS_SIG_STFL_SECRET_KEY *lock_test_sk = NULL;
@@ -784,6 +789,24 @@ static OQS_STATUS sig_stfl_test_correctness(const char *method_name, const char 
 	OQS_TEST_CT_DECLASSIFY(&rc, sizeof(rc));
 	if (rc != OQS_SUCCESS) {
 		goto err;
+	}
+
+	/* If the updated key cannot be stored, signing must fail without returning a signature. */
+	OQS_SIG_STFL_SECRET_KEY_SET_store_cb(secret_key, fail_to_store_secret_key, NULL);
+	memset(signature, 0xA5, sig->length_signature);
+	signature_len = sig->length_signature;
+	rc = OQS_SIG_STFL_sign(sig, signature, &signature_len, message, message_len, secret_key);
+	OQS_TEST_CT_DECLASSIFY(&rc, sizeof(rc));
+	OQS_TEST_CT_DECLASSIFY(signature, sig->length_signature);
+	if (rc == OQS_SUCCESS || signature_len != 0) {
+		fprintf(stderr, "ERROR: OQS_SIG_STFL_sign returned a signature although the key was not stored\n");
+		goto err;
+	}
+	for (size_t i = 0; i < sig->length_signature; i++) {
+		if (signature[i] != 0) {
+			fprintf(stderr, "ERROR: OQS_SIG_STFL_sign left signature data behind although the key was not stored\n");
+			goto err;
+		}
 	}
 
 #ifndef OQS_ENABLE_TEST_CONSTANT_TIME
