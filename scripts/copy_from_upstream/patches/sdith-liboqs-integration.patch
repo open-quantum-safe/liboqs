@@ -4536,3 +4536,78 @@ index 867e83c..1f8c690 100644
      REQUIRE_DRAMATICALLY(memcmp(verif_hash_piop, hash_piop, 2 * par.lambda_bytes) == 0, "bug!!");
  
      const double vt200 = get_time();
+diff --git a/src/matrix_vector_products_f2_avx2.c b/src/matrix_vector_products_f2_avx2.c
+--- a/src/matrix_vector_products_f2_avx2.c
++++ b/src/matrix_vector_products_f2_avx2.c
+@@ -142,8 +142,9 @@ EXPORT void matrix_vector_product_f2_avx2(
+             const uint8_t* A_ptr = a + (bitpos >> 3);
+             const uint8_t* B_ptr = b + (used_bits >> 3) + (c << 3);
+ 
+-            uint64_t A_val = *(const uint64_t*)A_ptr;
+-            uint64_t B_val = *(const uint64_t*)B_ptr;
++            uint64_t A_val, B_val;
++            memcpy(&A_val, A_ptr, sizeof(A_val));
++            memcpy(&B_val, B_ptr, sizeof(B_val));
+             accum ^= (A_val & B_val);
+         }
+ 
+@@ -156,8 +157,9 @@ EXPORT void matrix_vector_product_f2_avx2(
+             const uint8_t* A_ptr = a + (bitpos >> 3);
+             const uint8_t* B_ptr = b + (used_bits >> 3) + (c << 2);
+ 
+-            uint32_t A_val = *(const uint32_t*)A_ptr;
+-            uint32_t B_val = *(const uint32_t*)B_ptr;
++            uint32_t A_val, B_val;
++            memcpy(&A_val, A_ptr, sizeof(A_val));
++            memcpy(&B_val, B_ptr, sizeof(B_val));
+             uint32_t and_val = A_val & B_val;
+             accum ^= (uint64_t)and_val;
+         }
+diff --git a/src/ggm.c b/src/ggm.c
+index 3d8b305..f068e18 100644
+--- a/src/ggm.c
++++ b/src/ggm.c
+@@ -2,6 +2,7 @@
+ 
+ #include <math.h>
+ #include <memory.h>
++#include <string.h>
+ 
+ #include "sdith_prng.h"
+ #include "vole_private.h"
+@@ -119,22 +120,28 @@ SDITH_ALWAYS_INLINE uint32_t extract_kappabit_uint_inline(uint64_t kappa, uint64
+   const uint64_t kappa_mask = (UINT64_C(1) << kappa) - 1;
+   uint64_t limb_pos = bitpos >> 6;
+   uint64_t limb_rem = bitpos & UINT64_C(63);
++  uint64_t limb0, limb1;
++  memcpy(&limb0, (const uint8_t*)data + limb_pos * sizeof(uint64_t), sizeof(limb0));
+   if (limb_rem + kappa <= 64) {
+-    return (data[limb_pos] >> limb_rem) & kappa_mask;
++    return (limb0 >> limb_rem) & kappa_mask;
+   } else {
+-    return ((data[limb_pos] >> limb_rem) | (data[limb_pos + 1] << (64 - limb_rem))) & kappa_mask;
++    memcpy(&limb1, (const uint8_t*)data + (limb_pos + 1) * sizeof(uint64_t), sizeof(limb1));
++    return ((limb0 >> limb_rem) | (limb1 << (64 - limb_rem))) & kappa_mask;
+   }
+ }
+ SDITH_ALWAYS_INLINE void xorto_kappabit_uint_inline(uint64_t kappa, uint64_t bitpos, uint64_t* data, uint64_t value) {
+   const uint64_t kappa_mask = (UINT64_C(1) << kappa) - 1;
+   uint64_t limb_pos = bitpos >> 6;
+   uint64_t limb_rem = bitpos & UINT64_C(63);
++  uint64_t limb0, limb1;
+   value &= kappa_mask;
+-  if (limb_rem + kappa <= 64) {
+-    data[limb_pos] ^= value << limb_rem;
+-  } else {
+-    data[limb_pos] ^= value << limb_rem;
+-    data[limb_pos + 1] ^= value >> (64 - limb_rem);
++  memcpy(&limb0, (uint8_t*)data + limb_pos * sizeof(uint64_t), sizeof(limb0));
++  limb0 ^= value << limb_rem;
++  memcpy((uint8_t*)data + limb_pos * sizeof(uint64_t), &limb0, sizeof(limb0));
++  if (limb_rem + kappa > 64) {
++    memcpy(&limb1, (uint8_t*)data + (limb_pos + 1) * sizeof(uint64_t), sizeof(limb1));
++    limb1 ^= value >> (64 - limb_rem);
++    memcpy((uint8_t*)data + (limb_pos + 1) * sizeof(uint64_t), &limb1, sizeof(limb1));
+   }
+ }
+ 

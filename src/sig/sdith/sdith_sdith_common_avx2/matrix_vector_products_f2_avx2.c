@@ -142,8 +142,9 @@ EXPORT void matrix_vector_product_f2_avx2(
             const uint8_t* A_ptr = a + (bitpos >> 3);
             const uint8_t* B_ptr = b + (used_bits >> 3) + (c << 3);
 
-            uint64_t A_val = *(const uint64_t*)A_ptr;
-            uint64_t B_val = *(const uint64_t*)B_ptr;
+            uint64_t A_val, B_val;
+            memcpy(&A_val, A_ptr, sizeof(A_val));
+            memcpy(&B_val, B_ptr, sizeof(B_val));
             accum ^= (A_val & B_val);
         }
 
@@ -156,8 +157,9 @@ EXPORT void matrix_vector_product_f2_avx2(
             const uint8_t* A_ptr = a + (bitpos >> 3);
             const uint8_t* B_ptr = b + (used_bits >> 3) + (c << 2);
 
-            uint32_t A_val = *(const uint32_t*)A_ptr;
-            uint32_t B_val = *(const uint32_t*)B_ptr;
+            uint32_t A_val, B_val;
+            memcpy(&A_val, A_ptr, sizeof(A_val));
+            memcpy(&B_val, B_ptr, sizeof(B_val));
             uint32_t and_val = A_val & B_val;
             accum ^= (uint64_t)and_val;
         }

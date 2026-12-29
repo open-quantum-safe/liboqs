@@ -2,6 +2,7 @@
 
 #include <math.h>
 #include <memory.h>
+#include <string.h>
 
 #include "sdith_prng.h"
 #include "vole_private.h"
@@ -119,22 +120,28 @@ SDITH_ALWAYS_INLINE uint32_t extract_kappabit_uint_inline(uint64_t kappa, uint64
   const uint64_t kappa_mask = (UINT64_C(1) << kappa) - 1;
   uint64_t limb_pos = bitpos >> 6;
   uint64_t limb_rem = bitpos & UINT64_C(63);
+  uint64_t limb0, limb1;
+  memcpy(&limb0, (const uint8_t*)data + limb_pos * sizeof(uint64_t), sizeof(limb0));
   if (limb_rem + kappa <= 64) {
-    return (data[limb_pos] >> limb_rem) & kappa_mask;
+    return (limb0 >> limb_rem) & kappa_mask;
   } else {
-    return ((data[limb_pos] >> limb_rem) | (data[limb_pos + 1] << (64 - limb_rem))) & kappa_mask;
+    memcpy(&limb1, (const uint8_t*)data + (limb_pos + 1) * sizeof(uint64_t), sizeof(limb1));
+    return ((limb0 >> limb_rem) | (limb1 << (64 - limb_rem))) & kappa_mask;
   }
 }
 SDITH_ALWAYS_INLINE void xorto_kappabit_uint_inline(uint64_t kappa, uint64_t bitpos, uint64_t* data, uint64_t value) {
   const uint64_t kappa_mask = (UINT64_C(1) << kappa) - 1;
   uint64_t limb_pos = bitpos >> 6;
   uint64_t limb_rem = bitpos & UINT64_C(63);
+  uint64_t limb0, limb1;
   value &= kappa_mask;
-  if (limb_rem + kappa <= 64) {
-    data[limb_pos] ^= value << limb_rem;
-  } else {
-    data[limb_pos] ^= value << limb_rem;
-    data[limb_pos + 1] ^= value >> (64 - limb_rem);
+  memcpy(&limb0, (uint8_t*)data + limb_pos * sizeof(uint64_t), sizeof(limb0));
+  limb0 ^= value << limb_rem;
+  memcpy((uint8_t*)data + limb_pos * sizeof(uint64_t), &limb0, sizeof(limb0));
+  if (limb_rem + kappa > 64) {
+    memcpy(&limb1, (uint8_t*)data + (limb_pos + 1) * sizeof(uint64_t), sizeof(limb1));
+    limb1 ^= value >> (64 - limb_rem);
+    memcpy((uint8_t*)data + (limb_pos + 1) * sizeof(uint64_t), &limb1, sizeof(limb1));
   }
 }
 
