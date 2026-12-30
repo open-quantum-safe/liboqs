@@ -73,19 +73,23 @@ OQS_STATUS OQS_SECRET_KEY_XMSS_serialize_key(uint8_t **sk_buf_ptr, size_t *sk_le
 
 	uint8_t *sk_buf = OQS_MEM_malloc(sk->length_secret_key * sizeof(uint8_t));
 	if (sk_buf == NULL) {
+		/* Do not leave the key locked on the error path */
+		OQS_SECRET_KEY_XMSS_release_lock(sk);
 		return OQS_ERROR;
 	}
 
 	// Simply copy byte string of secret_key_data
 	memcpy(sk_buf, sk->secret_key_data, sk->length_secret_key);
 
-	*sk_buf_ptr = sk_buf;
-	*sk_len = sk->length_secret_key;
-
 	/* Unlock the key if possible */
 	if (OQS_SECRET_KEY_XMSS_release_lock(sk) != OQS_SUCCESS) {
+		/* Do not hand out a copy of the secret key together with an error */
+		OQS_MEM_secure_free(sk_buf, sk->length_secret_key);
 		return OQS_ERROR;
 	}
+
+	*sk_buf_ptr = sk_buf;
+	*sk_len = sk->length_secret_key;
 
 	return OQS_SUCCESS;
 }
