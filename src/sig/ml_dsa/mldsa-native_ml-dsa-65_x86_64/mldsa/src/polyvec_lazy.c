@@ -61,6 +61,13 @@ MLD_INTERNAL_API
 void mld_polyvec_matrix_expand_eager(mld_polymat_eager *mat,
                                      const uint8_t rho[MLDSA_SEEDBYTES])
 {
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_dsa_matrix(mat, rho);
+    return;
+  }
+#endif
   unsigned int i, j;
   MLD_ALIGN uint8_t seed_ext[4][MLD_ALIGN_UP(MLDSA_SEEDBYTES + 2)];
 

@@ -34,6 +34,9 @@
 #include "../../common.h"
 #include "../api.h"
 #include "src/arith_native_x86_64.h"
+#if defined(OQS_PQC_AVX512)
+#include "pqc_avx512.h"
+#endif
 
 static MLD_INLINE void mld_poly_permute_bitrev_to_custom(int32_t data[MLDSA_N])
 {
@@ -51,6 +54,13 @@ static MLD_INLINE int mld_ntt_native(int32_t data[MLDSA_N])
     return MLD_NATIVE_FUNC_FALLBACK;
   }
 
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_dsa_ntt(data);
+    return MLD_NATIVE_FUNC_SUCCESS;
+  }
+#endif
   mld_ntt_avx2_asm(data, mld_qdata);
   return MLD_NATIVE_FUNC_SUCCESS;
 }
@@ -251,6 +261,13 @@ static MLD_INLINE int mld_polyz_unpack_19_native(int32_t *r, const uint8_t *a)
   {
     return MLD_NATIVE_FUNC_FALLBACK;
   }
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_dsa_unpack_z(r, a);
+    return MLD_NATIVE_FUNC_SUCCESS;
+  }
+#endif
   mld_polyz_unpack_19_avx2_asm(r, a);
   return MLD_NATIVE_FUNC_SUCCESS;
 }

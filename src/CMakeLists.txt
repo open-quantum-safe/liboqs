@@ -124,6 +124,17 @@ add_library(oqs kem/kem.c
 # Internal library to be used only by test programs
 add_library(oqs-internal STATIC ${INTERNAL_OBJS})
 
+if(OQS_PQC_AVX512)
+    add_subdirectory(pqc_avx512)
+    if(BUILD_SHARED_LIBS AND NOT OQS_BUILD_ONLY_LIB)
+        # vectors_kem and vectors_sig call private reference functions directly.
+        set(vector_refs ${ML_KEM_OBJS} ${ML_DSA_OBJS})
+        list(FILTER vector_refs INCLUDE REGEX "_ref>")
+        target_sources(oqs-internal PRIVATE ${vector_refs} ${SLH_DSA_OBJS})
+        target_sources(internal PRIVATE common/pqclean_shims/fips202.c common/pqclean_shims/fips202x4.c)
+    endif()
+endif()
+
 if(DEFINED SANITIZER_LD_FLAGS)
     target_link_libraries(oqs PUBLIC ${SANITIZER_LD_FLAGS})
     target_link_libraries(oqs-internal PUBLIC ${SANITIZER_LD_FLAGS})

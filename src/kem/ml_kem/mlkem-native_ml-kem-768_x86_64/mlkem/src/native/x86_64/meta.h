@@ -33,6 +33,9 @@
 #include "../../common.h"
 #include "../api.h"
 #include "src/arith_native_x86_64.h"
+#if defined(OQS_PQC_AVX512)
+#include "pqc_avx512.h"
+#endif
 #include "src/compress_consts.h"
 
 static MLK_INLINE void mlk_poly_permute_bitrev_to_custom(int16_t data[MLKEM_N])
@@ -64,6 +67,13 @@ static MLK_INLINE int mlk_ntt_native(int16_t data[MLKEM_N])
     return MLK_NATIVE_FUNC_FALLBACK;
   }
 
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_kem_ntt(data);
+    return MLK_NATIVE_FUNC_SUCCESS;
+  }
+#endif
   mlk_ntt_avx2_asm(data, mlk_qdata);
   return MLK_NATIVE_FUNC_SUCCESS;
 }
@@ -179,6 +189,13 @@ static MLK_INLINE int mlk_poly_tobytes_native(uint8_t r[MLKEM_POLYBYTES],
     return MLK_NATIVE_FUNC_FALLBACK;
   }
 
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_kem_pack12(r, a);
+    return MLK_NATIVE_FUNC_SUCCESS;
+  }
+#endif
   mlk_ntttobytes_avx2_asm(r, a);
   return MLK_NATIVE_FUNC_SUCCESS;
 }
@@ -194,6 +211,13 @@ static MLK_INLINE int mlk_poly_frombytes_native(
     return MLK_NATIVE_FUNC_FALLBACK;
   }
 
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_kem_unpack12(r, a);
+    return MLK_NATIVE_FUNC_SUCCESS;
+  }
+#endif
   mlk_nttfrombytes_avx2_asm(r, a);
   return MLK_NATIVE_FUNC_SUCCESS;
 }

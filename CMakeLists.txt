@@ -336,6 +336,13 @@ configure_file(src/oqsconfig.h.cmake ${PROJECT_BINARY_DIR}/include/oqs/oqsconfig
 set(PUBLIC_HEADERS ${PUBLIC_HEADERS} ${PROJECT_BINARY_DIR}/include/oqs/oqsconfig.h)
 
 include_directories(${PROJECT_BINARY_DIR}/include)
+option(OQS_PQC_AVX512 "Enable AVX-512 for ML-KEM-768/1024 and ML-DSA-65" OFF)
+if(OQS_PQC_AVX512)
+    if(NOT ARCH_X86_64 OR NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR OQS_MEMOPT_BUILD)
+        message(FATAL_ERROR "OQS_PQC_AVX512 requires Linux x86-64 without OQS_MEMOPT_BUILD")
+    endif()
+    add_compile_options(-fcf-protection=full)
+endif()
 add_subdirectory(src)
 
 if(NOT ${OQS_BUILD_ONLY_LIB})

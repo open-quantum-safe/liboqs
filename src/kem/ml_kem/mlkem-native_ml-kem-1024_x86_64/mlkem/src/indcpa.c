@@ -241,8 +241,18 @@ void mlk_gen_matrix(mlk_polymat *a, const uint8_t seed[MLKEM_SYMBYTES],
   }
 
 #if !defined(MLK_CONFIG_SERIAL_FIPS202_ONLY)
+  i = 0;
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    for (; i + 8 <= MLKEM_K * MLKEM_K; i += 8)
+    {
+      OQS_pqc_avx512_kem_matrix8(a, seed, i, MLKEM_K, transposed);
+    }
+  }
+#endif
   /* Sample 4 matrix entries a time. */
-  for (i = 0; i < (MLKEM_K * MLKEM_K / 4) * 4; i += 4)
+  for (; i < (MLKEM_K * MLKEM_K / 4) * 4; i += 4)
   {
     for (j = 0; j < 4; j++)
     {
@@ -369,6 +379,13 @@ __contract__(
   ensures(forall(k1, 0, MLKEM_K, array_abs_bound(e->vec[k1].coeffs, 0, MLKEM_N, MLKEM_ETA1 + 1)))
 )
 {
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_kem_noise8(pv, e, NULL, seed, MLKEM_K);
+    return;
+  }
+#endif
 #if MLKEM_K == 2
   mlk_poly_getnoise_eta1_4x(&pv->vec[0], &pv->vec[1], /* Fill elements of pv */
                             &e->vec[0], &e->vec[1], /* and two elements of e */
@@ -421,6 +438,18 @@ __contract__(
   ensures(array_abs_bound(epp->coeffs, 0, MLKEM_N, MLKEM_ETA2 + 1))
 )
 {
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+#if MLKEM_K == 3
+    OQS_pqc_avx512_kem_noise8(sp, ep, epp, coins, MLKEM_K);
+#else
+    OQS_pqc_avx512_kem_noise8(sp, ep, NULL, coins, MLKEM_K);
+    mlk_poly_getnoise_eta2(epp, coins, 8);
+#endif
+    return;
+  }
+#endif
 #if MLKEM_K == 2
   mlk_poly_getnoise_eta1122_4x(&sp->vec[0], &sp->vec[1], &ep->vec[0],
                                &ep->vec[1], coins, 0, 1, 2, 3);

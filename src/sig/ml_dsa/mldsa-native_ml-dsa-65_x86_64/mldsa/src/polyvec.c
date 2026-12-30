@@ -31,6 +31,13 @@ void mld_polyvecl_uniform_gamma1(mld_polyvecl *v,
                                  const uint8_t seed[MLDSA_CRHBYTES],
                                  uint16_t kappa)
 {
+#if defined(OQS_PQC_AVX512)
+  if (OQS_pqc_avx512_supported())
+  {
+    OQS_pqc_avx512_dsa_gamma(v, seed, kappa);
+    return;
+  }
+#endif
 #if defined(MLD_CONFIG_SERIAL_FIPS202_ONLY)
   int i;
 #endif
