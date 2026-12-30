@@ -53,6 +53,22 @@ or strong-unforgeability properties the EUF-CMA schemes are not required to
 provide, not a forgery. Randomness is seeded from the input (via `srand`/`rand`,
 as in `fuzz_test_sig`) so a crash replays deterministically on the same libc.
 
+A seed corpus for `fuzz_test_sig_verify` can be generated with the
+`gen_sig_verify_corpus` helper (also built by `OQS_BUILD_FUZZ_TESTS`). It writes one
+genuine, self-verified `(public key, signature, message)` triple per enabled signature
+algorithm, in the harness's exact wire layout, so libFuzzer starts from near-valid
+inputs and its mutations reach the arithmetic deep in `OQS_SIG_verify` rather than
+spending the budget in the early length/format rejection paths:
+
+```
+mkdir -p corpus/sig_verify
+./tests/gen_sig_verify_corpus corpus/sig_verify
+./tests/fuzz_test_sig_verify corpus/sig_verify
+```
+
+Generation is deterministic (fixed `srand` seeds), so re-running produces byte-identical
+seeds.
+
 The fuzzer will run indefinitely or;
 - until it finds a bug and crashes,
 - you manually stop the fuzzer i.e. CTRL-C
