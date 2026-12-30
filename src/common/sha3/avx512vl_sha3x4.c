@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+#include "avx512vl_namespace.h"
+
 #include "sha3x4.h"
 
 #include <oqs/common.h>
