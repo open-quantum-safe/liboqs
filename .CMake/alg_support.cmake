@@ -9,11 +9,13 @@ function(filter_algs alglist)
     #  2. the switch for one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768.
     #  3. the switch for platform-specific ("_aesni" or "_avx2") implementation of
     #     one of the requested algorithms, e.g. OQS_ENABLE_KEM_kyber_768_avx2.
+    # Per-operation toggles (e.g. OQS_ENABLE_SIG_ML_DSA_KEYPAIR/_SIGN/_VERIFY) are
+    # not algorithm switches, so they are left alone here and keep their own values.
 
     get_cmake_property(_vars VARIABLES)
     list(FILTER _vars INCLUDE REGEX "^OQS_ENABLE_..._") # Only process OQS_ENABLE_* variables to avoid CMP0218 warnings with CMake >= 4.4.
     foreach (_var ${_vars})
-        if(NOT _var MATCHES "_AVAILABLE$" AND ${_var})
+        if(NOT _var MATCHES "_AVAILABLE$" AND NOT _var MATCHES "_(KEYPAIR|SIGN|VERIFY)$" AND ${_var})
             set(${_var} OFF PARENT_SCOPE)
             # Case 1, family name
             foreach (_alg ${ARGV0})
@@ -196,6 +198,9 @@ cmake_dependent_option(OQS_ENABLE_SIG_ml_dsa_87 "" ON "OQS_ENABLE_SIG_ML_DSA" OF
 cmake_dependent_option(OQS_ENABLE_SIG_ml_dsa_44_extmu "" ON "OQS_ENABLE_SIG_ML_DSA" OFF)
 cmake_dependent_option(OQS_ENABLE_SIG_ml_dsa_65_extmu "" ON "OQS_ENABLE_SIG_ML_DSA" OFF)
 cmake_dependent_option(OQS_ENABLE_SIG_ml_dsa_87_extmu "" ON "OQS_ENABLE_SIG_ML_DSA" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_ML_DSA_KEYPAIR "" ON "OQS_ENABLE_SIG_ML_DSA" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_ML_DSA_SIGN "" ON "OQS_ENABLE_SIG_ML_DSA" OFF)
+cmake_dependent_option(OQS_ENABLE_SIG_ML_DSA_VERIFY "" ON "OQS_ENABLE_SIG_ML_DSA" OFF)
 
 option(OQS_ENABLE_SIG_FALCON "Enable falcon algorithm family" ON)
 cmake_dependent_option(OQS_ENABLE_SIG_falcon_512 "" ON "OQS_ENABLE_SIG_FALCON" OFF)
@@ -547,6 +552,20 @@ elseif(${OQS_ALGS_ENABLED} STREQUAL "NIST_SIG_ONRAMP")
     filter_algs("${OQS_NIST_SIG_ONRAMP_ALGS}")
 else()
 	message(STATUS "Alg enablement unchanged")
+endif()
+
+# filter_algs does not change the per-operation toggles, so turn them off here
+# when ML-DSA is not built. Otherwise oqsconfig.h defines them without ML-DSA.
+if(NOT OQS_ENABLE_SIG_ML_DSA)
+	set(OQS_ENABLE_SIG_ML_DSA_KEYPAIR OFF)
+	set(OQS_ENABLE_SIG_ML_DSA_SIGN OFF)
+	set(OQS_ENABLE_SIG_ML_DSA_VERIFY OFF)
+endif()
+
+# When ML-DSA is built, at least one of its operations must stay enabled.
+# An all-off build has no usable API and does not compile.
+if(OQS_ENABLE_SIG_ML_DSA AND NOT (OQS_ENABLE_SIG_ML_DSA_KEYPAIR OR OQS_ENABLE_SIG_ML_DSA_SIGN OR OQS_ENABLE_SIG_ML_DSA_VERIFY))
+	message(FATAL_ERROR "OQS_ENABLE_SIG_ML_DSA needs at least one of OQS_ENABLE_SIG_ML_DSA_KEYPAIR, OQS_ENABLE_SIG_ML_DSA_SIGN or OQS_ENABLE_SIG_ML_DSA_VERIFY")
 endif()
 
 

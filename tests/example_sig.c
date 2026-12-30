@@ -30,6 +30,8 @@ void cleanup_heap(uint8_t *public_key, uint8_t *secret_key,
  * The macros OQS_SIG_ml_dsa_65_length_* and the functions OQS_SIG_ml_dsa_65_*
  * are only defined if the algorithm ml_dsa_65 was enabled at compile-time
  * which must be checked using the OQS_ENABLE_SIG_ml_dsa_65 macro.
+ * Each ML-DSA operation can also be left out at build time, so this example
+ * also checks the OQS_ENABLE_SIG_ML_DSA_KEYPAIR, _SIGN and _VERIFY macros.
  *
  * <oqs/oqsconfig.h>, which is included in <oqs/oqs.h>, contains macros
  * indicating which algorithms were enabled when this instance of liboqs
@@ -37,7 +39,7 @@ void cleanup_heap(uint8_t *public_key, uint8_t *secret_key,
  */
 static OQS_STATUS example_stack(void) {
 
-#ifdef OQS_ENABLE_SIG_ml_dsa_65
+#if defined(OQS_ENABLE_SIG_ml_dsa_65) && defined(OQS_ENABLE_SIG_ML_DSA_KEYPAIR) && defined(OQS_ENABLE_SIG_ML_DSA_SIGN) && defined(OQS_ENABLE_SIG_ML_DSA_VERIFY)
 
 	OQS_STATUS rc;
 
@@ -76,7 +78,7 @@ static OQS_STATUS example_stack(void) {
 
 #else
 
-	printf("[example_stack] OQS_SIG_ml_dsa_65 was not enabled at compile-time.\n");
+	printf("[example_stack] OQS_SIG_ml_dsa_65 or one of its operations was not enabled at compile-time.\n");
 	return OQS_SUCCESS;
 
 #endif
@@ -92,7 +94,7 @@ static OQS_STATUS example_stack(void) {
  */
 static OQS_STATUS example_heap(void) {
 
-#ifdef OQS_ENABLE_SIG_ml_dsa_65
+#if defined(OQS_ENABLE_SIG_ml_dsa_65) && defined(OQS_ENABLE_SIG_ML_DSA_KEYPAIR) && defined(OQS_ENABLE_SIG_ML_DSA_SIGN) && defined(OQS_ENABLE_SIG_ML_DSA_VERIFY)
 
 	OQS_SIG *sig = NULL;
 	uint8_t *public_key = NULL;
@@ -146,7 +148,7 @@ static OQS_STATUS example_heap(void) {
 	return OQS_SUCCESS; // success
 #else
 
-	printf("[example_heap] OQS_SIG_ml_dsa_65 was not enabled at compile-time.\n");
+	printf("[example_heap] OQS_SIG_ml_dsa_65 or one of its operations was not enabled at compile-time.\n");
 	return OQS_SUCCESS;
 
 #endif
