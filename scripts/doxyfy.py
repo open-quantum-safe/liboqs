@@ -52,9 +52,14 @@ with open(sys.argv[2], "w") as outfile:
     # and that propery can be set with subsequent line of "==="
     ll = None
     possibleanchor = None
+    in_code_block = False
     for line in lines:
         nl = line
-        if line.startswith("#"): # anchor for sure
+        if line.lstrip().startswith("```"):
+            in_code_block = not in_code_block
+        elif in_code_block: # "#" starts a comment here, not a heading
+            pass
+        elif line.startswith("#"): # anchor for sure
             # space must exist
             si = line.index(" ")
             doxyref=anchorstring(line[si+1:].strip())

@@ -241,3 +241,22 @@ def test_doxyfy_rewrites_datasheet_links():
             out = f.read()
     assert "[docs/algorithms](@ref algorithms)" in out
     assert "[ML-KEM](@ref algorithms-kem-ml_kem)" in out
+
+def test_doxyfy_leaves_code_blocks_unchanged():
+    import subprocess
+
+    code = "```bash\n#!/bin/sh\n# a comment\ncmake ..\n```\n"
+    with tempfile.TemporaryDirectory() as d:
+        src = os.path.join(d, "in.md")
+        dst = os.path.join(d, "out.md")
+        with open(src, "w") as f:
+            f.write("# Title\n\n" + code + "\n## After\n")
+        subprocess.run(
+            [sys.executable, os.path.join(LIBOQS_ROOT, "scripts", "doxyfy.py"), src, dst],
+            check=True,
+        )
+        with open(dst) as f:
+            out = f.read()
+    assert code in out
+    assert "# Title {#title}" in out
+    assert "## After {#after}" in out
