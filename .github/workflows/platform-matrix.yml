@@ -115,6 +115,13 @@ jobs:
             cmake_args: -DOQS_USE_SHA3_AVX512VL=OFF
             pr: build,correctness,distbuild
             main: build,correctness,distbuild,extensive
+          # AVX2 without PCLMULQDQ: BIKE has to use its portable multiplication (#2803).
+          - name: noble-bike-x86-64-v3
+            runner: ubuntu-latest
+            container: openquantumsafe/ci-ubuntu-latest:latest
+            cmake_args: -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=x86-64-v3 -DOQS_MINIMAL_BUILD="KEM_bike_l1;KEM_bike_l3;KEM_bike_l5"
+            pr: correctness
+            main: correctness
           # Valgrind leak checks dominate runtime, so they get their own rows to
           # run in parallel with the rows above, and only noble-clang runs on PRs.
           - name: noble-clang-leaks
