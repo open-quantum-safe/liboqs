@@ -178,5 +178,11 @@ _INLINE_ void gf2x_ctx_init(gf2x_ctx *ctx)
     ctx->mul_base_qwords = GF2X_PORT_BASE_QWORDS;
     ctx->mul_base        = gf2x_mul_base_port;
     ctx->sqr             = gf2x_sqr_port;
+
+    // The AVX2 and AVX512 Karatsuba helpers process whole registers (4 or 8
+    // qwords), so they cannot be combined with the 1-qword base multiplication.
+    ctx->karatzuba_add1 = karatzuba_add1_port;
+    ctx->karatzuba_add2 = karatzuba_add2_port;
+    ctx->karatzuba_add3 = karatzuba_add3_port;
   }
 }
