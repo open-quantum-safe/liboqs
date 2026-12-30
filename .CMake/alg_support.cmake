@@ -2083,3 +2083,47 @@ if(CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
         set(OQS_ENABLE_SHA3_xkcp_low_avx2 OFF)
     endif()
 endif()
+
+# filter_algs() silently ignores identifiers that match no enabled switch. It
+# also runs before the stateful signature options are declared, so a stateful
+# algorithm whose family switch is off can never match. Report such identifiers
+# here, once every OQS_ENABLE_* switch has its final value. This only
+# diagnoses; it does not change the filtering behaviour.
+if(NOT ((OQS_MINIMAL_BUILD STREQUAL "") OR (OQS_MINIMAL_BUILD STREQUAL "OFF")))
+    get_cmake_property(_oqs_enable_vars VARIABLES)
+    list(FILTER _oqs_enable_vars INCLUDE REGEX "^OQS_ENABLE_..._")
+    set(_oqs_minimal_unmatched "")
+    foreach(_oqs_minimal_alg ${OQS_MINIMAL_BUILD})
+        set(_oqs_minimal_matched OFF)
+        foreach(_oqs_enable_var ${_oqs_enable_vars})
+            # Keep this prefix match in sync with filter_algs() above.
+            # liboqs names parameter-set switches with a lowercase algorithm
+            # name (e.g. OQS_ENABLE_SIG_ml_dsa_44) and family switches in
+            # uppercase (e.g. OQS_ENABLE_SIG_ML_DSA); only the former enables
+            # an algorithm.
+            if(_oqs_enable_var MATCHES "^OQS_ENABLE_(KEM|SIG|SIG_STFL)_[a-z]"
+               AND NOT _oqs_enable_var MATCHES "_AVAILABLE$"
+               AND ${_oqs_enable_var})
+                string(FIND "${_oqs_enable_var}"
+                    "OQS_ENABLE_${_oqs_minimal_alg}" _oqs_minimal_pos)
+                if(_oqs_minimal_pos EQUAL 0)
+                    set(_oqs_minimal_matched ON)
+                    break()
+                endif()
+            endif()
+        endforeach()
+        if(NOT _oqs_minimal_matched)
+            list(APPEND _oqs_minimal_unmatched "${_oqs_minimal_alg}")
+        endif()
+    endforeach()
+    if(_oqs_minimal_unmatched)
+        list(REMOVE_DUPLICATES _oqs_minimal_unmatched)
+        string(REPLACE ";" ", " _oqs_minimal_unmatched "${_oqs_minimal_unmatched}")
+        string(CONCAT _oqs_minimal_warning
+            "OQS_MINIMAL_BUILD requested identifier(s) that enabled no algorithm: "
+            "${_oqs_minimal_unmatched}. Check the spelling and, for stateful "
+            "signature algorithms, enable the corresponding family switch "
+            "(OQS_ENABLE_SIG_STFL_XMSS or OQS_ENABLE_SIG_STFL_LMS).")
+        message(WARNING "${_oqs_minimal_warning}")
+    endif()
+endif()
