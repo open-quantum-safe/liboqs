@@ -6,14 +6,14 @@
 - **Authors' website**: https://snova.pqclab.org/
 - **Specification version**: 3.0.
 - **Primary Source**<a name="primary-source"></a>:
-  - **Source**: https://github.com/PQCLAB-SNOVA/S/commit/9b29c1e332cbd85757c8d6362a57b9a8c8298a38 with copy_from_upstream patches
+  - **Source**: https://github.com/PQCLAB-SNOVA/S/commit/2dd1420666b149d5cbac8d3808bcae83c7bd080a
   - **Implementation license (SPDX-Identifier)**: MIT
 - **Optimized Implementation sources**:
   - **avx2**:<a name="avx2"></a>
-      - **Source**: https://github.com/PQCLAB-SNOVA/S/commit/9b29c1e332cbd85757c8d6362a57b9a8c8298a38 with copy_from_upstream patches
+      - **Source**: https://github.com/PQCLAB-SNOVA/S/commit/2dd1420666b149d5cbac8d3808bcae83c7bd080a
       - **Implementation license (SPDX-Identifier)**: MIT
   - **neon**:<a name="neon"></a>
-      - **Source**: https://github.com/PQCLAB-SNOVA/S/commit/9b29c1e332cbd85757c8d6362a57b9a8c8298a38 with copy_from_upstream patches
+      - **Source**: https://github.com/PQCLAB-SNOVA/S/commit/2dd1420666b149d5cbac8d3808bcae83c7bd080a
       - **Implementation license (SPDX-Identifier)**: MIT
 
 

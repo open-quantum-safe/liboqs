@@ -12,7 +12,7 @@ OQS_SIG *OQS_SIG_snova_SNOVA_I_B_AES_new(void) {
 		return NULL;
 	}
 	sig->method_name = OQS_SIG_alg_snova_SNOVA_I_B_AES;
-	sig->alg_version = "3.0";
+	sig->alg_version = "3.1";
 
 	sig->claimed_nist_level = 1;
 	sig->euf_cma = true;
