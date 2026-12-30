@@ -130,34 +130,12 @@ void gf2x_mod_mul_with_ctx(OUT pad_r_t *c,
 
 _INLINE_ void gf2x_ctx_init(gf2x_ctx *ctx)
 {
-#if defined(X86_64)
-#if defined(OQS_DIST_X86_64_BUILD) || defined(OQS_USE_AVX512_INSTRUCTIONS)
-  if(is_avx512_enabled()) {
-    ctx->karatzuba_add1 = karatzuba_add1_avx512;
-    ctx->karatzuba_add2 = karatzuba_add2_avx512;
-    ctx->karatzuba_add3 = karatzuba_add3_avx512;
-    ctx->k_sqr          = k_sqr_avx512;
-    ctx->red            = gf2x_red_avx512;
-  } else
-#endif
-#if defined(OQS_DIST_X86_64_BUILD) || defined(OQS_USE_AVX2_INSTRUCTIONS)
-  if(is_avx2_enabled()) {
-    ctx->karatzuba_add1 = karatzuba_add1_avx2;
-    ctx->karatzuba_add2 = karatzuba_add2_avx2;
-    ctx->karatzuba_add3 = karatzuba_add3_avx2;
-    ctx->k_sqr          = k_sqr_avx2;
-    ctx->red            = gf2x_red_avx2;
-  } else
-#endif
-#endif
-  {
-    ctx->karatzuba_add1 = karatzuba_add1_port;
-    ctx->karatzuba_add2 = karatzuba_add2_port;
-    ctx->karatzuba_add3 = karatzuba_add3_port;
-    ctx->k_sqr          = k_sqr_port;
-    ctx->red            = gf2x_red_port;
-  }
-
+  // The base multiplication is selected first. The AVX2/AVX-512 Karatsuba
+  // helpers below process REG_QWORDS qwords per iteration, so they are only
+  // valid when the base multiplication consumes at least that many qwords.
+  // Otherwise (e.g. an x86-64-v3 or x86-64-v4 build, which enables
+  // AVX2/AVX-512 but not PCLMULQDQ) the recursion reaches operands shorter
+  // than REG_QWORDS and the vector helpers read and write past them.
 #if defined(X86_64)
 #  if !defined(DISABLE_VPCLMUL)
   if(is_vpclmul_enabled()) {
@@ -178,5 +156,48 @@ _INLINE_ void gf2x_ctx_init(gf2x_ctx *ctx)
     ctx->mul_base_qwords = GF2X_PORT_BASE_QWORDS;
     ctx->mul_base        = gf2x_mul_base_port;
     ctx->sqr             = gf2x_sqr_port;
+  }
+
+#if defined(X86_64)
+#if defined(OQS_DIST_X86_64_BUILD) || defined(OQS_USE_AVX512_INSTRUCTIONS)
+  if(ctx->mul_base_qwords != GF2X_PORT_BASE_QWORDS && is_avx512_enabled()) {
+    ctx->karatzuba_add1 = karatzuba_add1_avx512;
+    ctx->karatzuba_add2 = karatzuba_add2_avx512;
+    ctx->karatzuba_add3 = karatzuba_add3_avx512;
+  } else
+#endif
+#if defined(OQS_DIST_X86_64_BUILD) || defined(OQS_USE_AVX2_INSTRUCTIONS)
+  if(ctx->mul_base_qwords != GF2X_PORT_BASE_QWORDS && is_avx2_enabled()) {
+    ctx->karatzuba_add1 = karatzuba_add1_avx2;
+    ctx->karatzuba_add2 = karatzuba_add2_avx2;
+    ctx->karatzuba_add3 = karatzuba_add3_avx2;
+  } else
+#endif
+#endif
+  {
+    ctx->karatzuba_add1 = karatzuba_add1_port;
+    ctx->karatzuba_add2 = karatzuba_add2_port;
+    ctx->karatzuba_add3 = karatzuba_add3_port;
+  }
+
+  // k_sqr and red operate on fixed-size padded buffers, so they do not
+  // depend on the base multiplication.
+#if defined(X86_64)
+#if defined(OQS_DIST_X86_64_BUILD) || defined(OQS_USE_AVX512_INSTRUCTIONS)
+  if(is_avx512_enabled()) {
+    ctx->k_sqr = k_sqr_avx512;
+    ctx->red   = gf2x_red_avx512;
+  } else
+#endif
+#if defined(OQS_DIST_X86_64_BUILD) || defined(OQS_USE_AVX2_INSTRUCTIONS)
+  if(is_avx2_enabled()) {
+    ctx->k_sqr = k_sqr_avx2;
+    ctx->red   = gf2x_red_avx2;
+  } else
+#endif
+#endif
+  {
+    ctx->k_sqr = k_sqr_port;
+    ctx->red   = gf2x_red_port;
   }
 }
