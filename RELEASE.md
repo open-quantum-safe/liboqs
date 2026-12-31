@@ -38,3 +38,23 @@ language-specific wrappers:
 
 ## Upcoming changes
 
+The following changes have been merged since 0.17.0 and will be included in the
+next release:
+
+- **The Classic McEliece KEM family was removed.** Following the
+  [OQS TSC decision of 2026-10-20](https://github.com/open-quantum-safe/tsc/blob/main/meetings/2026-10-20/minutes.md#classic-mceliece-future-status),
+  the ten Classic McEliece parameter sets (Classic-McEliece-348864,
+  Classic-McEliece-348864f, Classic-McEliece-460896, Classic-McEliece-460896f,
+  Classic-McEliece-6688128, Classic-McEliece-6688128f, Classic-McEliece-6960119,
+  Classic-McEliece-6960119f, Classic-McEliece-8192128 and
+  Classic-McEliece-8192128f) and their implementations are no longer included.
+  Classic McEliece had been disabled by default since 0.17.0. The
+  `OQS_ENABLE_KEM_CLASSIC_MCELIECE` option, the per-parameter-set
+  `OQS_ENABLE_KEM_classic_mceliece_*` options, their `oqsconfig.h` macros, the
+  `OQS_KEM_alg_classic_mceliece_*` identifiers and the Zephyr
+  `LIBOQS_ENABLE_KEM_CLASSIC_MCELIECE` option are gone, and
+  `OQS_ALGS_ENABLED="NIST_R4"` now selects BIKE and HQC only.
+  Applications that still need Classic McEliece can use liboqs 0.16.0, where it
+  was enabled by default, or 0.17.0, where it could be enabled explicitly.
+  [#2818](https://github.com/open-quantum-safe/liboqs/issues/2818)
+

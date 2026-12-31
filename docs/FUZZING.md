@@ -8,7 +8,6 @@ errors, helping developers identify and fix bugs and security loopholes.
 ## Current state of fuzzing in liboqs
 - [ ] kem 
   - [ ] bike
-  - [ ] classic_mceliece
   - [ ] frodokem
   - [ ] hqc
   - [ ] kyber

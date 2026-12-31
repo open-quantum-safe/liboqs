@@ -220,7 +220,7 @@ elseif(CMAKE_C_COMPILER_ID STREQUAL "MSVC")
     # long as there has been a C standard, and we need it for constant-time
     # computations. Thus, we disable that spurious warning.
     add_compile_options(/wd4146)
-    # Need a larger stack for Classic McEliece
+    # Need a larger stack for algorithms with large stack usage
     add_link_options(/STACK:8192000)
     # bring compile options in line with openssl options; link otherwise fails
     add_compile_options(/MT)

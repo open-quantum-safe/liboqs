@@ -26,11 +26,6 @@ config LIBOQS_ENABLE_KEM_NTRUPRIME
 	default n
 	depends on LIBOQS
 
-config LIBOQS_ENABLE_KEM_CLASSIC_MCELIECE
-	bool "Enable the CLASSIC_MCELIECE KEM algorithm"
-	default n
-	depends on LIBOQS
-
 config LIBOQS_ENABLE_KEM_HQC
 	bool "Enable the HQC KEM algorithm"
 	default n
