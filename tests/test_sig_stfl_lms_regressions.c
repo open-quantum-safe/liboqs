@@ -239,12 +239,145 @@ cleanup:
 	OQS_SIG_STFL_free(small_sig);
 	OQS_SIG_STFL_free(large_sig);
 }
+
+static int sigs_total_lock_acq = 0;
+static int sigs_total_lock_rel = 0;
+static unsigned char sigs_total_lock_token;
+
+static OQS_STATUS sigs_total_test_lock(void *mutex) {
+	sigs_total_lock_acq++;
+	if (mutex == NULL) {
+		return OQS_ERROR;
+	}
+	return OQS_SUCCESS;
+}
+
+static OQS_STATUS sigs_total_test_unlock(void *mutex) {
+	sigs_total_lock_rel++;
+	if (mutex == NULL) {
+		return OQS_ERROR;
+	}
+	return OQS_SUCCESS;
+}
+
+static OQS_STATUS sigs_total_test_lock_fail(void *mutex) {
+	sigs_total_lock_acq++;
+	(void)mutex;
+	return OQS_ERROR;
+}
+
+static OQS_STATUS sigs_total_test_unlock_fail(void *mutex) {
+	sigs_total_lock_rel++;
+	(void)mutex;
+	return OQS_ERROR;
+}
+
+/* sigs_total reads the mutable secret key, so it follows the same lock as sigs_remaining. */
+static void test_lms_sigs_total_lock(void) {
+	OQS_SIG_STFL *sig = NULL;
+	OQS_SIG_STFL_SECRET_KEY *sk = NULL;
+	uint8_t *pk = NULL;
+	unsigned long long total = 7;
+	unsigned long long remain = 7;
+
+	sig = OQS_SIG_STFL_new(OQS_SIG_STFL_alg_lms_sha256_h5_w1);
+	REQUIRE(sig != NULL, "LMS sigs_total lock sig object");
+	sk = OQS_SIG_STFL_SECRET_KEY_new(OQS_SIG_STFL_alg_lms_sha256_h5_w1);
+	REQUIRE(sk != NULL, "LMS sigs_total lock secret key");
+
+	/* Complete callbacks on an empty key: the read fails only after the lock. */
+	OQS_SIG_STFL_SECRET_KEY_SET_lock(sk, sigs_total_test_lock);
+	OQS_SIG_STFL_SECRET_KEY_SET_unlock(sk, sigs_total_test_unlock);
+	OQS_SIG_STFL_SECRET_KEY_SET_mutex(sk, &sigs_total_lock_token);
+	sigs_total_lock_acq = 0;
+	sigs_total_lock_rel = 0;
+	CHECK(OQS_SIG_STFL_sigs_total(sig, &total, sk) == OQS_ERROR,
+	      "LMS sigs_total fails before the secret key exists");
+	CHECK(total == 7, "LMS sigs_total does not publish a total before the secret key exists");
+	CHECK(sigs_total_lock_acq == 1 && sigs_total_lock_rel == 1,
+	      "LMS sigs_total locks once before a missing secret key fails");
+	sigs_total_lock_acq = 0;
+	sigs_total_lock_rel = 0;
+	CHECK(OQS_SIG_STFL_sigs_remaining(sig, &remain, sk) == OQS_ERROR,
+	      "LMS sigs_remaining fails before the secret key exists");
+	CHECK(sigs_total_lock_acq == 1 && sigs_total_lock_rel == 1,
+	      "LMS sigs_remaining locks once before a missing secret key fails");
+
+	OQS_SIG_STFL_SECRET_KEY_SET_lock(sk, NULL);
+	OQS_SIG_STFL_SECRET_KEY_SET_unlock(sk, NULL);
+	OQS_SIG_STFL_SECRET_KEY_SET_mutex(sk, NULL);
+
+	pk = OQS_MEM_malloc(sig->length_public_key);
+	REQUIRE(pk != NULL, "LMS sigs_total lock public key");
+	REQUIRE(OQS_SIG_STFL_keypair(sig, pk, sk) == OQS_SUCCESS, "LMS sigs_total lock keypair");
+
+	total = 0;
+	CHECK(OQS_SIG_STFL_sigs_total(sig, &total, sk) == OQS_SUCCESS,
+	      "LMS sigs_total without a lock tuple");
+	CHECK(total == 32ULL, "LMS sigs_total without a lock tuple reports 32");
+
+	OQS_SIG_STFL_SECRET_KEY_SET_lock(sk, sigs_total_test_lock);
+	OQS_SIG_STFL_SECRET_KEY_SET_unlock(sk, sigs_total_test_unlock);
+	total = 7;
+	sigs_total_lock_acq = 0;
+	sigs_total_lock_rel = 0;
+	CHECK(OQS_SIG_STFL_sigs_total(sig, &total, sk) == OQS_ERROR,
+	      "LMS sigs_total rejects a partial lock tuple");
+	CHECK(total == 7, "LMS sigs_total does not publish a total for a partial lock tuple");
+	CHECK(sigs_total_lock_acq == 0 && sigs_total_lock_rel == 0,
+	      "LMS sigs_total does not call a partial lock tuple");
+
+	OQS_SIG_STFL_SECRET_KEY_SET_mutex(sk, &sigs_total_lock_token);
+	sigs_total_lock_acq = 0;
+	sigs_total_lock_rel = 0;
+	CHECK(OQS_SIG_STFL_sigs_total(sig, &total, sk) == OQS_SUCCESS,
+	      "LMS sigs_total with a complete lock tuple");
+	CHECK(total == 32ULL, "LMS sigs_total with a complete lock tuple reports 32");
+	CHECK(sigs_total_lock_acq == 1 && sigs_total_lock_rel == 1,
+	      "LMS sigs_total takes the secret key lock once");
+
+	OQS_SIG_STFL_SECRET_KEY_SET_unlock(sk, sigs_total_test_unlock_fail);
+	total = 7;
+	sigs_total_lock_acq = 0;
+	sigs_total_lock_rel = 0;
+	CHECK(OQS_SIG_STFL_sigs_total(sig, &total, sk) == OQS_ERROR,
+	      "LMS sigs_total fails closed when unlock fails");
+	CHECK(total == 7, "LMS sigs_total does not publish a total when unlock fails");
+	CHECK(sigs_total_lock_acq == 1 && sigs_total_lock_rel == 1,
+	      "LMS sigs_total unlocks after reading the total");
+
+	OQS_SIG_STFL_SECRET_KEY_SET_unlock(sk, sigs_total_test_unlock);
+	remain = 0;
+	sigs_total_lock_acq = 0;
+	sigs_total_lock_rel = 0;
+	CHECK(OQS_SIG_STFL_sigs_remaining(sig, &remain, sk) == OQS_SUCCESS,
+	      "LMS sigs_remaining with a complete lock tuple");
+	CHECK(remain == 32ULL, "LMS sigs_remaining still reports 32");
+	CHECK(sigs_total_lock_acq == 1 && sigs_total_lock_rel == 1,
+	      "LMS sigs_remaining still takes the secret key lock once");
+
+	OQS_SIG_STFL_SECRET_KEY_SET_lock(sk, sigs_total_test_lock_fail);
+	total = 7;
+	sigs_total_lock_acq = 0;
+	sigs_total_lock_rel = 0;
+	CHECK(OQS_SIG_STFL_sigs_total(sig, &total, sk) == OQS_ERROR,
+	      "LMS sigs_total fails closed when the lock callback fails");
+	CHECK(total == 7, "LMS sigs_total does not publish a total when the lock fails");
+	CHECK(sigs_total_lock_acq == 1 && sigs_total_lock_rel == 0,
+	      "LMS does not unlock after a failed lock");
+
+cleanup:
+	OQS_MEM_insecure_free(pk);
+	OQS_SIG_STFL_SECRET_KEY_free(sk);
+	OQS_SIG_STFL_free(sig);
+}
 #endif
 
 int main(void) {
 	OQS_init();
 #ifdef OQS_LMS_REGRESSIONS_ENABLED
 	test_lms_contracts();
+	test_lms_sigs_total_lock();
 	fputs(failures == 0 ? "Ok.\n" : "Failed.\n", stderr);
 #else
 	fputs("Skipped.\n", stderr);
