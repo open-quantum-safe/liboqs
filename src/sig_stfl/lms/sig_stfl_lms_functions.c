@@ -320,6 +320,36 @@ OQS_STATUS oqs_sig_stfl_lms_verify_with_oid(const uint8_t *message, size_t messa
 	return OQS_SUCCESS;
 }
 
+/* Caller holds the secret-key lock, or locking is not configured. */
+static OQS_STATUS oqs_lms_sigs_total_unlocked(unsigned long long *total, const OQS_SIG_STFL_SECRET_KEY *secret_key) {
+	uint8_t *priv_key = NULL;
+	oqs_lms_key_data *oqs_key_data = NULL;
+	struct hss_working_key *working_key = NULL;
+
+	oqs_key_data = secret_key->secret_key_data;
+	if (!oqs_key_data) {
+		return OQS_ERROR;
+	}
+
+	priv_key = oqs_key_data->sec_key;
+	if (!priv_key) {
+		return OQS_ERROR;
+	}
+
+	working_key = hss_load_private_key(NULL, priv_key,
+	                                   0,
+	                                   NULL,
+	                                   0,
+	                                   0);
+	if (!working_key) {
+		return OQS_ERROR;
+	}
+
+	*total = (unsigned long long)working_key->max_count + 1ULL;
+	hss_free_working_key(working_key);
+	return OQS_SUCCESS;
+}
+
 OQS_API OQS_STATUS OQS_SIG_STFL_lms_sigs_left(unsigned long long *remain, const OQS_SIG_STFL_SECRET_KEY *secret_key) {
 	OQS_STATUS status = OQS_ERROR;
 	uint8_t *priv_key = NULL;
@@ -333,16 +363,15 @@ OQS_API OQS_STATUS OQS_SIG_STFL_lms_sigs_left(unsigned long long *remain, const 
 	}
 	*remain = 0;
 
-	status = OQS_SIG_STFL_lms_sigs_total(&total_sigs, secret_key);
-	if (status != OQS_SUCCESS) {
-		return OQS_ERROR;
-	}
-
 	/* Lock secret key to ensure data integrity use */
 	if (OQS_SIG_STFL_SECRET_KEY_lock(secret_key) != OQS_SUCCESS) {
 		return OQS_ERROR;
 	}
 	locked = true;
+
+	if (oqs_lms_sigs_total_unlocked(&total_sigs, secret_key) != OQS_SUCCESS) {
+		goto err;
+	}
 
 	oqs_key_data = secret_key->secret_key_data;
 	if (oqs_key_data == NULL) {
@@ -369,37 +398,27 @@ err:
 }
 
 OQS_API OQS_STATUS OQS_SIG_STFL_lms_sigs_total(unsigned long long *total, const OQS_SIG_STFL_SECRET_KEY *secret_key) {
-
-	uint8_t *priv_key = NULL;
-	oqs_lms_key_data *oqs_key_data = NULL;
-	struct hss_working_key *working_key = NULL;
+	OQS_STATUS status = OQS_ERROR;
+	unsigned long long computed = 0;
 
 	if (total == NULL || secret_key == NULL) {
 		return OQS_ERROR;
 	}
 
-	oqs_key_data = secret_key->secret_key_data;
-	if (!oqs_key_data) {
+	/* Lock secret key to ensure data integrity use */
+	if (OQS_SIG_STFL_SECRET_KEY_lock(secret_key) != OQS_SUCCESS) {
 		return OQS_ERROR;
 	}
 
-	priv_key = oqs_key_data->sec_key;
-	if (!priv_key) {
+	status = oqs_lms_sigs_total_unlocked(&computed, secret_key);
+	if (OQS_SIG_STFL_SECRET_KEY_unlock(secret_key) != OQS_SUCCESS) {
 		return OQS_ERROR;
 	}
 
-	working_key = hss_load_private_key(NULL, priv_key,
-	                                   0,
-	                                   NULL,
-	                                   0,
-	                                   0);
-	if (!working_key) {
-		return OQS_ERROR;
+	if (status == OQS_SUCCESS) {
+		*total = computed;
 	}
-
-	*total = (unsigned long long)working_key->max_count + 1ULL;
-	hss_free_working_key(working_key);
-	return OQS_SUCCESS;
+	return status;
 }
 
 /* LMS wrapper functions use internal OIDs to
