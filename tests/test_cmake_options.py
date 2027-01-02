@@ -95,3 +95,16 @@ def test_position_independent_code_kept_for_shared_builds(tmp_path):
     assert len(pic_entries(entries)) == len(entries)
     # CMake hard-wraps warning text, so compare against whitespace-collapsed output.
     assert "not supported together with BUILD_SHARED_LIBS=ON" in " ".join(output.split())
+
+
+def test_avx512_instructions_can_be_disabled(tmp_path):
+    """An explicit OQS_USE_AVX512_INSTRUCTIONS=OFF is not overridden by CPU detection.
+
+    On a host without AVX-512 this passes trivially; on one with AVX-512 it
+    checks that the detected default does not replace the user's setting.
+    """
+    build_dir = tmp_path / "build"
+    configure(build_dir, "-DOQS_DIST_BUILD=OFF", "-DOQS_USE_AVX512_INSTRUCTIONS=OFF")
+    with open(os.path.join(str(build_dir), "include", "oqs", "oqsconfig.h")) as f:
+        config = f.read()
+    assert "#define OQS_USE_AVX512_INSTRUCTIONS" not in config
