@@ -80,7 +80,7 @@ Setting it to `OFF` together with [BUILD_SHARED_LIBS](#BUILD_SHARED_LIBS) `ON` i
 
 Note: `ALG` in `OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG` should be replaced with the specific algorithm name as demonstrated below.
 
-This can be set to `ON` or `OFF`, and is `ON` by default, except for `OQS_ENABLE_KEM_CLASSIC_MCELIECE`, `OQS_ENABLE_SIG_STFL_XMSS`, and `OQS_ENABLE_SIG_STFL_LMS`, which are `OFF` by default. When `OFF`, `ALG` and its code are excluded from the build process. When `ON`, made available are additional options whereby individual variants of `ALG` can be excluded from the build process. 
+This can be set to `ON` or `OFF`, and is `ON` by default, except for `OQS_ENABLE_SIG_STFL_XMSS` and `OQS_ENABLE_SIG_STFL_LMS`, which are `OFF` by default. When `OFF`, `ALG` and its code are excluded from the build process. When `ON`, made available are additional options whereby individual variants of `ALG` can be excluded from the build process. 
 
 For example: if `OQS_ENABLE_KEM_BIKE` is set to `ON`, the options `OQS_ENABLE_KEM_bike_l1`, `OQS_ENABLE_KEM_bike_l3`, and `OQS_ENABLE_KEM_bike_l5` are made available (and are set to be `ON` by default).
 
@@ -95,7 +95,7 @@ For a full list of such options and their default values, consult [.CMake/alg_su
 Restricts the build to a predefined set of algorithms. Possible values are:
 
 - `STD`: algorithms standardized by NIST (ML-KEM, ML-DSA, Falcon and pure SLH-DSA).
-- `NIST_R4`: KEMs from round 4 of the NIST PQC competition (BIKE, Classic McEliece and HQC).
+- `NIST_R4`: KEMs from round 4 of the NIST PQC competition (BIKE and HQC).
 - `NIST_SIG_ONRAMP`: schemes from the NIST PQC "onramp" for additional signatures that liboqs implements (CROSS, FAEST, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign and UOV).
 - `All` (or any other value): leaves each algorithm at its `OQS_ENABLE_*` setting.
 
@@ -104,8 +104,6 @@ Restricts the build to a predefined set of algorithms. Possible values are:
 Parameter setting `STD` minimizes library size but may require re-running code generator scripts in projects integrating `liboqs`; e.g., [oqs-provider](https://github.com/open-quantum-safe/oqs-provider) and [oqs-boringssl](https://github.com/open-quantum-safe/boringssl).
 
 **Attention** The `OQS_ENABLE_<KEM|SIG|SIG_STFL>_ALG` options take precedence over `OQS_ALGS_ENABLED`.
-In particular, Classic McEliece will remain disabled at compile time with `OQS_ALGS_ENABLED="NIST_R4"` alone. 
-Use `OQS_ENABLE_KEM_CLASSIC_MCELIECE=ON` or `OQS_MINIMAL_BUILD` to enable Classic McEliece.
 
 **Default**: `All`.
 

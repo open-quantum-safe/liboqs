@@ -1,7 +1,7 @@
 # liboqs CI Family Usage Report
 
 An automated, weekly workflow reporting how much GitHub Actions CI
-compute time is spent per algorithm family (BIKE, Classic McEliece,
+compute time is spent per algorithm family (BIKE,
 ML-KEM, ML-DSA, SLH-DSA, XMSS, ...), to help prioritize CI optimization
 work.
 

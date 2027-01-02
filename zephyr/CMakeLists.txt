@@ -76,12 +76,6 @@ if(CONFIG_LIBOQS)
                 set(OQS_ENABLE_KEM_NTRUPRIME OFF)
         endif()
 
-        if(CONFIG_LIBOQS_ENABLE_KEM_CLASSIC_MCELIECE)
-                set(OQS_ENABLE_KEM_CLASSIC_MCELIECE ON)
-        else()
-                set(OQS_ENABLE_KEM_CLASSIC_MCELIECE OFF)
-        endif()
-
         if(CONFIG_LIBOQS_ENABLE_KEM_HQC)
                 set(OQS_ENABLE_KEM_HQC ON)
         else()

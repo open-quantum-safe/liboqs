@@ -113,27 +113,6 @@
 
 ///// OQS_COPY_FROM_UPSTREAM_FRAGMENT_ADD_ALG_ENABLE_DEFINES_START
 
-#cmakedefine OQS_ENABLE_KEM_CLASSIC_MCELIECE 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_348864 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_348864_avx2 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_348864f 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_348864f_avx2 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_460896 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_460896_avx2 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_460896f 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_460896f_avx2 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_6688128 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_6688128_avx2 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_6688128f 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_6688128f_avx2 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_6960119 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_6960119_avx2 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_6960119f 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_6960119f_avx2 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_8192128 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_8192128_avx2 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_8192128f 1
-#cmakedefine OQS_ENABLE_KEM_classic_mceliece_8192128f_avx2 1
 
 #cmakedefine OQS_ENABLE_KEM_HQC 1
 #cmakedefine OQS_ENABLE_KEM_hqc_1 1
