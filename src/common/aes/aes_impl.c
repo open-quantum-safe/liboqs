@@ -60,8 +60,7 @@ static void AES128_CTR_inc_ivu64(uint64_t iv, void *_schedule) {
 	C_OR_NI_OR_ARM(
 	    oqs_aes128_load_iv_u64_c(iv, _schedule),
 	    oqs_aes128_load_iv_u64_ni(iv, _schedule),
-	    (void)iv;
-	    (void)_schedule);
+	    oqs_aes128_load_iv_u64_armv8(iv, _schedule));
 }
 
 static void AES128_free_schedule(void *schedule) {
@@ -93,8 +92,7 @@ static void AES256_CTR_inc_ivu64(uint64_t iv, void *_schedule) {
 	C_OR_NI_OR_ARM(
 	    oqs_aes256_load_iv_u64_c(iv, _schedule),
 	    oqs_aes256_load_iv_u64_ni(iv, _schedule),
-	    (void)iv;
-	    (void)_schedule);
+	    oqs_aes256_load_iv_u64_armv8(iv, _schedule));
 }
 
 static void AES256_free_schedule(void *schedule) {

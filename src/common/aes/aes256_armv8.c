@@ -25,6 +25,19 @@ void oqs_aes256_load_iv_armv8(const uint8_t *iv, size_t iv_len, void *_schedule)
 	}
 }
 
+void oqs_aes256_load_iv_u64_armv8(uint64_t iv, void *_schedule) {
+	aes256ctx_nobitslice *ctx = _schedule;
+	ctx->iv[7] = (unsigned char)(iv >> 56);
+	ctx->iv[6] = (unsigned char)(iv >> 48);
+	ctx->iv[5] = (unsigned char)(iv >> 40);
+	ctx->iv[4] = (unsigned char)(iv >> 32);
+	ctx->iv[3] = (unsigned char)(iv >> 24);
+	ctx->iv[2] = (unsigned char)(iv >> 16);
+	ctx->iv[1] = (unsigned char)(iv >> 8);
+	ctx->iv[0] = (unsigned char)iv;
+	memset(&ctx->iv[8], 0, 8);
+}
+
 // From crypto_core/aes256encrypt/dolbeau/armv8crypto
 static inline void aes256_armv8_encrypt(const unsigned char *rkeys, const unsigned char *n, unsigned char *out) {
 	uint8x16_t temp = vld1q_u8(n);

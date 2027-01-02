@@ -239,13 +239,15 @@ static int test_aes128ctr_correctness(void) {
 	return EXIT_SUCCESS;
 }
 
-// OQS_AES128_CTR_inc_iv() stores the IV inside the key schedule; this entry
-// point had no coverage, so an undersized schedule went unnoticed under ASan.
+// OQS_AES128_CTR_inc_iv() and OQS_AES128_CTR_inc_ivu64() store the IV inside
+// the key schedule. Nothing reads the AES-128 IV back, so only the write is
+// exercised here; without it an undersized schedule went unnoticed under ASan.
 static int test_aes128ctr_inc_iv(void) {
 	void *schedule = NULL;
 	OQS_AES128_CTR_inc_init(test_aes128ctr_key, &schedule);
 	OQS_AES128_CTR_inc_iv(test_aes128ctr_iv, 12, schedule);
 	OQS_AES128_CTR_inc_iv(test_aes128ctr_iv, sizeof(test_aes128ctr_iv), schedule);
+	OQS_AES128_CTR_inc_ivu64(0xf0f1f2f3f4f5f6f7ULL, schedule);
 	OQS_AES128_free_schedule(schedule);
 	return EXIT_SUCCESS;
 }
@@ -393,6 +395,43 @@ static int test_aes256ctr_stream_blks(void) {
 	return EXIT_SUCCESS;
 }
 
+/* OQS_AES256_CTR_inc_ivu64() takes the nonce as a 64-bit integer and sets the
+ * counter bytes to zero, so the counter block it installs is the integer in
+ * little-endian order followed by eight zero bytes, and the two IV entry
+ * points agree on the keystream below. The key is that of NIST SP 800-38A,
+ * Appendix F.1.5, and the four blocks were generated with OpenSSL 3. */
+static const uint64_t test_aes256ctr_iv_u64 = 0xf0f1f2f3f4f5f6f7ULL;
+static const uint8_t test_aes256ctr_iv_u64_block[16] = { 0xf7, 0xf6, 0xf5, 0xf4, 0xf3, 0xf2, 0xf1, 0xf0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+static const uint8_t test_aes256ctr_iv_u64_keystream[64] = {
+	0x84, 0xaf, 0x99, 0x76, 0x5d, 0xdb, 0xeb, 0x35, 0x2d, 0xe6, 0x82, 0x0a, 0x17, 0xf6, 0xf1, 0xdb,
+	0x26, 0x55, 0x0f, 0xaa, 0xfc, 0x41, 0xab, 0x9e, 0xaa, 0x6f, 0x79, 0x9c, 0x69, 0x41, 0xec, 0x95,
+	0x96, 0xcd, 0x93, 0x89, 0x4f, 0x77, 0x69, 0xa7, 0x79, 0x0d, 0xf9, 0xe5, 0xa7, 0x3d, 0xe4, 0xc2,
+	0xdc, 0x6b, 0x51, 0x22, 0x81, 0x0e, 0xe8, 0xaa, 0xf7, 0x3e, 0x3d, 0xd2, 0xd6, 0x45, 0x45, 0x4b
+};
+
+static int test_aes256ctr_inc_ivu64(void) {
+	uint8_t derived[64];
+	for (size_t p = 0; p < 2; p++) {
+		void *schedule = NULL;
+		memset(derived, 0, sizeof(derived));
+		OQS_AES256_CTR_inc_init(test_aes256_ecb_key, &schedule);
+		if (p == 0) {
+			OQS_AES256_CTR_inc_ivu64(test_aes256ctr_iv_u64, schedule);
+		} else {
+			OQS_AES256_CTR_inc_iv(test_aes256ctr_iv_u64_block, sizeof(test_aes256ctr_iv_u64_block), schedule);
+		}
+		OQS_AES256_CTR_inc_stream_blks(schedule, derived, 4);
+		OQS_AES256_free_schedule(schedule);
+		if (memcmp(test_aes256ctr_iv_u64_keystream, derived, sizeof(derived)) != 0) {
+			printf("test_aes256ctr_inc_ivu64 keystream does not match (IV entry point %zu)\n", p);
+			OQS_print_hex_string("expected keystream", test_aes256ctr_iv_u64_keystream, sizeof(derived));
+			OQS_print_hex_string("derived  keystream", derived, sizeof(derived));
+			return EXIT_FAILURE;
+		}
+	}
+	return EXIT_SUCCESS;
+}
+
 /* Bulk buffers for the multi-block benchmarks: 256 blocks, i.e. 64 four-block
  * groups, so that the interleaved paths of the backends dominate. */
 #define BENCH_BULK_BYTES 4096
@@ -531,6 +570,10 @@ int main(int argc, char **argv) {
 		return EXIT_FAILURE;
 	}
 	if (test_aes256ctr_stream_blks() != EXIT_SUCCESS) {
+		OQS_destroy();
+		return EXIT_FAILURE;
+	}
+	if (test_aes256ctr_inc_ivu64() != EXIT_SUCCESS) {
 		OQS_destroy();
 		return EXIT_FAILURE;
 	}
