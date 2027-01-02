@@ -28,7 +28,7 @@ tests/ct_tooling/
 - **Purpose**: LLVM-based uninitialized memory error detection for constant-time analysis using MemorySanitizer
 - **Output**: Unique `SUMMARY: MemorySanitizer` lines for each warning output
 
-Both tools are driven by the single unified `ct_test.sh` script located at the root of `tests/ct_tooling/`. All SLH-DSA signature variants are currently skipped during SIG tests due to the excessive time they require to execute. The tool used for testing is selected via the first argument:
+Both tools are driven by the single unified `ct_test.sh` script located at the root of `tests/ct_tooling/`. SLH-DSA signature variants are skipped when testing `all` or `sigs` because of the time they take; name a variant explicitly to test it with Valgrind (MemorySanitizer always skips them, since slhdsa-c declassifies its public values with Valgrind client requests only). The tool used for testing is selected via the first argument:
 
 ```bash
 ./ct_test.sh <tool> <compiler_version> <liboqs_build> <opt_flags...> <input>
@@ -37,7 +37,7 @@ Both tools are driven by the single unified `ct_test.sh` script located at the r
 - `tool`: `valgrind-varlat` or `memsan`
 - `compiler_version`: clang, clang-20, gcc, gcc-14, ...
 - `liboqs_build`: `generic` or `auto`
-- `input`: `all`, `kems`, `sigs`, or a specific enabled algorithm variant (`all` excludes SLH-DSA variants for the aforementioned reason).  
+- `input`: `all`, `kems`, `sigs`, or a specific enabled algorithm variant (`all` and `sigs` exclude SLH-DSA variants for the aforementioned reason).  
 - `opt_flags`: All arguments from position 4 up to position N-1 are treated as compiler optimization flags (including multi-flag combinations such as `-O3 -fno-tree-vectorize`).
 
 Examples:

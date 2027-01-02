@@ -155,6 +155,8 @@ static OQS_STATUS sig_test_correctness(const char *method_name, bool bitflips_al
 
 	/* testing signing with context, if supported */
 	OQS_randombytes(ctx, 257);
+	// The context string is public, like the message.
+	OQS_TEST_CT_DECLASSIFY(ctx, 257);
 	if (sig->sig_with_ctx_support) {
 		size_t ctx_step = 1;
 		// Only do a small fraction of the context sizes for SLH_DSA for efficiency purposes

@@ -523,6 +523,15 @@ int slh_keygen(uint8_t *sk, uint8_t *pk, int (*rbg)(uint8_t *x, size_t xlen),
     memset(sk, 0x00, 4 * n);
     return -1;
   }
+  /*
+   * Declassify PK.seed.
+   * It is part of the public key, but it comes from the same rbg() call as
+   * SK.seed and SK.prf, so a caller that marks all RBG output as secret
+   * (=undefined) would otherwise make every value derived from it secret,
+   * including the message digest and the tree indices used in signing.
+   */
+  SLH_CT_TESTING_DECLASSIFY(sk + 2 * n, n);
+
   memcpy(pk, sk + 2 * n, n);        /* PK.seed */
   memset(sk + 3 * n, 0x00, n);      /* PK.root not generated yet */
   prm->mk_var(&var, NULL, sk, prm); /* fill in partial */

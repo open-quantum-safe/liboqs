@@ -184,6 +184,10 @@ if (OQS_ENABLE_SIG_SLH_DSA)
     target_include_directories(slh_dsa_c PRIVATE ${CMAKE_CURRENT_LIST_DIR}/wrappers/prehash_shake_128)
     target_include_directories(slh_dsa_c PRIVATE ${CMAKE_CURRENT_LIST_DIR}/wrappers/prehash_shake_256)
     
+    if (OQS_ENABLE_TEST_CONSTANT_TIME_VALGRIND)
+        # Have slhdsa-c declassify its public values (Valgrind client requests)
+        target_compile_definitions(slh_dsa_c PRIVATE SLH_CONFIG_CT_TESTING_ENABLED)
+    endif()
     set(_SLH_DSA_OBJS ${_SLH_DSA_OBJS} $<TARGET_OBJECTS:slh_dsa_c>)
 endif()
 
