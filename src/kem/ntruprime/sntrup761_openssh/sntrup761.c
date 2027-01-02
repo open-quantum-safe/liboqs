@@ -15,7 +15,6 @@
 #include <string.h>
 #include "crypto_api.h"
 
-#define crypto_declassify(x, y) do {} while (0)
 
 #define int8 crypto_int8
 #define uint8 crypto_uint8
