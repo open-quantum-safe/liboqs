@@ -12,7 +12,9 @@
 static struct OQS_AES_callbacks *callbacks = &aes_default_callbacks;
 
 OQS_API void OQS_AES_set_callbacks(struct OQS_AES_callbacks *new_callbacks) {
-	callbacks = new_callbacks;
+	if (new_callbacks != NULL) {
+		callbacks = new_callbacks;
+	}
 }
 
 void OQS_AES128_ECB_load_schedule(const uint8_t *key, void **schedule) {

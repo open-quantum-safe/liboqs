@@ -257,6 +257,9 @@ OQS_API void OQS_destroy(void) {
 }
 
 OQS_API int OQS_MEM_secure_bcmp(const void *a, const void *b, size_t len) {
+	if (len > 0 && (a == NULL || b == NULL)) {
+		return 1;
+	}
 	/* Assume CHAR_BIT = 8 */
 	uint8_t r = 0;
 
@@ -448,6 +451,9 @@ OQS_API void *OQS_MEM_calloc(size_t num_elements, size_t element_size) {
 }
 
 OQS_API char *OQS_MEM_strdup(const char *str) {
+	if (str == NULL) {
+		return NULL;
+	}
 #if defined(OQS_USE_OPENSSL)
 	return OSSL_FUNC(CRYPTO_strdup)(str, OPENSSL_FILE, OPENSSL_LINE);
 #elif defined(OQS_EMBEDDED_BUILD)

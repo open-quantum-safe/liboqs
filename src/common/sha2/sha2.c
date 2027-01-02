@@ -7,7 +7,9 @@
 static struct OQS_SHA2_callbacks *callbacks = &sha2_default_callbacks;
 
 OQS_API void OQS_SHA2_set_callbacks(struct OQS_SHA2_callbacks *new_callbacks) {
-	callbacks = new_callbacks;
+	if (new_callbacks != NULL) {
+		callbacks = new_callbacks;
+	}
 }
 
 void OQS_SHA2_sha256_inc_init(OQS_SHA2_sha256_ctx *state) {
